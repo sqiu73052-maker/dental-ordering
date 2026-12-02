@@ -951,7 +951,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261202175506';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261202180608';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -1978,7 +1978,8 @@ const needRegI=r=>{if(r.i.st!='已出貨'||r.i.dir||r.i.reg||(r.i.at||0)<REG_FRO
 
 const ARCH=7*864e5;/* ④ 已出貨欄只留近 1 週；訂單全部出貨就進「歷史訂單」（AO 不必等回收） */
 const lastShip=o=>Math.max(0,...o.items.map(i=>i.at||0));
-const histOrd=o=>!o.cx&&o.items.some(i=>i.st=='已出貨');/* 有任一品項出貨就收錄（部分出貨也算），方便依出貨日對帳 */
+/* v660 om：出貨明細不列廠商直送（院所確認收到才變已出貨、沒有出貨單的 dir 品項；含士卓曼 AO 箱直送），這些只在訂單明細、採購明細 */const histIn=i=>shipIn(i)&&!(i.dir&&!i.sh);
+const histOrd=o=>!o.cx&&o.items.some(i=>i.st=='已出貨'&&!(i.dir&&!i.sh));/* 有任一品項出貨就收錄（部分出貨也算），方便依出貨日對帳 */
 /* v659 om：資料匯出三個子分頁的日期類型各自記、預設不同：訂單明細＝叫貨日、出貨明細＝出貨日、採購明細＝到貨日（S.hdt 改成依 S.tab 取值） */
 Object.defineProperty(S,'hdt',{get(){return (S.hdtT||{})[S.tab]||(S.tab=='hist'?'ship':S.tab=='po'?'ra':'od')},set(v){(S.hdtT||(S.hdtT={}))[S.tab]=v},enumerable:true,configurable:true});
 const shipIn=i=>{if(i.st!='已出貨')return false;if(S.hdt!='ship'||!(S.hdf||S.hde))return true;const d=iso(new Date(i.at||0));return !((S.hdf&&d<S.hdf)||(S.hde&&d>S.hde))};
@@ -2034,7 +2035,7 @@ function histLoad(force){if(!isHQ()||S.hLoad||(S.hDone&&!force))return;S.hLoad=t
 const histFiltered=()=>{const F=S.f,qs=S.hq.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return histSrc().filter(histOrd).filter(o=>{if(F.c&&!(o.clinic==F.c||dst(o)==F.c))return false;if(F.t&&o.type!=F.t)return false;
     if(qs.length){const b=histField(o,S.hqt);if(!qs.every(q=>b.includes(q)))return false}
-    if(S.hdf||S.hde){if(S.hdt=='ship'){if(!o.items.some(shipIn))return false}else{const d=histDate(o,S.hdt);if(!d||(S.hdf&&d<S.hdf)||(S.hde&&d>S.hde))return false}}
+    if(S.hdf||S.hde){if(S.hdt=='ship'){if(!o.items.some(histIn))return false}else{const d=histDate(o,S.hdt);if(!d||(S.hdf&&d<S.hdf)||(S.hde&&d>S.hde))return false}}
     return true}).sort((a,b)=>lastShip(b)-lastShip(a))};
 
 /* ════════════════════════════════════════
@@ -2055,7 +2056,7 @@ function histList(){if(S.hLoad)return '<div class="card"><div class="empty">正�
   const list=histFiltered(),PG=20,pages=Math.max(1,Math.ceil(list.length/PG));if(S.hp>=pages)S.hp=pages-1;
   const fd=t=>{const d=new Date(t);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`};
   /* 歷史出貨只列已出貨的品項（依出貨日篩選時只列區間內出貨的），沒出的品項到全部訂單看（v247，om） */
-  const row=o=>{const k='h:'+o.id,its=o.items.filter(shipIn),sl=[...new Set(its.map(i=>i.sh).filter(Boolean))],ao=o.type=='ao';
+  const row=o=>{const k='h:'+o.id,its=o.items.filter(histIn),sl=[...new Set(its.map(i=>i.sh).filter(Boolean))],ao=o.type=='ao';
     return hqRow('hist',o,k,`<b>#${esc(o.no)} ${esc(dst(o))}</b> ${o.rxno?'<span class="tag t3">換貨</span>':`<span class="tag ${ao?'t3':'t4'}">${ao?'AO 箱':'常規'}</span>`}${o.rush?' <span class="tag t2">特急件</span>':''}${ao?' '+rTag(o):''}${o.pt?` <small>${esc(o.pt)}</small>`:''}`,`出貨 ${fd(lastShip(o))} · ${its.length} 項`,`
       <div class="meta"><span>叫貨</span><b>${md(o.od)} ${esc(o.tm||'')}</b>${o.surg?`<span>手術日</span><b>${md(o.surg)}${o.surgT?' '+esc(o.surgT):''}</b>`:''}${o.pt?`<span>患者</span><b>${esc(o.pt)}</b>`:''}${o.zone?`<span>術區</span><b>${esc(o.zone)}</b>`:''}<span>醫師</span><b>${esc(o.doc||'')}</b><span>登記</span><b>${esc(o.staff||'')}</b>${dst(o)!=o.clinic?`<span>叫貨院所</span><b>${esc(o.clinic)}</b>`:''}${o.lab?`<span>技工所</span><b>${esc(o.lab)}</b>`:''}</div>${o.note?`<div class="sub" style="margin:0 0 6px">備註：${esc(o.note)}</div>`:''}
       <div class="ogi">${ITG(its,i=>`<span>${NMg(i)}${sl.length==1&&its.every(y=>y.sh)?'':shT(i)}</span>`,'s1')}</div>
@@ -2116,7 +2117,7 @@ const vCalled=i=>!!(i.st=='待向廠商叫貨'||i.ca||i.ra||i.dv||['已向廠商
 /* v581 om：AO 箱有租借器械（Zygoma）時，匯出拆成兩列：AO 箱一列（品名不帶「租借器械」）、器械一列（跟單獨租借的 Zygoma 器械一樣，類型「器械租借」），庫存系統各自對標籤 */
 const xIt=(o,i)=>{const m=o.type=='ao'&&i.rent&&/（租借器械）$/.test(i.n)&&AOP(i.n);if(!m)return [i];const b=String(i.n).split(' ')[0],ln=[...LOAN].find(n=>n.startsWith(b+' ')&&/Zygoma/.test(n)&&/Zygoma/.test(i.n))||[...LOAN].find(n=>n.startsWith(b+' '));
   return ln?[{...i,n:i.n.replace(/（租借器械）$/,''),rent:false},{...i,n:ln,q:1,rent:false,rc:i.rk||0,rk:0,of:0}]:[i]},xItems=(o,f)=>o.items.filter(i=>f(i,o)).flatMap(i=>xIt(o,i));
-function histCsv(os,f,mv){os=os||histFiltered();f=f||shipIn;const D=t=>t?iso(new Date(t)):'';
+function histCsv(os,f,mv){os=os||histFiltered();f=f||histIn;const D=t=>t?iso(new Date(t)):'';
   let H=['訂單號','類型','特急件','叫貨院所','送貨地點','技工所','叫貨日','手術日','手術時間','患者','醫師',...P7H,'特殊規格','數量','出貨單號','出貨日','AO回收','備註','登記人員','原副'];
   const R=[],C=[];os.forEach(o=>xItems(o,f).forEach(i=>C.push(xCat(o,i))&&R.push([`="${o.no}"`,o.rxin?'院所退回入庫'/* v646 */:cdKeep({o,i})?'院所退回入庫'/* v651 om：取消後總倉自留入庫，匯出類型寫院所退回入庫（原 v593 寫自留入庫） */:o.rxno?(rxNoIO(o,i)?'植入失敗換貨':'管理處換貨出庫')/* v636 om */:lnI(i)?'器械租借':o.type=='ao'?'AO箱':i.dir&&!i.sh?'廠商直送'/* v523 om：士卓曼直送院所 */:vCalled(i)?'臨時採購':'一般出貨'/* v523 om：只有跟廠商叫過貨（到過已向廠商叫貨）的才是臨時採購；總倉用現貨出的一律一般出貨，不看在不在常規表格（總倉有表格外的現貨）。取代 v474／v476 *//* om：進過叫貨區（待向廠商叫貨）的也算臨時採購 *//* v474 om：類型跟庫存系統一致，看品項是不是常備品 */,o.rush?'是':'',o.clinic,dst(o),o.lab||'',o.od||'',o.surg||'',o.surgT||'',o.pt||'',o.doc||'',...P7(i.n),[i.sp?'是':'',/（型錄外）/.test(i.n)?'型錄外':''].filter(Boolean).join('、'),i.q,i.sh||'',D(cdKeep({o,i})?i.cd.g:i.at),o.type=='ao'||lnI(i)?(rOK(i)?'已收回':'未收回'):'',[i.dir&&!i.sh&&o.type=='ao'?'廠商直送':'',o.note||''].filter(Boolean).join('；'),o.staff||'',i.of?'副':'原'])));
   if(mv){/* v354 om：歷史出貨匯出把手術日、手術時間、醫師、患者移到登記人員前面（出貨明細給庫存系統的欄位不動） */const mvN=['手術日','手術時間','醫師','患者'],ix=mvN.map(n=>H.indexOf(n)),rest=H.map((_,k)=>k).filter(k=>!ix.includes(k)),li=rest.indexOf(H.indexOf('登記人員')),ord=[...rest.slice(0,li),...ix,...rest.slice(li)];{const ib=ord.indexOf(H.indexOf('品牌')),ic=ord.indexOf(H.indexOf('類別'));[ord[ib],ord[ic]]=[ord[ic],ord[ib]];ord.splice(ord.indexOf(H.indexOf('技工所')),1);ord.splice(ord.indexOf(H.indexOf('特殊規格')),1)/* v356 om：特殊規格欄不重要；系列在系統前面 */;const iy=ord.indexOf(H.indexOf('系統')),il=ord.indexOf(H.indexOf('系列'));[ord[iy],ord[il]]=[ord[il],ord[iy]];/* v357 om：特急件、備註放最後 */['特急件','備註'].forEach(n=>{const k=H.indexOf(n);ord.splice(ord.indexOf(k),1);ord.push(k)})}/* v355 om：類別在品牌前面；送貨地點已是技工所名稱，不另列技工所 */const re=r=>ord.map(k=>r[k]);H=re(H);R.forEach((r,k)=>R[k]=re(r));}
