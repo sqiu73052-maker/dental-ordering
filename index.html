@@ -3,10 +3,10 @@
 <title>梓程牙材叫貨系統</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%230E7C86'/%3E%3Cg transform='translate%28256 262%29 scale%28.86%29 translate%28-256 -262%29'%3E%3Cpath d='M256 132c-28-20-74-28-104-6-38 28-42 86-23 136 13 35 19 65 25 102 6 38 15 62 35 62 21 0 26-26 32-58 6-32 13-50 35-50s29 18 35 50c6 32 11 58 32 58 20 0 29-24 35-62 6-37 12-67 25-102 19-50 15-108-23-136-30-22-76-14-104 6z' fill='%23fff'/%3E%3Cpath d='M206 176c18-8 34-6 50 4' fill='none' stroke='%230E7C86' stroke-width='14' stroke-linecap='round' opacity='.35'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* ── 共用樣式 ── */
-:root{--bg:#F3F6F5;--card:#fff;--ink:#17233A;--mute:#5E6B7A;--line:#D9E1DF;--acc:#0E7C86;--accink:#fff;--warn:#9A5A0E;--warnbg:#FBEFD9;--ok:#2F7D4F;--okbg:#DDF0E4;--blue:#2B5FA8;--bluebg:#E1EBF8;--rose:#A63B4A;--rosebg:#F8E3E6}
+:root{--bg:#F3F6F5;--card:#fff;--ink:#17233A;--mute:#5E6B7A;--line:#D9E1DF;--acc:#0E7C86;--accink:#fff;--warn:#9A5A0E;--warnbg:#FBEFD9;--ok:#2F7D4F;--okbg:#DDF0E4;--blue:#2B5FA8;--bluebg:#E1EBF8;--rose:#A63B4A;--rosebg:#F8E3E6;--olv:#5C6A12;--olvbg:#ECF1D3;--ind:#4141A8;--indbg:#E5E5FA;--tea:#0D6E66;--teabg:#D5EFEC}
 .sheet.wide{max-width:780px}
 .rt tr.sg td.sn{border-right:0;width:1%;padding:0}
-:root[data-theme="dark"]{--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{overflow-y:scroll;scrollbar-gutter:stable}
@@ -230,6 +230,10 @@ input.big{font-size:18px;font-weight:600;padding:14px 12px}
 .t1{background:var(--okbg);color:var(--ok)}
 .t2{background:var(--rosebg);color:var(--rose)}
 .t3{background:var(--bluebg);color:var(--blue)}
+.t5{background:var(--olvbg);color:var(--olv)}
+.t6{background:var(--indbg);color:var(--ind)}
+.t7{background:var(--teabg);color:var(--tea)}
+.t8{background:var(--ok);color:var(--card)}
 .t4{background:var(--bg);color:var(--mute)}
 .tcx{background:var(--rose);color:var(--card)}
 .tstk{background:#efe7fb;color:#6b3fa0}
@@ -917,7 +921,7 @@ body.slipopen>#wrap,body.slipopen>#bar,body.slipopen>.appbar{display:none!import
 }
 /* ── 夜間模式 ── */
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;color-scheme:dark}
+:root:not([data-theme="light"]){--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark}
 :root:not([data-theme="light"]) .vc1 .vnm{color:#f08cb4}
 :root:not([data-theme="light"]) .vc2 .vnm{color:#7cbbea}
 :root:not([data-theme="light"]) .vc3 .vnm{color:#b49cf0}
@@ -956,7 +960,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261208115813';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261208123429';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -1178,7 +1182,7 @@ const S={subs:{vendor:'vpend',ao:'ao',find:'all'},rd:3,rf:'',rs:'open',shs:[],sq
 const btn=()=>`<button class="btn g" style="width:100%;margin-top:12px" data-a="spec">＋ 非常規叫貨（找不到規格時）${S.spec.length?`　已加入 ${S.spec.length} 筆`:''}</button>`;
 const topTabs=()=>`<div class="top" role="tablist"><button data-a="view" data-v="${S.lastOv||'clinic'}" class="${S.view!='mine'?'on':''}" aria-pressed="${S.view!='mine'}">叫貨</button><button data-a="view" data-v="mine" class="${S.view=='mine'?'on':''}" aria-pressed="${S.view=='mine'}">我的訂單</button></div>`;
 const LNB='器械租借',typeSeg=()=>{const cur=S.view=='clinic'&&S.br==LNB?'loan':S.view;return `<div class="seg otype">${[['clinic','常規叫貨'],['ao','AO 箱叫貨'],['loan',LNB]].map(t=>`<button class="chip ${cur==t[0]?'on':''}" data-a="view" data-v="${t[0]}" aria-pressed="${cur==t[0]}">${t[1]}</button>`).join('')}</div>`};
-const myLabel=(o,i)=>(o.cx&&i.st!='已出貨')||i.st=='已取消'?['已取消','t4']:i.st=='已出貨'?['已出貨','t1']:i.st=='待確認'?['待總倉確認','t0']:i.st=='已向廠商叫貨'&&i.dv?['廠商直送中','t2']:(i.st=='待向廠商叫貨'||i.st=='已向廠商叫貨')?['叫貨中','t2']:i.sh?['備貨中','t3']:['待出貨','t3'];/* v322 om：開了出貨單＝備貨中 */
+const myLabel=(o,i)=>(o.cx&&i.st!='已出貨')||i.st=='已取消'?['已取消','t4']:i.st=='已出貨'?['已出貨','t8']:i.st=='待確認'?['待總倉確認','t0']:i.st=='已向廠商叫貨'&&i.dv?['廠商直送中','t6']:i.st=='待向廠商叫貨'?['待叫貨','t2']:i.st=='已向廠商叫貨'?['已叫貨','t5']/* v674 om：院所狀態拆成待叫貨／已叫貨 */:i.sh?['備貨中','t7']:['待出貨','t3'];/* v675 om：每個環節不同色 *//* v322 om：開了出貨單＝備貨中 */
 const chgRe=o=>{const c=(o.hist||[]).filter(x=>x.t=='re').pop();if(!c)return '';const a=[];if(c.to.surg&&c.from.surg!=c.to.surg)a.push(`手術日 ${md(c.from.surg)} → ${md(c.to.surg)}`);if(c.from.eta!=c.to.eta)a.push(`預估到貨 ${c.from.eta?md(c.from.eta):'不指定'} → ${c.to.eta?md(c.to.eta):'不指定'}`);return a.length?`已改期（${ft(c.at)}${c.by?' '+esc(c.by):''}）：${a.join('，')}`:''};
 const chgTxt=o=>{const a=chgRe(o),e=(o.hist||[]).filter(x=>x.t=='ed').pop();return [a,e?`品項已修改（${ft(e.at)}${e.by?' '+esc(e.by):''}）：${esc(e.txt||'')}`:''].filter(Boolean).join('<br>')};
 /* v466 om：總倉修改紀錄（hist t:'hq'），院所和總倉都收成一行，點開看改了什麼 */
@@ -1238,8 +1242,8 @@ function minePage(){
   else if(!list.length)h+=`<div class="card"><div class="empty">沒有${S.mf}的訂單</div></div>`;
   list.forEach(o0=>{const o=CIo(o0),ao=o.type=='ao',d=o.items.filter(i=>i.st=='已出貨').length,n=o.items.filter(i=>i.st!='已取消').length,eta=o.nd?'不指定':`${md(o.eta)}${isWk(o.eta)?' <span class="tag t0">週末</span>':''}`;
     const ok='mo:'+o.id;
-    const LO=['廠商直送中','待總倉確認','叫貨中','待出貨','備貨中','已出貨','已取消'],gm={};o.items.forEach(i=>{const l=myLabel(o,i);(gm[l[0]]=gm[l[0]]||{c:l[1],L:[]}).L.push(i)});
-    const lx=k=>{const i=LO.indexOf(k);return i<0?5:i},gk=Object.keys(gm).sort((a,b)=>lx(a)-lx(b)),one=gk.length==1,oOpen=!!S.b4o[ok],WP=['已取消','廠商直送中','叫貨中','待總倉確認','待出貨','備貨中','已出貨'],wi=k=>{const i=WP.indexOf(k);return i<0?4:i},top=(gk.length>1&&!o.cx?gk.filter(k=>k!='已取消'):gk).slice().sort((a,b)=>wi(a)-wi(b))[0];
+    const LO=['廠商直送中','待總倉確認','待叫貨','已叫貨','待出貨','備貨中','已出貨','已取消'],gm={};o.items.forEach(i=>{const l=myLabel(o,i);(gm[l[0]]=gm[l[0]]||{c:l[1],L:[]}).L.push(i)});
+    const lx=k=>{const i=LO.indexOf(k);return i<0?6:i},gk=Object.keys(gm).sort((a,b)=>lx(a)-lx(b)),one=gk.length==1,oOpen=!!S.b4o[ok],WP=['已取消','廠商直送中','待叫貨','已叫貨','待總倉確認','待出貨','備貨中','已出貨'],wi=k=>{const i=WP.indexOf(k);return i<0?5:i},top=(gk.length>1&&!o.cx?gk.filter(k=>k!='已取消'):gk).slice().sort((a,b)=>wi(a)-wi(b))[0];
     h+=`<details class="card ofold${o.cx?' cxd':''}" data-k="${esc(ok)}" ${oOpen?'open':''}><summary><div class="oh"><b>#${esc(o.no)} ${myCl().length==1?'':esc(o.clinic)}</b><small style="display:flex;gap:6px;align-items:center;flex:none">${one||o.cx?'':`已出貨 ${d}/${n}`}${rqCxTag(o)}<span class="tag ${gm[top].c}">${one&&top=='已出貨'?'全部已出貨':top}</span><span class="chev" aria-hidden="true">▾</span></small></div>
     <div class="prog" aria-hidden="true"><i style="width:${n?Math.round(d/n*100):0}%"></i></div><div class="oline"><span class="tag ${ao?'t3':'t4'}">${ao?'AO 箱':'常規'}</span>${o.demo?'<span class="tag t4">範例</span>':''}<span class="osum">叫貨 ${md(o.od)} · 到貨 ${o.nd?'不指定':md(o.eta)} · ${one?`${n} 項 ${o.items.reduce((t,i)=>t+i.q,0)} 件`:gk.map(k=>`${k} ${gm[k].L.length}`).join('、')}</span>${o.cx||!hqMark(o)?'':hqMark(o)+'<span class="chev" aria-hidden="true" style="visibility:hidden">▾</span>'}</div></summary>
     ${o.cx?`<div class="sub" style="margin:0 0 6px">取消原因：${esc(o.cxr||'')}${o.cxBy?' · '+esc(o.cxBy):''}</div>`:chgTxt(o)?`<div class="hint" style="margin:0 0 6px">${chgTxt(o)}</div>`:''}
@@ -1446,7 +1450,7 @@ const BRT=b=>b?`<span class="sbr br-${/hiossen/i.test(b)?'h':/nobel/i.test(b)?'n
 const HDg=x=>`<div class="sh1">${x.b?BRT(x.b):''}${x.c?`<span class="scat">${esc(x.c)}</span>`:''}</div>`;
 /* 手動填寫（型錄外）品項：總倉跟院所確認後可在待確認改品名規格／型號，保留原本院所填的 i.n0（v257，om） */
 const canEd=r=>!!r&&['待確認','待向廠商叫貨'].includes(r.i.st)&&/（特殊規格）|（型錄外）/.test(r.i.n),/* v303 om：特殊規格品項在待確認、待向廠商叫貨都能改品名（還沒叫貨前） */edT=i=>i.n0?` <span class="tag t4 edk" style="white-space:nowrap" title="${esc('原本院所填寫：'+dn(i.n0).replace(/（特殊規格）|（型錄外）/g,'')+(i.ed?'\n'+i.ed.by+' '+ft(i.ed.at)+' 修改':''))}">總倉已修改</span>`:'';
-const NMg=i=>`${isHQ()?OFT(i):''}${esc(ICg(i).n)} <b>× ${i.q}</b>${edT(i)}`;
+const NMg=i=>`${OFT(i)/* v673 om：院所也看得到副廠標記 */}${esc(ICg(i).n)} <b>× ${i.q}</b>${edT(i)}`;
 const ITG=(its,li,cls,lic)=>{const m=new Map();its.slice().sort((x,y)=>itemRank(x.n)-itemRank(y.n)||brandRank(x.n)-brandRank(y.n)).forEach(i=>{const x=ICg(i),k=x.b+'|'+x.c;if(!m.has(k))m.set(k,{x,L:[]});m.get(k).L.push(i)});return [...m.values()].map(g=>`<div class="s4g">${HDg(g.x)}<ul class="sits ${cls||''}">${g.L.map(i=>{const c=lic?lic(i):'';return `<li${c?` class="${c}"`:''}>${li?li(i):NMg(i)}</li>`}).join('')}</ul></div>`).join('')};
 const diff=o=>'';/* om 11-16：訂單號後面不寫叫貨／送到，點開訂單資訊看（XO 有叫貨院所、送貨地點、備註） */
 const grpBy=(arr,f)=>arr.reduce((m,r)=>((m[f(r)]=m[f(r)]||[]).push(r),m),{});
@@ -2909,7 +2913,7 @@ const TOURS={
   {s:['.card.work'],tap:['.card.work .st button.p'],t:'⑤ 加數量',d:'找到尺寸按「＋」，數字也可以直接點進去輸入。',pre:tourCl},
   {s:['button[data-a=spec]'],t:'找不到規格？',d:'按這裡填非常規品項，也可以多筆貼上。總倉確認後向廠商叫貨，到貨會比較久。',pre:tourCl},
   {s:['.cartbar','.cartp'],tap:['.cartbar button[data-a=review]','.cartp button[data-a=review]'],t:'⑥ 確認訂單',d:'選好的品項在這裡。按「確認訂單」填醫師、希望到貨日，檢查後送出。',pre:tourCl},
-  {s:['.top button[data-v=mine]'],t:'⑦ 我的訂單',d:'送出後到這裡看進度：待總倉確認 → 叫貨中／備貨中 → 待出貨 → 已出貨。出貨後有貨運單號，點一下就能複製。',pre:tourCl},
+  {s:['.top button[data-v=mine]'],t:'⑦ 我的訂單',d:'送出後到這裡看進度：待總倉確認 → 待叫貨 → 已叫貨 → 待出貨 → 備貨中 → 已出貨。出貨後有貨運單號，點一下就能複製。',pre:tourCl},
   {s:['.ofold[open] [data-a=itopen]','.ofold[open] [data-a=reopen]','.ofold[open]'],t:'修改訂單',d:'點開訂單按「修改訂單」。總倉還沒處理的品項可以直接改數量或刪除；整張還在「待總倉確認」時，還可以「＋ 加品項」。',pre:tourMine},
   {s:['.ofold[open] [data-a=rqopen]','.ofold[open]'],t:'無法修改？送申請',d:'已叫貨或已開出貨單的品項會標「無法修改」，點一下看狀態。要改或取消請按「申請修改／取消」，可以只選幾項，總倉同意後處理。',pre:tourMine},
   {s:['.ofold[open] [data-a=rtopen]','.ofold[open]'],t:'退貨',d:'已出貨的品項 7 天內可以按「↩ 退貨」（廠商直送從確認收到那天算），只退不換，須全新未拆封、無記號、無汙損，瑕疵／故障除外。',pre:tourMine},
