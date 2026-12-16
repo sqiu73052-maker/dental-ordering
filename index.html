@@ -971,7 +971,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261216123237';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261216131941';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -2674,13 +2674,13 @@ const nImpReg=r=>{if(r.b!='Nobel'||r.c!='植體'||r.off)return null;let t=String
 /* v687 om：Nobel MUA 多筆貼上（NP 30度 3.5mm、RP 0° 2.5、MUA NP 17 2.5）對到常規清單就直接當常規品項；寫了 Xeal 等其他字照舊從型錄選。沒寫角度＝0° */
 const nMuaReg=r=>{if(r.b!='Nobel'||r.off)return null;let t=String(r.s||'');if(!(r.c=='MUA'||['其他',''].includes(r.c||'')&&/度|°/.test(t)&&/\b(np|rp)\b/i.test(t)))return null;t=t.replace(/[°º˚]|度/g,' ° ').replace(/(\d)\s*(mm|高)/ig,'$1 ').replace(/\bH\s*(?=\d)/ig,' ').replace(/\(\s*\d+\s*\)\s*$/,'');const w=t.toLowerCase().split(/[\s,，]+/).filter(Boolean),num=[];let sy='',deg=-1;for(let k=0;k<w.length;k++){const x=w[k];if(/^\d+(\.\d+)?$/.test(x)){if(w[k+1]=='°'){deg=+x;k++}else num.push(+x)}else if(/^(np|rp)$/.test(x))sy=x.toUpperCase();else if(x=='°'){}else if(!/^(nobel|mua|plus|multi-unit|multi|unit|abutment|conical|connection|cc|直|straight)$/.test(x))return null}if(deg<0){if(num.length==2&&[0,17,30].includes(num[0]))deg=num.shift();else deg=0}if(num.length!=1)return null;if(!sy&&r.y&&!r.ya)sy=r.y;if(sy&&r.y&&!r.ya&&r.y!=sy)return null;if(!sy)return null;const M=CAT.Nobel.MUA.m,key=sy+' '+deg+'°',h=M[key]&&M[key].find(x=>x==num[0]);if(h==null)return null;return {k:['Nobel','MUA',key,h].join('|'),n:CAT.Nobel.MUA.n(key,h),y:sy,c:'MUA'}};
 /* v689 om：常規清單的品項都要認得。Nobel Transfer（RP 3.6、NP 3.6、RP 5）、Analog（RP／NP）、TAB／Healing Cap（AO）寫俗稱也直接當常規；開窗（open）等其他字照舊從型錄選 */
-const oRegTxt=r=>{if(!['Nobel','Hiossen'].includes(r.b)||r.off)return null;const t=String(r.s||'').toLowerCase().replace(/\(\s*\d+\s*\)\s*$/,'').replace(/\b(nobel|hiossen)\b/g,' ').replace(/\s+/g,' ').trim(),L=n=>({k:[r.b,'TAB/CAP (AO)',n].join('|'),n,c:/cap/i.test(n)?'HAB':'Abutment'});
+const oRegTxt=r=>{if(!['Nobel','Hiossen'].includes(r.b)||r.off)return null;const t=String(r.s||'').toLowerCase().replace(/\(\s*\d+\s*\)\s*$/,'').replace(/\b(nobel|hiossen)\b/g,' ').replace(/\s+/g,' ').trim(),L=n=>({k:[r.b,'TAB/CAP (AO)',n,''].join('|'),n,c:/cap/i.test(n)?'HAB':'Abutment'});
   if(/^(temporary abutment|tab|臨時(支台|基台)?)$/.test(t))return L(r.b+' Temporary Abutment');if(/^(healing cap|cap|癒合帽)$/.test(t))return L(r.b+' Healing Cap');if(r.b!='Nobel')return null;
   const w=t.replace(/(\d)\s*mm\b/g,'$1').replace(/ø/g,' ').split(/[\s,，]+/).filter(Boolean);let kind='',sy='',d=null;for(const x of w){if(/^(transfer|impression|coping|closed|close|tray|閉窗)$/.test(x))kind=kind=='a'?'x':'t';else if(/^(analog|replica|implant)$/.test(x))kind=kind=='t'?'x':'a';else if(/^(np|rp)$/.test(x))sy=x.toUpperCase();else if(/^\d+(\.\d+)?$/.test(x)&&d==null)d=+x;else if(/^h1?3$/.test(x)){}else return null}
-  if(!kind&&['Transfer','Analog'].includes(r.c))kind=r.c=='Transfer'?'t':'a';if(!sy&&r.y&&!r.ya)sy=r.y;if(!sy||!kind||kind=='x')return null;const nm=kind=='a'?(d==null?`(N) Analog ${sy}`:''):d==null?'':`(N) Transfer ${d==5?'5':d} ${sy}`,G=CAT.Nobel['Transfer / Analog'].l;return nm&&G.includes(nm)?{k:['Nobel','Transfer / Analog',nm].join('|'),n:nm,y:sy,c:kind=='a'?'Analog':'Transfer'}:null};
+  if(!kind&&['Transfer','Analog'].includes(r.c))kind=r.c=='Transfer'?'t':'a';if(!sy&&r.y&&!r.ya)sy=r.y;if(!sy||!kind||kind=='x')return null;const nm=kind=='a'?(d==null?`(N) Analog ${sy}`:''):d==null?'':`(N) Transfer ${d==5?'5':d} ${sy}`,G=CAT.Nobel['Transfer / Analog'].l;return nm&&G.includes(nm)?{k:['Nobel','Transfer / Analog',nm,''].join('|'),n:nm,y:sy,c:kind=='a'?'Analog':'Transfer'}:null};
 /* v589 om：常規清單沒有的 Hiossen 植體尺寸，沒寫系列就跟常規同系列（常規＝ETIII SA，品號 AET3…） */
 const hImpSer=r=>{if(r.b!='Hiossen'||r.c!='植體'||r.off)return '';const m=/^\s*(\d+(?:\.\d+)?)\*(\d+(?:\.\d+)?)\s*$/.exec(String(r.s||''));if(!m)return '';return (SPCAT.Hiossen['植體']||[]).find(n=>{const k=/^ETIII SA (?:Mini|Regular) (\d+(?:\.\d+)?)\*(\d+(?:\.\d+)?) \(/.exec(n);return k&&parseFloat(k[1])==parseFloat(m[1])&&parseFloat(k[2])==parseFloat(m[2])})||''};
-function srCode(r){{const g=hImpReg(r)||nImpReg(r)||nMuaReg(r)||oRegTxt(r);if(g){if(g.c)r.c=g.c;r.rk=g.k;r.s=g.n.replace(/^(Hiossen|Nobel|\(N\)|\(H\)) /,'');r.y=g.y||sysGuess('Hiossen',r.s,'植體');r.ya=!!r.y;r.ln='';r.cd=1;return true}}const pc=(/\(([^()]+)\)\s*$/.exec(String(r.s||''))||[])[1],h=codeHit(r.s)||(pc&&[pc,'A'+pc].map(codeHit).find(x=>x&&x.rk));/* v689：從型錄帶出來的名稱（括號品號）是常規品號，也直接當常規 */if(!h)return false;r.b=h.b;r.c=SPC.includes(h.c)?h.c:r.c;r.rk=h.rk||null;r.s=h.n.replace(new RegExp('^'+h.b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+'),'').replace(new RegExp('^'+String(r.c||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+'),'')/* v681 om：品牌、類別已經選了，品名不再寫一次 */;r.y=sysGuess(r.b,h.n,r.c);r.ya=!!r.y;r.ln='';r.cd=1;return true}
+function srCode(r){{const g=hImpReg(r)||nImpReg(r)||nMuaReg(r)||oRegTxt(r);if(g){if(g.c)r.c=g.c;r.rk=g.k;r.s=g.n.replace(/^(Hiossen|Nobel|\(N\)|\(H\)) /,'');r.y=g.y||sysGuess('Hiossen',r.s,'植體');r.ya=!!r.y;r.ln='';r.cd=1;return true}}const pc=(/\(([^()]+)\)\s*$/.exec(String(r.s||''))||[])[1],h=codeHit(r.s)||(pc&&[pc,'A'+pc].map(codeHit).find(x=>x&&x.rk))||String(r.s||'').split(/[\s()（）,，、]+/).filter(x=>x.length>=5).map(codeHit).find(x=>x&&x.rk&&(!r.b||r.b==x.b));/* v689：從型錄帶出來的名稱（括號品號）是常規品號，也直接當常規 */if(!h)return false;r.b=h.b;r.c=SPC.includes(h.c)?h.c:r.c;r.rk=h.rk||null;r.s=h.n.replace(new RegExp('^'+h.b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+'),'').replace(new RegExp('^'+String(r.c||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+'),'')/* v681 om：品牌、類別已經選了，品名不再寫一次 */;r.y=sysGuess(r.b,h.n,r.c);r.ya=!!r.y;r.ln='';r.cd=1;return true}
 function spGroup(txt){/* v284 om：第一行寫品牌／系列或類別（如「Straumann BLX SLA」「Healing abutment」），下面幾行只寫尺寸或型號，就套用到下面每一行，空行結束 */
   const BR=/^(\(H\)|\(N\)|hiossen|nobel(?:\s*biocare)?|straumann)\b\s*/i,CT=[[/healing\s*(abutment|cap)|\bhab\b|癒合/i,'HAB'],[/\bmua\b|multi[\s-]*unit/i,'MUA'],[/\b(transfer|impression\s*coping)\b/i,'Transfer'],[/\banalog\b|replica/i,'Analog'],[/\babutment\b|\bab\b/i,'Abutment'],[/\bscrews?\b/i,'Screw'],[/\bdrivers?\b/i,'Driver'],[/scan\s*body/i,'scanbody'],[/植體|implants?|fixtures?/i,'植體']];
   const QT=/([(（]\s*\d+\s*[)）]|\s[x×X]\s*\d+|\d+\s*(支|個|顆|組|盒|片|條|罐|包|入|pcs?)|\/\s*\d+)\s*$/i;
@@ -3034,7 +3034,7 @@ function wnShow(){sheet(`<h2>${WN.t}</h2><ul class="wnl">${WN.L.map(x=>`<li>${x}
 /* v601 om：使用說明／常見問題（設定裡打開；院所只看院所的題目，總倉多一組總倉題目）。答案要短 */
 const FAQ=()=>[
  ['叫貨',[
-  ['找不到要的規格？','按「找不到規格？」填非常規叫貨；品項多可以用「多筆貼上」。總倉確認後向廠商叫貨，到貨會比較久。'],
+  ['找不到要的規格？','按「找不到規格？」填非常規叫貨；品項多可以用「多筆貼上」，常規品項貼上會自動變成常規叫貨。總倉確認後向廠商叫貨，到貨會比較久。'],
   ['AO 箱可以跟一般品項同一張嗎？','不行，AO 箱要另外送一張。器械租借可以跟一般叫貨同一張。'],
   ['希望到貨日怎麼填？','填需要用到的日期，總倉會提前寄出。有貨就寄、不趕時間，可以選「不指定」。'],
   ['很急怎麼辦？','配送方式選「特急件」（拉拉），運費院所自付。']]],
@@ -3049,10 +3049,10 @@ const FAQ=()=>[
   ['「廠商直送中」是什麼？','廠商直接寄到院所，收到請按「確認收到」。'],
   ['AO 箱、租借器械要寄回嗎？',`要，手術日後 ${S.rd||3} 個工作天內寄回總倉。`]]],
  ['退貨／換貨',[
-  ['怎麼退貨？','我的訂單 → 點開訂單 →「↩ 退貨」。出貨後 7 天內可以退（廠商直送從按「確認收到」那天算），只退不換。'],
-  ['退貨有什麼條件？','全新未拆封、無記號、無汙損；瑕疵／故障除外。'],
-  ['超過 7 天、或想換尺寸？','超過 7 天用「我的訂單 › 退換貨 › ＋ 申請退換貨」，由總倉確認。不提供換尺寸：請退貨後重新叫貨。只有植入失敗、瑕疵／故障可以換貨。'],
-  ['植入失敗怎麼辦？','用「申請退換貨」，原因選植入失敗，只能換貨（可換尺寸），要填醫師和病患。Nobel、Straumann 要下載植入失敗表格，連同失敗植體、術前術後 PANO 一起寄回。Hiossen 不提供植入失敗換貨。'],
+  ['怎麼退貨？','我的訂單 → 點開訂單 →「↩ 退貨」。出貨後 7 天內可以退（廠商直送從按「確認收到」那天算），只退不換，不用選原因。'],
+  ['退貨有什麼條件？','限原廠、全新未拆封，總倉收到後確認。副廠品項不能退貨。'],
+  ['超過 7 天、或想換尺寸？','用「我的訂單 › 退換貨 › ＋ 申請退換貨」，先選原因再填單，一種原因開一張單。不提供換尺寸：請退貨後重新叫貨。只有植入失敗、瑕疵／故障可以換貨；瑕疵／故障只換同品項。'],
+  ['植入失敗怎麼辦？','用「申請退換貨」，原因選植入失敗，只能換貨（可換尺寸）。一張單只填一位醫師、一位病患，不同病患請另開一張。Nobel、Straumann 要下載植入失敗表格，連同失敗植體、術前術後 PANO 一起寄回。Hiossen 不提供植入失敗換貨。'],
   ['總倉同意之後？','把品項寄回管理處。換貨會在總倉收到後寄出，進度看退換貨卡片。']]],
  ['其他',[
   ['✉ 通知會有什麼？','總倉取消訂單、申請不同意、已出貨（有貨運單號）、退換貨同意請寄回、廠商直送請確認收到。'],
