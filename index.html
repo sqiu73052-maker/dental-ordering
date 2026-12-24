@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="叫貨系統"><meta name="theme-color" content="#0E7C86">
 <title>梓程牙材叫貨系統</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%230E7C86'/%3E%3Cg transform='translate%28256 262%29 scale%28.86%29 translate%28-256 -262%29'%3E%3Cpath d='M256 132c-28-20-74-28-104-6-38 28-42 86-23 136 13 35 19 65 25 102 6 38 15 62 35 62 21 0 26-26 32-58 6-32 13-50 35-50s29 18 35 50c6 32 11 58 32 58 20 0 29-24 35-62 6-37 12-67 25-102 19-50 15-108-23-136-30-22-76-14-104 6z' fill='%23fff'/%3E%3Cpath d='M206 176c18-8 34-6 50 4' fill='none' stroke='%230E7C86' stroke-width='14' stroke-linecap='round' opacity='.35'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .rxrl{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute)}.rxrl b{display:block;margin:8px 0 2px;color:var(--ink,#222);font-size:14px}.rxrl ul{margin:0;padding-left:1.3em}.rxrl li{margin:1px 0}.rxrl .rxw{margin:0;color:#d01c1c;font-weight:700;font-size:15px}@media (max-width:599px){.rxrl .rxw span{display:block}}
@@ -1040,7 +1040,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261223184019';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261223185445';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -1324,6 +1324,7 @@ async function fbBoot(){
       const first=!A.me||A.me.id!=a.id,cj=a.role+'|'+cls(a).join();A.me=a;A.err='';syncMe();
       if(first)S.view=MODE=='ship'?'hq':'clinic';
       if(first||A.cj!=cj){A.cj=cj;Store.attach(a)}
+      if(first)setTimeout(pushRefresh,3000);/* v713 手機推播代碼更新 */
       if(first&&a.role=='clinic'){if(A.ntUn)A.ntUn();A.nts=null;try{A.ntUn=fbdb().doc('ntseen/'+u.uid).onSnapshot(d=>{A.nts=d.exists&&d.data().m||{};S.mailSig=null;render()},()=>{})}catch(e){}}
       A.ready=true;render()},()=>{A.err='讀取帳號資料失敗，請確認安全規則已發布';au.signOut()})})}
 const MDOM=['gmail.com','yahoo.com.tw','yahoo.com','hotmail.com','outlook.com','icloud.com','msn.com','live.com','hinet.net','me.com','pchome.com.tw'];
@@ -3116,6 +3117,30 @@ function ntCheck(list,mode){if(mode=='pending'||!A.me||!isHQ())return;const ids=
 function ntToggle(){const on=!ntOn();try{localStorage.setItem('zc_nt',on?'1':'0')}catch(e){}if(on)ntBeep();render();popMsg(on?'已開啟新訂單提示音':'已關閉新訂單提示音')/* v700 om：提示不要一直留著，改成幾秒消失的小提示 */}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE=='ship'&&NT.n){NT.n=0;ntTitle()}});
 
+/* v713 om：手機推播。每個帳號在 設定 › 我的帳號 開啟（一台裝置一次），通知代碼存 push/{uid}.tk（最多 10 台）。
+   發送是 Firebase Cloud Functions（push/functions）：總倉／管理員收新訂單、院所申請取消／修改；院所收已出貨、總倉取消、申請結果、退換貨同意。
+   iPhone／iPad 要先用 Safari「加入主畫面」從主畫面打開才能開；背景程式檔 firebase-messaging-sw.js 跟 index.html 放一起 */
+const PUSHK='BBXAz1vobZ_6Nh7LvOsA_F2ZCgh9xaNtEhvAYD7Kae9u1eu8pUNa-Bu6Xbm_NQRypEzhh-pbD-qe2Xr3F5To23Y';/* Firebase › 專案設定 › Cloud Messaging › Web Push 憑證（公開金鑰） */
+const pushCan=()=>typeof navigator!='undefined'&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),isStand=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const pushTok=()=>{try{return localStorage.getItem('zc_push')||''}catch(e){return ''}},pushOn0=()=>!!pushTok()&&pushCan()&&Notification.permission=='granted';
+function ldMsg(){if(window.firebase&&firebase.messaging)return Promise.resolve();const V='10.12.2',U=['https://www.gstatic.com/firebasejs/'+V+'/firebase-messaging-compat.js','https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-messaging-compat.js'];
+  return U.reduce((p,u)=>p.catch(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('通知元件載入失敗'))};document.head.appendChild(s)})),Promise.reject())}
+async function pushTk(){const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js',{scope:'./'});await navigator.serviceWorker.ready;await ldMsg();return firebase.messaging().getToken({vapidKey:PUSHK,serviceWorkerRegistration:reg})}
+async function pushSave(add,rm){const ref=fbdb().doc('push/'+A.fu.uid),d=await ref.get(),L=(d.exists&&d.data().tk||[]).filter(t=>t!=add&&t!=rm);if(add)L.push(add);await ref.set({tk:L.slice(-10),at:Date.now()})}
+async function pushOn(){S.pm='';try{
+    if(Notification.permission=='denied'){S.pm='通知被封鎖了，要到瀏覽器或手機的設定裡允許這個網站通知。';return}
+    if(await Notification.requestPermission()!='granted'){S.pm='沒有允許通知。';return}
+    const tk=await pushTk();if(!tk)throw new Error('拿不到通知代碼');await pushSave(tk,pushTok());try{localStorage.setItem('zc_push',tk)}catch(e){}S.pm='已開啟。'}
+  catch(e){S.pm='開啟失敗：'+(e&&e.message||e)}finally{render()}}
+async function pushOff(){const tk=pushTok();try{if(tk)await pushSave('',tk)}catch(e){}try{await ldMsg();await firebase.messaging().deleteToken()}catch(e){}try{localStorage.removeItem('zc_push')}catch(e){}S.pm='已關閉這台的通知。';render()}
+/* 登入時：代碼會不定期換，換了就更新（只在這台開過、也還允許通知時） */
+async function pushRefresh(){try{if(!FB||!pushOn0()||!A.fu)return;const old=pushTok(),tk=await pushTk();if(tk&&tk!=old){await pushSave(tk,old);localStorage.setItem('zc_push',tk)}}catch(e){}}
+function pushCard(){const hq=isHQ(),what=hq?'新訂單、院所申請取消或修改、退換貨申請'+(isAdm()?'、新帳號申請':''):'已出貨、訂單被取消、申請有結果、退換貨同意寄回、AO 箱或租借器械逾期沒寄回',on=FB&&pushOn0();
+  const body=!FB?'<p class="sub" style="margin:2px 0 0">上線版才能開，預覽版不能測試。</p>':!pushCan()&&!(isIOS()&&!isStand())?'<p class="sub" style="margin:2px 0 0">這個瀏覽器不支援通知，請換 Chrome 或 Safari。</p>':isIOS()&&!isStand()?'<p class="sub" style="margin:2px 0 0">iPhone／iPad 要先在 Safari 按「分享 › 加入主畫面」，從主畫面打開系統，再回到這裡開啟。</p>'
+    :`<p class="sub" style="margin:2px 0 8px">${what}時，這台裝置會跳通知。</p><button class="btn${on?' g':''}" data-a="${on?'pushoff':'pushon'}">${on?'關閉這台的通知':'開啟這台的通知'}</button>`;
+  return `<div class="card"><b>手機通知</b>${body}${S.pm?`<p class="sub" style="margin:8px 0 0;color:var(--${/失敗|封鎖|沒有|拿不到/.test(S.pm)?'rose':'ok'})">${esc(S.pm)}</p>`:''}</div>`}
+
 /* ════════════════════════════════════════
    設定（帳號、院所與技工所、供應商、品項資料）
    ════════════════════════════════════════ */
@@ -3144,7 +3169,7 @@ function settingsPage(){
   const clr=`<div class="card"><b>清空所有訂單（原型專用）</b><p class="sub" style="margin:2px 0 8px">原型階段使用，會刪除所有訂單，包含範例訂單。正式版不會顯示這個按鈕。</p>${S.clr?`<div class="hint" style="margin:0 0 8px">確定要刪除全部 ${os.length} 張訂單嗎？無法復原。<br>請在下面輸入 <b>delete</b> 再按「確定清空」。</div><input id="clr_t" autocomplete="off" autocapitalize="off" placeholder="輸入 delete" style="margin-bottom:8px">${S.clrE?'<div class="hint" style="margin:-4px 0 8px">輸入的文字不對，沒有清空。</div>':''}<div style="display:flex;gap:8px"><button class="btn g" data-a="clrno">取消</button><button class="btn" data-a="clry">確定清空</button></div>`:`<button class="btn g" data-a="clr" ${os.length?'':'disabled'}>清空所有訂單</button>`}</div>`;
   /* v665 om：管理員設定分頁 我的帳號／帳號管理／院所與技工所／供應商／出貨規則；總倉沒有帳號管理、院所與技工所；院所不分頁 */
   const TB=isAdm()?[['me','我的帳號'],['acc','帳號管理'],['pl','院所與技工所'],['ven','供應商'],['rule','出貨規則'],['cat','品項資料']]:isHQ()?[['me','我的帳號'],['ven','供應商'],['rule','出貨規則']]:null,st=TB&&TB.some(x=>x[0]==S.stab)?S.stab:'me',np=isAdm()?pendL().length:0;
-  const meC=`<div class="card"><b>我的帳號</b><div class="meta" style="margin-top:8px"><span>姓名</span><b>${esc(m.name)}</b><span>信箱</span><b>${esc(m.email)}</b><span>權限</span><b>${ROLE[m.role]}</b>${m.role=='clinic'?`<span>負責院所</span><b>${cls(m).map(esc).join('、')}</b>`:''}</div><button class="btn g" style="margin-top:10px" data-a="pwopen">修改密碼</button> <button class="btn g" style="margin-top:10px" data-a="logout">登出</button></div>
+  const meC=`<div class="card"><b>我的帳號</b><div class="meta" style="margin-top:8px"><span>姓名</span><b>${esc(m.name)}</b><span>信箱</span><b>${esc(m.email)}</b><span>權限</span><b>${ROLE[m.role]}</b>${m.role=='clinic'?`<span>負責院所</span><b>${cls(m).map(esc).join('、')}</b>`:''}</div><button class="btn g" style="margin-top:10px" data-a="pwopen">修改密碼</button> <button class="btn g" style="margin-top:10px" data-a="logout">登出</button></div>${pushCard()}
   <div class="card"><b>使用導覽</b><p class="sub" style="margin:2px 0 8px">一步一步帶你看過操作流程。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" data-a="tour" data-v="order">▶ 院所叫貨</button><button class="btn g" data-a="tour" data-v="spec">▶ 非常規叫貨</button>${isHQ()?'<button class="btn g" data-a="tour" data-v="ship">▶ 總倉出貨</button>':''}</div></div>`;
   const ruleC=`<div class="card"><b>常規出貨日</b><p class="sub" style="margin:2px 0 8px">出貨排程用這個算「今天出貨」「下個工作天」和逾期。所有總倉人員共用。</p><div style="display:flex;align-items:center;gap:6px"><label for="sldays" style="margin:0;white-space:nowrap">希望到貨日前</label><input id="sldays" type="number" min="0" max="10" inputmode="numeric" data-s="sldays" value="${S.sl??1}" style="width:70px"><small>個工作天出貨（不含假日）</small></div></div><div class="card"><b>AO 箱回收期限</b><p class="sub" style="margin:2px 0 8px">超過期限還沒收回，回收分頁會標「逾期」。所有總倉人員共用。</p><div style="display:flex;align-items:center;gap:6px"><label for="rdays" style="margin:0;white-space:nowrap">手術日後</label><input id="rdays" type="number" min="1" max="60" inputmode="numeric" data-s="rdays" value="${S.rd}" style="width:70px"><small>個工作天內要收回（不含假日）</small></div></div>`;
   const body=!TB||st=='me'?meC:st=='acc'?accPage()+testCard()+(FB?'':clr):st=='pl'?plCard():st=='ven'?venCard():st=='cat'?catCard():ruleC;
@@ -3611,6 +3636,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='goship'){go('ship');return}
   else if(a=='gostat'){if(S.mailOn){S.mailOn=false;$('modal').innerHTML=''}go(MODE=='stat'?'ship':'stat');return}
   else if(a=='dbseed'){dbSeed();return}
+  else if(a=='pushon'){pushOn();return}
+  else if(a=='pushoff'){pushOff();return}
   else if(a=='dbp'){S.dbp=v;S.dbo=null;render();return}
   else if(a=='dbdd'){S.dbo=S.dbo==v?null:v;render();return}
   else if(a=='dbck'){const k=t.dataset.k;if(k=='t'){const c=dbTy();S.dbt=c.includes(v)?c.filter(x=>x!=v):DBT.map(x=>x[0]).filter(x=>x==v||c.includes(x))}else{const all=dbCls(),c=S.dbc||all;S.dbc=v=='*'?(c.length==all.length?[]:null):c.includes(v)?c.filter(x=>x!=v):all.filter(x=>x==v||c.includes(x));if(S.dbc&&S.dbc.length==all.length)S.dbc=null}render();return}
