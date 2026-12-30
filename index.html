@@ -6,10 +6,10 @@
 /* ── 共用樣式 ── */
 .pkn{color:var(--mute);font-size:12px;font-weight:400;white-space:nowrap}/* v715 一包 N 顆 */
 .qw{display:inline-flex;position:relative}.qwu input.qn{padding-right:13px}.qu{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:var(--mute);pointer-events:none}/* v716 數量框內單位 */
-:root{--bg:#F3F6F5;--card:#fff;--ink:#17233A;--mute:#5E6B7A;--line:#D9E1DF;--acc:#0E7C86;--accink:#fff;--warn:#9A5A0E;--warnbg:#FBEFD9;--ok:#2F7D4F;--okbg:#DDF0E4;--blue:#2B5FA8;--bluebg:#E1EBF8;--rose:#A63B4A;--rosebg:#F8E3E6;--olv:#5C6A12;--olvbg:#ECF1D3;--ind:#4141A8;--indbg:#E5E5FA;--tea:#0D6E66;--teabg:#D5EFEC;--dbH:#ee7fac;--dbN:#257de0;--dbO:#f2a600;--dbS:#6a4ce2}
+:root{--bg:#F3F6F5;--card:#fff;--ink:#17233A;--mute:#5E6B7A;--line:#D9E1DF;--acc:#0E7C86;--accink:#fff;--warn:#9A5A0E;--warnbg:#FBEFD9;--ok:#2F7D4F;--okbg:#DDF0E4;--blue:#2B5FA8;--bluebg:#E1EBF8;--rose:#A63B4A;--rosebg:#F8E3E6;--rshbg:#FDE0DE;--rshln:#EFA39C;--rshtg:#D0332B;--olv:#5C6A12;--olvbg:#ECF1D3;--ind:#4141A8;--indbg:#E5E5FA;--tea:#0D6E66;--teabg:#D5EFEC;--dbH:#ee7fac;--dbN:#257de0;--dbO:#f2a600;--dbS:#6a4ce2}
 .sheet.wide{max-width:780px}
 .rt tr.sg td.sn{border-right:0;width:1%;padding:0}
-:root[data-theme="dark"]{--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--rshbg:#4C1A1A;--rshln:#8E3530;--rshtg:#E0453C;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{overflow-y:scroll;scrollbar-gutter:stable}
@@ -238,7 +238,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .t7{background:var(--teabg);color:var(--tea)}
 .t8{background:var(--ok);color:var(--card)}
 .t4{background:var(--bg);color:var(--mute)}
-.tcx{background:var(--rose);color:var(--card)}
+.tcx{background:var(--rose);color:var(--card)}.trsh{background:var(--rshtg);color:#fff;font-weight:700}
 .tstk{background:#efe7fb;color:#6b3fa0}
 .tw{background:var(--warnbg);color:var(--warn)}
 .ivg{display:grid;grid-template-columns:1fr 44px 44px 78px;gap:4px 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}.ivg.h{border-top:0;padding:6px 0 2px;font-size:12px;color:var(--mute)}.ivg>span{text-align:center}.ivg input{width:72px;text-align:center;font-weight:700;font-size:15px;padding:4px}
@@ -547,7 +547,7 @@ body.slipopen>#wrap,body.slipopen>#bar,body.slipopen>.appbar{display:none!import
 .mbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;width:min(560px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;background:#1B2638;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
 .mbt{display:flex;flex-direction:column;align-items:center;text-align:center}
 .mbt small{color:#c9d3df;font-size:12px}
-.mba{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mba{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.mbr{display:none}
 .mbar .btn[disabled]{opacity:.4}
 .mbar .btn.o{background:transparent;border:1px solid #8a97a8;color:#fff}
 .board1.hasm{padding-bottom:130px}
@@ -729,6 +729,7 @@ body.slipopen>#wrap,body.slipopen>#bar,body.slipopen>.appbar{display:none!import
 .sck{padding-top:2px}
 .sck .ckl{margin:0}
 .srw.u3,.srw.u2{box-shadow:none;padding-left:0}
+.srw.rsh{background:var(--rshbg);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}.srw.rsh+.srw{border-top-color:transparent}.sgx.rsh{background:var(--rshbg);border-color:var(--rshln)}.vg .vrw.rsh{margin:0;padding-left:12px;padding-right:12px;background:var(--rshbg);border-color:var(--rshln)}
 .srw.on{background:rgba(14,124,134,.10);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
 .srw.on+.srw{border-top-color:transparent}
 .sits li{font-size:14.5px;line-height:1.7}
@@ -827,7 +828,7 @@ circle.dbm{stroke:var(--card);stroke-width:2}
 .dbz td{color:var(--mute)}.dbz .dbrt{visibility:hidden}
 .dbq{margin:0 0 12px}.dbq input{width:100%;margin:0}.dbqs{background:var(--card);border-radius:10px}.dbqs:not(:empty){border:1px solid var(--line);margin-top:6px;overflow:hidden}
 .dbsgi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}.dbsgi:first-child{border-top:0}.dbsgi:hover{background:var(--bg)}.dbsgi .dbin{display:inline-flex;margin:0;flex:none}.dbsgn{flex:1;min-width:0;font-weight:600}.dbsgi .dbmu{flex:none;font-size:13px}.dbsg0{padding:10px 12px;color:var(--mute);font-size:13.5px}
-.dbil{padding:0;font:inherit;font-weight:inherit;color:inherit;text-align:left;text-decoration:underline dotted var(--mute);text-underline-offset:3px}.dbil:hover{color:var(--acc)}
+.dbil{padding:0;font:inherit;font-weight:inherit;color:inherit;text-align:left;text-decoration:underline dotted var(--mute);text-underline-offset:3px}.dbil:hover{color:var(--acc)}.dbvb{padding:0;font:inherit;color:inherit;text-decoration:underline dotted var(--mute);text-underline-offset:3px}
 .dbih{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;margin:0}.dbih .dbin{margin:0}.dbisub{font-size:13px;margin:4px 0 12px}
 .dbiw .dbks.dbik{grid-template-columns:repeat(4,minmax(0,1fr))}.dbiw .nw{white-space:nowrap}.dbiw .dbtb td:not(.n){text-align:left}.dbon{display:none}.dbic{margin-top:12px}.dbmo{margin-top:8px;font-size:13.5px;padding:0}
 .dbsts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -836,8 +837,8 @@ circle.dbm{stroke:var(--card);stroke-width:2}
 .dbsv small{font-size:12.5px;font-weight:400;color:var(--mute)}
 .dbbk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .dbbk:last-child{border-bottom:0}
-.dbbk b{font-size:17px}
-.dbov{font-size:12px;color:var(--rose);background:var(--rosebg);border-radius:4px;padding:1px 6px;margin-left:8px;white-space:nowrap}
+.dbbk b{font-size:17px}.dbbv{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px;text-align:right}.dbbn{white-space:nowrap}.dbbn small{color:var(--mute);font-size:13px;margin-left:6px}.dbbk>span:first-child{white-space:nowrap}
+.dbov{font-size:12px;color:var(--rose);background:var(--rosebg);border-radius:4px;padding:1px 6px;white-space:nowrap}
 .dbft{font-size:12.5px;color:var(--mute);margin-top:6px}
 /* ── 螢幕寬 ≥ 600px ── */
 @media (min-width:600px){
@@ -956,7 +957,7 @@ circle.dbm{stroke:var(--card);stroke-width:2}
 .rxsum b{flex-basis:100%;order:3}
 .ntr .ntm{display:block;margin-top:2px}
 .fchs.f5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.fchs.f5 .fch.fa{grid-column:1/4;order:-2}.fchs.f5 .fch.wtc{grid-column:4/6;order:-1;flex-direction:row!important;justify-content:center;gap:4px;margin-left:0}
+.mbr{display:block;flex-basis:100%;height:0;margin-top:-8px}.fchs.f5 .fch.fa{grid-column:1/4;order:-2}.fchs.f5 .fch.wtc{grid-column:4/6;order:-1;flex-direction:row!important;justify-content:center;gap:4px;margin-left:0}
 .fchs.f5 .fch{padding:7px 2px;font-size:13px;white-space:nowrap;text-align:center}
 .fchs.f5 .fch:not(.fa){display:flex;flex-direction:column;align-items:center;line-height:1.25;border-radius:12px;padding:6px 2px}
 .fchs.f5 .fch:not(.fa) b{margin-left:0;font-size:15px}
@@ -1018,7 +1019,7 @@ circle.dbm{stroke:var(--card);stroke-width:2}
 }
 /* ── 夜間模式 ── */
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark;--dbH:#e24d8b;--dbN:#338ced;--dbO:#d28e05;--dbS:#9887ef}
+:root:not([data-theme="light"]){--bg:#0F1A24;--card:#17242F;--ink:#E7EEF2;--mute:#9AABB8;--line:#2A3A47;--acc:#4CC3CC;--accink:#0A1A20;--warn:#F0B35E;--warnbg:#3A2C14;--ok:#7BD39B;--okbg:#183626;--blue:#8DB6EE;--bluebg:#1C2E48;--rose:#F0909C;--rosebg:#40202A;--rshbg:#4C1A1A;--rshln:#8E3530;--rshtg:#E0453C;--olv:#C9D77A;--olvbg:#2E3313;--ind:#B4B4F5;--indbg:#26264A;--tea:#7FD6CC;--teabg:#123632;color-scheme:dark;--dbH:#e24d8b;--dbN:#338ced;--dbO:#d28e05;--dbS:#9887ef}
 :root:not([data-theme="light"]) .vc1 .vnm{color:#f08cb4}
 :root:not([data-theme="light"]) .vc2 .vnm{color:#7cbbea}
 :root:not([data-theme="light"]) .vc3 .vnm{color:#b49cf0}
@@ -1051,6 +1052,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 }
 .catb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.catb>.btn{min-height:42px;display:inline-flex;align-items:center;cursor:pointer;margin:0}.catt td:nth-child(2),.catt td:nth-child(4){white-space:nowrap}.catb small{color:var(--mute)}.cats{display:flex;gap:6px;margin:8px 0 0}.cats .tag{margin-left:0!important}.catw{overflow-x:auto;margin-top:8px}.catt{border-collapse:collapse;width:100%;font-size:13px}.catt th,.catt td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.catt th{color:var(--mute);font-weight:500}.catt small{color:var(--mute)}.cato{color:var(--mute);text-decoration:line-through;word-break:break-word}.catn{color:var(--warn);font-weight:600;word-break:break-word}
 .hqf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media (max-width:599px){.hqf3{grid-template-columns:1fr 1fr}.hqf3>select:last-child{grid-column:span 2}.hqd{grid-template-columns:1fr 1fr!important}.hqd>select{grid-column:span 2}}
+.zbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}.zbx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.zbx.zcall{background:rgba(140,110,200,.08);border-color:rgba(140,110,200,.35)}.zbx.zout{background:rgba(90,110,210,.08);border-color:rgba(90,110,210,.35)}.zbx.zback{background:rgba(230,150,60,.1);border-color:rgba(230,150,60,.45)}.zbx.zok{background:rgba(60,150,90,.08);border-color:rgba(60,150,90,.35)}.zbh{display:flex;flex-direction:column;gap:2px}.zbh span{font-size:13px;color:var(--mute)}.zrr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}.zbb{display:flex;flex-wrap:wrap;gap:6px}.zut{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 12px}.zur{display:grid;grid-template-columns:1fr auto 64px;align-items:center;gap:8px;margin:0;font-size:13px}.zur input{margin:0;padding:6px 8px;text-align:center}.zur small{color:var(--mute)}.zlt{overflow-x:auto}.zlt table{border-collapse:collapse;width:100%;font-size:13px}.zlt th,.zlt td{border:1px solid var(--line);padding:5px 7px;text-align:center;white-space:nowrap}.zlt td:first-child,.zlt th:first-child{text-align:left;white-space:normal}
 </style>
 <header class="appbar">梓程牙材叫貨系統</header>
 <div class="wrap" id="wrap">
@@ -1059,7 +1061,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261230094946';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261230161729';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -1231,6 +1233,7 @@ const Store=(()=>{
     async add(o){await init();const base=o.no,sfx='bcdefghijk';let no=base,err=null;
       const mk=n=>{const id=n+'-'+Math.random().toString(36).slice(2,5);return {id,doc:JSON.parse(JSON.stringify(withLs({...o,no:n,createdAt:Date.now(),...(fbm?{op:1}:{})})))}};
       if(o.rxno&&base==o.rxno){/* v334：換貨出貨單沿用 R 退換貨單號（R 號已由退換貨單佔用），不另佔號 */const {id,doc}=mk(base);if(mode=='db')await col.doc(id).set(doc);else{const a=lread();a.push({id,...doc});lwrite(a);emit(a)}return id}
+      if(mode=='db'&&!fbm){/* v733 預覽版（Claude 資料庫）沒有 Firebase batch／ordno，原本一律送出失敗：照本機模式避開重號後直接存 */let k=0;while(cache.some(x=>x.no==no)&&k<10)no=base+sfx[k++];const {id,doc}=mk(no);await col.doc(id).set(doc);o.no=no;return id}
       if(mode=='db'){for(let k=0;k<6;k++){const {id,doc}=mk(no);try{const b=fdb.batch();b.set(col.doc(id),doc);b.set(fdb.collection('ordno').doc(String(no)),{at:Date.now(),clinic:o.clinic||''});await b.commit();o.no=no;return id}catch(e){err=e;if(!e||e.code!='permission-denied')throw e;no=base+sfx[k]}}
         /* 6 次都被拒＝多半是規則還沒加 ordno：不佔號直接存 */const {id,doc}=mk(base);await col.doc(id).set(doc);o.no=base;return id}
       const a=lread();let k=0;while(a.some(x=>x.no==no)&&k<10)no=base+sfx[k++];const {id,doc}=mk(no);a.push({id,...doc});lwrite(a);emit(a);o.no=no;return id},
@@ -1545,7 +1548,7 @@ const odone=o=>!!o.cx||!!(o.items.length&&o.items.every(i=>i.st=='已出貨'||i.
 const usort=(a,b)=>(!!a.cx-!!b.cx)||(odone(a)-odone(b))||(udk(a)-udk(b))||((a.createdAt||0)-(b.createdAt||0));
 const stCls=st=>st=='已取消'?'t4':st=='已出貨'?'t1':st=='待確認'?'t0':(st=='待向廠商叫貨'||st=='已向廠商叫貨')?'t2':'t3';
 const HELD='已備貨待併單';
-const isReady=r=>READY.includes(r.i.st)||r.i.st==HELD;/* 備貨狀態已取消：舊資料的「已備貨待併單」直接算可出貨 */
+const isReady=r=>(READY.includes(r.i.st)||r.i.st==HELD)&&!zWait(r);/* v732：Zygoma 等借貨到齊才可出貨 *//* 備貨狀態已取消：舊資料的「已備貨待併單」直接算可出貨 */
 const PREV={'已備貨待併單':'待確認','總倉出貨':'待確認','待向廠商叫貨':'待確認','已向廠商叫貨':'待向廠商叫貨','廠商到貨':'已向廠商叫貨','已出貨':'總倉出貨'};
 const prevOf=i=>(i.h&&i.h.length?i.h[i.h.length-1]:PREV[i.st])||'待確認';
 const lockSh=i=>!!i.sh&&i.st!='已出貨';
@@ -1554,8 +1557,8 @@ const CK=a=>{S.ck=S.ck||{};return S.ck[a]||(S.ck[a]={})},kOf=r=>r.o.id+':'+r.x,M
 const ckOn=(a,rs)=>rs.length>0&&rs.every(r=>CK(a)[kOf(r)]),ckSel=(a,pool)=>pool.filter(r=>CK(a)[kOf(r)]);
 const ckBox=(a,rs,lab,cls)=>`<label class="ckl${cls?' '+cls:''}"><input type="checkbox" data-s="ck" data-k="${a}" data-m="${MK(rs)}" ${ckOn(a,rs)?'checked':''} aria-label="${lab?'':'勾選'}">${lab||''}</label>`;
 const ckBtn=(a,v,lab,n,cls)=>`<button class="btn ${cls||''} sm" data-a="ckgo" data-k="${a}" data-v="${v}" ${n?'':'disabled'}>${lab}${n?`（${n}）`:''}</button>`;
-const ofBtn=(k,sel)=>{const L=sel.filter(r=>!lockSh(r.i)&&r.i.st!='已出貨');if(!L.length)return '';const all=L.every(r=>r.i.of);return `<button class="btn sm ${all?'o':'ofb'}" data-a="ckgo" data-k="${k}" data-v="${all?'of0':'of1'}">${all?'取消副廠':'設為副廠'}（${L.length}）</button>`};
-const ckBar=(a,sel,sub,btns)=>sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${new Set(sel.map(r=>r.o.id)).size} 張訂單 · ${sel.length} 項（${sel.reduce((t,r)=>t+r.i.q,0)} 件）</b>${sub?`<small>${sub}</small>`:''}</div><div class="mba">${btns}<button class="btn o sm" data-a="ckclr" data-k="${a}">清除</button></div></div>`:'';
+const ofBtn=(k,sel)=>{const L=sel.filter(r=>!lockSh(r.i)&&r.i.st!='已出貨'&&r.o.type!='ao');/* v736 om：AO 箱（含 AO 單的租借器械）不需要設為副廠 */if(!L.length)return '';const all=L.every(r=>r.i.of);return `<button class="btn sm ${all?'o':'ofb'}" data-a="ckgo" data-k="${k}" data-v="${all?'of0':'of1'}">${all?'取消副廠':'設為副廠'}（${L.length}）</button>`};
+const ckBar=(a,sel,sub,btns)=>sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${new Set(sel.map(r=>r.o.id)).size} 張訂單 · ${sel.length} 項（${sel.reduce((t,r)=>t+r.i.q,0)} 件）</b>${sub?`<small>${sub}</small>`:''}</div><div class="mba">${btns}<button class="btn o sm" data-a="ckclr" data-k="${a}">取消勾選</button></div></div>`:'';
 /* 品名拆兩行：第一行品牌＋類別，第二行尺寸規格 */
 function nameParts(n){let t=String(n).replace(/（特殊規格）/,'').trim();t=t.replace(/^\(H\)\s*/,'Hiossen ').replace(/^\(N\)\s*/,'Nobel ');const m=/^(Hiossen|Nobel|Straumann)\s+(.*)$/.exec(t);if(!m)return [t,''];const b=m[1],r=m[2];let x;
   if(x=/^Mua\s+(.*)$/i.exec(r))return [b+' MUA',x[1].replace(/°(?=\d)/,'° ')];
@@ -1963,7 +1966,7 @@ function minePage(){
     <div class="prog" aria-hidden="true"><i style="width:${n?Math.round(d/n*100):0}%"></i></div><div class="oline"><span class="tag ${ao?'t3':'t4'}">${ao?'AO 箱':'常規'}</span>${o.demo?'<span class="tag t4">範例</span>':''}<span class="osum">叫貨 ${md(o.od)} · 到貨 ${o.nd?'不指定':md(o.eta)} · ${one?`${n} 項 ${o.items.reduce((t,i)=>t+i.q,0)} 件`:gk.map(k=>`${k} ${gm[k].L.length}`).join('、')}</span>${o.cx||!hqMark(o)?'':hqMark(o)+'<span class="chev" aria-hidden="true" style="visibility:hidden">▾</span>'}</div></summary>
     ${o.cx?`<div class="sub" style="margin:0 0 6px">取消原因：${esc(o.cxr||'')}${o.cxBy?' · '+esc(o.cxBy):''}</div>`:chgTxt(o)?`<div class="hint" style="margin:0 0 6px">${chgTxt(o)}</div>`:''}
     <div class="meta"><span>叫貨</span><b>${md(o.od)} ${esc(o.tm)}</b><span>預估到貨</span><b>${eta}</b>${ao?`<span>手術日</span><b>${md(o.surg)}${o.surgT?' '+esc(o.surgT):''}</b>`:(o.surg||o.sn)?`<span>手術日</span><b>${o.surg?md(o.surg)+(o.surgT?' '+esc(o.surgT):''):'診所備貨'}</b>`:''}${o.pt?`<span>患者</span><b>${esc(o.pt)}</b>`:''}${o.zone?`<span>術區</span><b>${esc(o.zone)}</b>`:''}<span>醫師</span><b>${esc(o.doc||"—")}</b>${o.lab?`<span>技工所</span><b>${esc(o.lab)}</b>`:''}${o.rush?'<span>配送</span><b style="color:var(--rose)">特急件（拉拉）・運費院所自付</b>':''}<span>登記</span><b>${esc(o.staff)}</b>${dst(o)!=o.clinic?`<span>送貨地點</span><b>${esc(dst(o))}</b>`:''}${isDr(o.clinic)&&o.dph?`${o.dcl&&o.dcl!=dst(o)?`<span>院所名稱</span><b>${esc(o.dcl)}</b>`:''}${o.daddr?`<span>送貨地址</span><b>${esc(o.daddr)}</b>`:''}${o.dph?`<span>聯絡電話</span><b>${esc(o.dph)}</b>`:''}`:''}</div>
-    ${gk.map(k=>{const g=gm[k],gk2='mg:'+o.id+':'+k,gOpen=S.b4o[gk2]!=null?S.b4o[gk2]:!(k=='已出貨'&&gk.length>1);const rows=ITG(g.L,i=>`${NMg(i)}${shT(i)}${dvBtn(o,i)}${!ao&&lnI(i)&&i.st=='已出貨'?` <small>已歸還 ${i.rc||0}/${i.q}</small>`:''}${ao&&i.st=='已出貨'?` <small>已收回 ${i.rc||0}/${i.q} 箱${i.rent?'・器械組 '+(i.rk||0)+'/'+i.q:''}</small>`:''}`);return one?`<div class="sgrp">${rows}</div>`:`<details class="sgrp fold" data-k="${esc(gk2)}" ${gOpen?'open':''}><summary><span class="tag ${g.c}">${k}</span><small>${g.L.length} 項・${g.L.reduce((t,i)=>t+i.q,0)} 件</small></summary>${rows}</details>`}).join('')}${tnLine(o)}${rtOK(o)?`<div class="rtb">${rtBtn(o)}</div>`:''}${rOpen(o)?`<div class="hint" style="margin:6px 0 0">${rTag(o)} ${ao?'AO 箱':'租借器械'}使用完畢請盡快寄回管理處。</div>`:''}${odone(o)?'':editBox(o)}</details>`});
+    ${gk.map(k=>{const g=gm[k],gk2='mg:'+o.id+':'+k,gOpen=S.b4o[gk2]!=null?S.b4o[gk2]:!(k=='已出貨'&&gk.length>1);const rows=ITG(g.L,i=>`${NMg(i)}${shT(i)}${dvBtn(o,i)}${!ao&&!o.zgo&&lnI(i)&&i.st=='已出貨'?` <small>已歸還 ${i.rc||0}/${i.q}</small>`:''}${ao&&i.st=='已出貨'?` <small>已收回 ${i.rc||0}/${i.q} 箱${i.rent?'・器械組 '+(i.rk||0)+'/'+i.q:''}</small>`:''}`);return one?`<div class="sgrp">${rows}</div>`:`<details class="sgrp fold" data-k="${esc(gk2)}" ${gOpen?'open':''}><summary><span class="tag ${g.c}">${k}</span><small>${g.L.length} 項・${g.L.reduce((t,i)=>t+i.q,0)} 件</small></summary>${rows}</details>`}).join('')}${tnLine(o)}${rtOK(o)?`<div class="rtb">${rtBtn(o)}</div>`:''}${rOpen(o)?`<div class="hint" style="margin:6px 0 0">${rTag(o)} ${ao?'AO 箱':'租借器械'}使用完畢請盡快寄回管理處。</div>`:''}${odone(o)?'':editBox(o)}</details>`});
   return h}
 const mtBar=()=>`<div class="cbar">${mclSel()}<label style="margin-top:0">篩選</label><div class="seg" style="flex-wrap:wrap">${[['reg','一般叫貨'],['ao','AO 箱＆租借'],['rx','退換貨']].map(([v,l])=>`<button class="chip ${mtV()==v?'on':''}" data-a="mt" data-v="${v}" aria-pressed="${mtV()==v}">${l}</button>`).join('')}</div></div>`;
 /* v300 om：總倉／管理員的我的訂單可選院所，預設只看自己叫的單（S.mcl：''＝我叫的單、'__all'＝全部院所、其他＝該院所） */
@@ -2002,9 +2005,9 @@ function boardView(){
   const f1=c1.filter(fq),f3=c3.filter(fq),f4=c4.filter(fq);
   const NM=i=>{let [b,c,n]=itemCols(i.n);if(c=='耗材'){n=dn(i.n);b=''}return `<div class="sln">${BRT(b)}${c?`<span class="scat">${esc(c)}</span>`:''}<span class="sit">${esc(n||dn(i.n))} <b>× ${i.q}</b>${edT(i)}</span></div>`};
   /* 訂單號可點開看詳細（叫貨日、醫師、患者、登記人員…），平常收起來 */
-  const META=(o,x,nx)=>`${x||''}<div class="smeta">${OLK(o)}${diff(o)}${o.rush?' · <b style="color:var(--rose)">特急件</b>':''}${hqStk(o)?' <span class="tag tstk">總倉備貨</span>':''}</div>${o.note?`<div class="snote${(S.nop||{})[o.id]?' op':''}" data-a="nop" data-v="${esc(o.id)}" title="點一下展開／收合">備註：${esc(o.note)}</div>`:''}${nx?'':XO(o)}`;/* om：備註自己一行，平常只顯示一行（…），點了展開 *//* nx：明細框放到列尾、橫跨整列（v252，om） */
+  const META=(o,x,nx)=>`${x||''}<div class="smeta">${OLK(o)}${diff(o)}${o.rush?' <span class="tag trsh">特急件</span>':''}${hqStk(o)?' <span class="tag tstk">總倉備貨</span>':''}</div>${o.note?`<div class="snote${(S.nop||{})[o.id]?' op':''}" data-a="nop" data-v="${esc(o.id)}" title="點一下展開／收合">備註：${esc(o.note)}</div>`:''}${nx?'':XO(o)}`;/* om：備註自己一行，平常只顯示一行（…），點了展開 *//* nx：明細框放到列尾、橫跨整列（v252，om） */
   const DT=(o,sub)=>`<div class="sd">${o.nd?'<span class="nd">不指定</span>':mdn(o.eta)}</div><div class="ss">${sub||(o.nd?'':'希望到貨')}</div>`;
-  const ROW=(r,right,dest)=>`<div class="srw u${lvOf(r)}${dest?'':' o1'}"><div class="sxl${dest?'':' one'}">${dest?`<div class="sdest">${esc(dst(r.o))}</div>`:''}${NM(r.i)}${META(r.o,'',1)}</div><div class="sxr">${right}</div>${XO(r.o)}</div>`;
+  const ROW=(r,right,dest)=>`<div class="srw u${lvOf(r)}${rshR(r)?' rsh':''}${dest?'':' o1'}"><div class="sxl${dest?'':' one'}">${dest?`<div class="sdest">${esc(dst(r.o))}</div>`:''}${NM(r.i)}${META(r.o,'',1)}</div><div class="sxr">${right}</div>${XO(r.o)}</div>`;
   /* 同一張訂單、同品牌同類別合成一列：標題共用，品項小字逐行列出（同出貨排程） */
   const IC=i=>{let [b,c,n]=itemCols(i.n);if(c=='耗材'){n=dn(i.n);b=''}return {b,c,n:n||dn(i.n)}};
   const GRPB=rs=>{const m=new Map();rs.forEach(r=>{const x=IC(r.i),k=r.o.id+'|'+x.b+'|'+x.c;if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.values()]};
@@ -2015,7 +2018,7 @@ function boardView(){
     BODY=g=>GRPB(g).map(s=>(/scat|sbr/.test(HD(s[0]))?HD(s[0]):'')+LN(s)).join('');/* v466 om：後台全區單一品項也換行（標籤一行、品項下一行） */
   const HD=r=>{const x=IC(r.i);return `<div class="sh1">${x.b?BRT(x.b):''}${x.c?`<span class="scat">${esc(x.c)}</span>`:''}</div>`};
   
-  const ROWG=(g,right,dest,ck,on,mx,bd)=>{const r=g[0],lv=Math.max(...g.map(lvOf));const one1=false;/* AO 箱有患者行，不擠成一行 */return `<div class="srw u${lv}${one1&&!mx&&!/class="tag/.test(right)&&right.replace(/<[^>]*>/g,'').length<=10?' o1':''}${ck?' hk':''}${on?' on':''}">${ck?`<div class="sck">${ck}</div>`:''}<div class="sxl${one1?' one':''}">${dest?`<div class="sdest">${esc(dst(r.o))}</div>`:''}${bd||BODY(g)}${META(r.o,mx,1)}</div><div class="sxr">${right}</div>${XO(r.o,g.length)}</div>`};
+  const ROWG=(g,right,dest,ck,on,mx,bd)=>{const r=g[0],lv=Math.max(...g.map(lvOf));const one1=false;/* AO 箱有患者行，不擠成一行 */return `<div class="srw u${lv}${g.some(rshR)?' rsh':''}${one1&&!mx&&!/class="tag/.test(right)&&right.replace(/<[^>]*>/g,'').length<=10?' o1':''}${ck?' hk':''}${on?' on':''}">${ck?`<div class="sck">${ck}</div>`:''}<div class="sxl${one1?' one':''}">${dest?`<div class="sdest">${esc(dst(r.o))}</div>`:''}${bd||BODY(g)}${META(r.o,mx,1)}</div><div class="sxr">${right}</div>${XO(r.o,g.length)}</div>`};
   const byItem=(x,y)=>itemRank(x.i.n)-itemRank(y.i.n)||brandRank(x.i.n)-brandRank(y.i.n)||String(dn(x.i.n)).localeCompare(dn(y.i.n),'en',{numeric:true});
   /* ① 待確認：一張訂單一組 */
   const SKU=S.bt==0&&S.stk&&S.stk.items?stkUsed():null,SOLD=SKU&&stkOld(),stkB=(k,q,pre)=>{if(!(k in S.stk.items))return '';const s=stkNum(S.stk.items[k]);if(s==null)return '';const a=s-(SKU[k]||0);
@@ -2023,7 +2026,7 @@ function boardView(){
     stkT=r=>{if(!SKU)return '';const k=stkKey(r.i),q=+r.i.q||0;if(!k)return '';/* 已設副廠只看副廠庫存；還沒設的看原廠，副廠有記錄就多一個「副廠」標籤（HAB、Transfer、Analog 才有副廠） */
     return r.i.of?stkB(k,q,''):stkB(k,q,'')+stkB('副:'+k,q,'副廠 ')};
   const b1=(()=>{const bo=grpBy(f1,r=>r.o.id);return Object.keys(bo).map(id=>{const rs=bo[id],o=rs[0].o,left=o.items.length-rs.length;
-    return `<div class="sgx"><div class="sgh cfh"><div class="sgt">${ckBox('conf',rs)}<b>${esc(dst(o))}</b><span class="sgn sgq">${rs.length} 項</span>${hqStk(o)?'<span class="tag tstk">總倉備貨</span>':''}</div><div class="sgr"><span class="sdt">${o.nd?'到貨不指定':'到貨 '+mdn(o.eta)}</span></div><div class="sg2"><span class="sg2l">${OLK(o)}${left?`<small>已處理 ${left}/${o.items.length}</small>`:''}</span><span class="cft">${o.rush?'<span class="tag t2">特急件</span>':''}</span></div></div>${chgTxt(o)?`<div class="hint" style="margin:6px 0 4px;font-size:13px"><span class="tag t0">院所已修改</span> ${chgTxt(o)}</div>`:''}`
+    return `<div class="sgx${o.rush?' rsh':''}"><div class="sgh cfh"><div class="sgt">${ckBox('conf',rs)}<b>${esc(dst(o))}</b><span class="sgn sgq">${rs.length} 項</span>${hqStk(o)?'<span class="tag tstk">總倉備貨</span>':''}</div><div class="sgr"><span class="sdt">${o.nd?'到貨不指定':'到貨 '+mdn(o.eta)}</span></div><div class="sg2"><span class="sg2l">${OLK(o)}${left?`<small>已處理 ${left}/${o.items.length}</small>`:''}</span><span class="cft">${o.rush?'<span class="tag trsh">特急件</span>':''}</span></div></div>${chgTxt(o)?`<div class="hint" style="margin:6px 0 4px;font-size:13px"><span class="tag t0">院所已修改</span> ${chgTxt(o)}</div>`:''}`
       +`<div class="srw c1"><div class="sxl">`+GRPB(rs).map((g,_,GA)=>{const hd=HD(g[0]),hh=/scat|sbr/.test(hd),one=hh&&g.length==1,solo=GA.length==1;/* v342 om：只有一個類別時不重複出現勾選框；v466 om：單一品項也換行 */
       return `<div class="cfg${one&&CK('conf')[kOf(g[0])]?' on':''}">${hh?`<div class="cfc">${solo?'':ckBox('conf',g)}</div>${hd}`:''}${g.map(r=>`<div class="cfc">${one?'':ckBox('conf',[r])}</div><div class="cfi${!one&&CK('conf')[kOf(r)]?' on':''}">${OFT(r.i)}${esc(IC(r.i).n)} <b>× ${r.i.q}</b>${stkT(r)}${edT(r.i)}</div>`).join('')}</div>`}).join('')+`${(m=>m?`<div class="smeta">${m}</div>`:'')([dst(o)!=o.clinic?'叫貨：'+esc(o.clinic):'',o.note?'備註：'+esc(o.note):''].filter(Boolean).join(' · '))}${XO(o)}</div></div></div>`}).join('')})();/* 待確認：訂單號放標題列與院所同排（v254，om） */
   /* ③ 可出貨（送貨地點＋出貨日合併，參考出貨排程）：一個送貨地點一個綠框，最急的排最上面；框內依出貨日排序。
@@ -2073,15 +2076,17 @@ function boardView(){
   /* v646 om：退換貨「已收到・總倉收著」的品項也在登錄庫存登錄（類型 院所退回入庫），登錄後退換貨單記已登錄入庫 */
   const XI=isHQ()?rxInL().filter(x=>!q||[x.clinic,x.no,...(x.items||[]).flatMap(y=>[y.n,dn(y.n)])].some(v=>String(v||'').toLowerCase().includes(q))).map(x=>({o:x,x:0,i:{q:(x.items||[]).reduce((t,y)=>t+(+y.q||0),0)}})):[],xsl=S.bt==3?ckSel('rxin',XI):[];
   const b4x=XI.length?`<div class="sgx rxin"><div class="sgh cfh"><div class="sgt">${ckBox('rxin',XI)}<b>↩️ 院所退回入庫</b><span class="sgn sgq">${XI.length} 張</span></div></div>${XI.map(r=>{const x=r.o;return `<div class="srw hk${CK('rxin')[kOf(r)]?' on':''}"><div class="sck">${ckBox('rxin',[r])}</div><div class="sxl"><div class="rxim"><b>${esc(x.clinic)}</b><small>退換貨 #${esc(x.no)} · 收到 ${md(iso(new Date(rxAt(x,'已收到退貨'))))}</small></div>${(x.items||[]).map(y=>`<div class="rxil"><span class="tag ${y.k=='換貨'?'t3':'t4'}">${esc(y.k)}</span><span>${esc(dn(y.n))}</span><b>× ${+y.q||0}</b></div>`).join('')}</div><div class="sxr"></div></div>`}).join('')}</div>`:'';
+  /* v732 om：Zygoma 借貨歸還廠商（出項，類型「歸還廠商（租借器械）」），在登錄庫存匯出、按已登錄 */
+  const ZR=isHQ()?zRetL():[],b4z=ZR.length?`<div class="sgx rxin"><div class="sgh cfh"><div class="sgt">${ckBox('zret',ZR.map(r=>({o:{id:r.o.id},x:0})))}<b>↩️ Zygoma 歸還廠商</b><span class="sgn sgq">${ZR.length} 批</span></div></div>${ZR.map(r=>{const t=r.i.zb.ret;return `<div class="srw hk${CK('zret')[r.o.id+':0']?' on':''}"><div class="sck">${ckBox('zret',[{o:{id:r.o.id},x:0}])}</div><div class="sxl"><div class="rxim"><b>${esc(dst(r.o))} #${esc(r.o.no)}</b><small>歸還 ${md(iso(new Date(t.at)))} · ${esc(t.by||'')}</small></div>${Object.keys(t.q).map(c=>`<div class="rxil"><span>${esc(dn(zNm(c)).replace(/（特殊規格）/,''))}</span><b>× ${t.q[c]}</b></div>`).join('')}</div><div class="sxr"><button class="btn sm g" data-a="zrreg" data-v="${esc(r.o.id)}">✓ 已登錄</button></div></div>`}).join('')}</div>`:'',zund=(S.lastZr||[]).length?`<div class="fbar"><span>已登錄 Zygoma 歸還 ${S.lastZr.length} 批</span><button class="btn sm" data-a="zrundo">復原</button></div>`:'';
   /* ④ 登錄庫存：已出貨、還沒登錄庫存系統的品項，依「叫貨院所」分組（登錄庫存要依叫貨院所對帳）；登錄完就移走 */
   const g4=grpBy(f4,r=>dst(r.o)),/* om 11-16：一個送貨地點一張卡片（原本依叫貨院所分組） */k4=Object.keys(g4).sort((x,y)=>Math.min(...g4[x].map(r=>r.i.at||0))-Math.min(...g4[y].map(r=>r.i.at||0))||x.localeCompare(y,'zh'));
   const lrx=(S.lastRx||[]).map(id=>(S.rx||[]).find(x=>x.id==id)).filter(x=>x&&x.rdf),undx=lrx.length?`<div class="fbar"><span>已登錄院所退回入庫 ${lrx.length} 張</span><button class="btn sm" data-a="unrxin">復原</button></div>`:'';
   const und=undx+(S.lastReg?`<div class="fbar"><span>已登錄 ${esc(S.lastReg.c)}（${S.lastReg.m.split(',').length} 項）</span><button class="btn sm" data-a="unregcl" data-m="${esc(S.lastReg.m)}">復原</button></div>`:'');
-  const tdb=isHQ()?`<div class="dsbar tdb">${f4.length?ckBox('reg',f4,`全選（${f4.length} 項）`,'all'):''}<button class="btn sm" style="margin-left:auto" data-a="todaycsv" title="已出貨、還沒登錄庫存的品項，一個品項一列，匯入庫存系統；進項、出項分成兩個檔；有勾選只匯出勾選的">${(n=>n?`匯出勾選品項（${n}）`:'匯出未登錄出貨品項')(ckSel('reg',f4).length+ckSel('rxin',XI).length)}</button>${S.tdMsg?`<span>${esc(S.tdMsg)}</span>`:''}</div>`:'';
+  const tdb=isHQ()?`<div class="dsbar tdb">${f4.length?ckBox('reg',f4,`全選（${f4.length} 項）`,'all'):''}<button class="btn sm" style="margin-left:auto" data-a="todaycsv" title="已出貨、還沒登錄庫存的品項，一個品項一列，匯入庫存系統；進項、出項分成兩個檔；有勾選只匯出勾選的">${(n=>n?`匯出勾選品項（${n}）`:'匯出未登錄出貨品項')(ckSel('reg',f4).length+ckSel('rxin',XI).length+ZR.filter(r=>CK('zret')[r.o.id+':0']).length)}</button>${S.tdMsg?`<span>${esc(S.tdMsg)}</span>`:''}</div>`:'';
   const b4=tdb+und+(k4.map(c=>{const rs=g4[c].sort((x,y)=>(x.i.at||0)-(y.i.at||0)||byItem(x,y)),shs=[...new Set(rs.map(r=>r.i.sh).filter(Boolean))],cs=[...new Set(rs.map(r=>r.o.clinic).filter(d=>d!=c))];
     return `<div class="sgx"><div class="sgh cfh"><div class="sgt">${isHQ()?ckBox('reg',rs):''}<b>📦 ${esc(c)}</b><span class="sgn sgq">${rs.length} 項</span></div>${cs.length?`<div class="sg2"><span class="sg2l"><small>叫貨院所：${cs.map(esc).join('、')}</small></span></div>`:''}</div>
       ${GRP(rs,r=>r.i.sh||r.i.in||'_'+r.o.id).map(sg=>{const sh=sg[0].i.sh;/* om 11-16：標題不寫「送到」，改在每張出貨單標出送到哪 *//* v320 om：以出貨單為單位，一張出貨單一格貨運單號 */
-        return (!sh&&sg[0].i.in?`<div class="shh"><span>點收單 <button class="link" style="padding:0;font-size:12px" data-a="invw" data-v="${esc(sg[0].i.in)}">${esc(sg[0].i.in)}</button> · ${esc(vendorOf(sg[0].i.n))} · 到貨 ${md(iso(new Date(sg[0].i.ra||sg[0].i.at)))}</span></div>`:'')+(sh?`<div class="shh"><span>出貨單 ${isHQ()?`<button class="link" style="padding:0;font-size:12px" data-a="slipview" data-v="${esc(sh)}">${esc(sh)}</button>`:esc(sh)}</span>${isHQ()?tnBox(sh,sg[0].i.tn):''}</div>`:'')+GRP(sg,r=>r.o.id).map(g=>`<div class="srw${isHQ()?' hk':''}${isHQ()&&g.every(r=>CK('reg')[kOf(r)])?' on':''}">${isHQ()?`<div class="sck">${ckBox('reg',g)}</div>`:''}<div class="sxl">${BODY(g)}${META(g[0].o,'',1)}</div><div class="sxr"></div>${XO(g[0].o)}</div>`).join('')}).join('')}</div>`}).join('')||(tdb&&!XI.length?`<div class="card"><div class="empty">沒有要登錄庫存的品項 👍</div></div>`:''))+b4x;
+        return (!sh&&sg[0].i.in?`<div class="shh"><span>點收單 <button class="link" style="padding:0;font-size:12px" data-a="invw" data-v="${esc(sg[0].i.in)}">${esc(sg[0].i.in)}</button> · ${esc(vendorOf(sg[0].i.n))} · 到貨 ${md(iso(new Date(sg[0].i.ra||sg[0].i.at)))}</span></div>`:'')+(sh?`<div class="shh"><span>出貨單 ${isHQ()?`<button class="link" style="padding:0;font-size:12px" data-a="slipview" data-v="${esc(sh)}">${esc(sh)}</button>`:esc(sh)}</span>${isHQ()?tnBox(sh,sg[0].i.tn):''}</div>`:'')+GRP(sg,r=>r.o.id).map(g=>`<div class="srw${isHQ()?' hk':''}${isHQ()&&g.every(r=>CK('reg')[kOf(r)])?' on':''}">${isHQ()?`<div class="sck">${ckBox('reg',g)}</div>`:''}<div class="sxl">${BODY(g)}${META(g[0].o,'',1)}</div><div class="sxr"></div>${XO(g[0].o)}</div>`).join('')}).join('')}</div>`}).join('')||(tdb&&!XI.length&&!ZR.length?`<div class="card"><div class="empty">沒有要登錄庫存的品項 👍</div></div>`:''))+b4x+b4z+zund;
   /* v319 om：誤按登錄可挽回：最近 5 天已登錄的品項列在下面，可「取消登錄」退回上面，也可補填貨運單號 */
   const RD=5*864e5,rd=isHQ()?S.orders.flatMap(o=>o.items.map((i,x)=>({o,i,x}))).filter(r=>((r.i.st=='已出貨'&&!r.o.cx)||cdKeep(r))&&r.i.reg&&Date.now()-(r.i.reg.at||0)<RD).sort((x,y)=>(y.i.reg.at||0)-(x.i.reg.at||0)):[];
   const g4d=grpBy(rd,r=>dst(r.o)),k4d=Object.keys(g4d);/* v579 om：已登錄區跟上面未登錄一樣排版：一個送貨地點一張卡片、出貨單灰條、品項列（勾選欄留空讓左邊對齊） */
@@ -2090,21 +2095,22 @@ function boardView(){
       ${GRP(rs,r=>r.i.sh||r.i.in||'_'+r.o.id).map(sg=>{const sh=sg[0].i.sh;return (!sh&&sg[0].i.in?`<div class="shh"><span>點收單 <button class="link" style="padding:0;font-size:12px" data-a="invw" data-v="${esc(sg[0].i.in)}">${esc(sg[0].i.in)}</button> · ${esc(vendorOf(sg[0].i.n))} · 到貨 ${md(iso(new Date(sg[0].i.ra||sg[0].i.at)))}</span></div>`:'')+(sh?`<div class="shh"><span>出貨單 <button class="link" style="padding:0;font-size:12px" data-a="slipview" data-v="${esc(sh)}">${esc(sh)}</button></span>${tnBox(sh,sg[0].i.tn)}</div>`:'')
         +GRP(sg,r=>r.o.id).map(g=>`<div class="srw hk"><div class="sck"></div><div class="sxl">${BODY(g)}${META(g[0].o,'',1)}</div><div class="sxr"></div>${XO(g[0].o)}</div>`).join('')
         +`<div class="srw hk rdf"><div class="sck"></div><div class="sxl"><small style="color:var(--muted)">登錄：${esc(sg[0].i.reg.by||'')} ${ft(sg[0].i.reg.at)}</small></div><div class="sxr"><button class="btn g sm" data-a="unregcl" data-v="" data-m="${esc(sg.map(kOf).join(','))}">取消登錄</button></div></div>`}).join('')}</div>`}).join('')}</div></details>`:'';
-  const open=reg.filter(r=>r.i.st!='已出貨'),u3=open.filter(r=>lvOf(r)==3).length,u2=open.filter(r=>lvOf(r)==2).length;
-  const cOv=[...new Set(c1.map(r=>r.o.id))].filter(id=>confLeft(S.orders.find(o=>o.id==id))<0).length,strip=(u3||u2||cOv)?`<div class="ustrip" title="紅＝特急件，或出貨期限／處理期限在 2 個工作天內；黃＝3–5 個工作天內（皆為工作天，扣週末與放假日）">${u3?`<span class="tag t2">急件／已到期 ${u3} 件</span>`:''}${u2?`<span class="tag t0">快到期 ${u2} 件</span>`:''}${cOv?`<span class="tag t2">待確認逾期 ${cOv} 張</span>`:''}</div>`:'';
-  const n1=[...new Set(c1.map(r=>r.o.id))].length,nRegAll=[...new Set(c4.map(r=>dst(r.o)))].length+(isHQ()?rxInL().length:0);
+  const open=reg.filter(r=>r.i.st!='已出貨'),uR=open.filter(rshR).length,u3n=open.filter(r=>!rshR(r)&&lvOf(r)==3),uO=u3n.filter(odR).length,u3=u3n.length-uO,u2=open.filter(r=>!rshR(r)&&lvOf(r)==2).length;/* v735 om：特急件、已逾期、2 天內到期、3–5 天到期分開算 */
+  const cOv=[...new Set(c1.map(r=>r.o.id))].filter(id=>confLeft(S.orders.find(o=>o.id==id))<0).length,strip=(uR||uO||u3||u2||cOv)?`<div class="ustrip" title="特急件＝院所選拉拉；已逾期＝出貨日或處理期限已經過了（跟卡片上的逾期一樣）；2 天內到期＝今天到 2 個工作天內；3–5 天到期＝3–5 個工作天內（皆為工作天，扣週末與放假日）">${uR?`<span class="tag trsh">特急件 ${uR} 件</span>`:''}${uO?`<span class="tag t2">已逾期 ${uO} 件</span>`:''}${u3?`<span class="tag t0">2 天內到期 ${u3} 件</span>`:''}${u2?`<span class="tag t4" style="border:1px solid var(--line)">3–5 天到期 ${u2} 件</span>`:''}${cOv?`<span class="tag t2">待確認逾期 ${cOv} 張</span>`:''}</div>`:'';
+  const n1=[...new Set(c1.map(r=>r.o.id))].length,nRegAll=[...new Set(c4.map(r=>dst(r.o)))].length+(isHQ()?rxInL().length+zRetL().length:0);
   const TL=(i,n,lab,cls)=>`<button class="stl ${cls||''} ${S.bt==i?'on':''}" data-a="bt" data-v="${i}" aria-pressed="${S.bt==i}"><b>${n}</b><small>${lab}</small></button>`;
   const tiles=`<div class="stls">${TL(0,n1,'待確認',n1?'r':'')}${TL(2,c3.length,'可出貨','k')}${TL(3,nRegAll,'登錄庫存',nRegAll?'w':'')}</div>`;
   const srch=`<div class="sfl"><input class="srch" data-bq="1" type="search" placeholder="搜尋院所、品項、訂單號、出貨單號…" value="${esc(S.bq||'')}" autocomplete="off" aria-label="搜尋"></div>`+(SKU&&b1?(SOLD?`<div class="stkup old" role="alert">庫存資料已 ${stkAgeT()}沒更新${S.stk.at?`（最後 ${stkAt(S.stk.at)}）`:''}，庫存標籤僅供參考</div>`:`<div class="stkup">庫存更新於 ${stkAt(S.stk.at)} · 可用＝庫存 − 其他已確認未出貨</div>`):'');
   const body=S.bt==2&&f3.length?b3:[b1,'',b3,b4+b4d][S.bt]||'',empty=['沒有待確認的訂單 👍','沒有等待中的品項','目前沒有可出貨的品項','沒有要登錄庫存的品項 👍'][S.bt];
   /* 勾選訂單後畫面下方浮出操作列（同出貨排程）：產生出貨單／標記已出貨／清除；只有同一個送貨地點才能合併 */
   const cs=S.bt==0?ckSel('conf',f1):[],rsl=S.bt==3?ckSel('reg',f4):[],
-    cbar=ckBar('conf',cs,'',ckBtn('conf','hq','總倉出貨',cs.filter(r=>!hqStk(r.o)).length)/* v670：總倉備貨單不能總倉出貨 */+ckBtn('conf','wt','⏳ 缺貨等補貨',cs.filter(r=>!hqStk(r.o)&&!aoV(r.i)&&!r.o.rxno).length,'o')+ckBtn('conf','need','需叫貨',cs.length,'g')+ofBtn('conf',cs)),
+    csZ=cs.filter(zQ),csN=cs.filter(r=>!zQ(r)),/* v734 om：勾到 Zygoma 只出現「跟廠商借整箱」，其他按鈕不算 Zygoma；只勾 Zygoma 時其他按鈕不顯示 */
+    cbar=ckBar('conf',cs,'',(csN.length||!csZ.length?ckBtn('conf','hq','總倉出貨',csN.filter(r=>!hqStk(r.o)).length)/* v670：總倉備貨單不能總倉出貨 */+ckBtn('conf','need','需叫貨',csN.length,'g'):'')+(csZ.length?ckBtn('conf','zbox','跟廠商借整箱',csZ.length,csN.length?'o':''):'')+ofBtn('conf',cs)+(csN.length||!csZ.length?'<i class="mbr"></i>'+ckBtn('conf','wt','⏳ 缺貨等補貨',csN.filter(r=>!hqStk(r.o)&&!aoV(r.i)&&!r.o.rxno).length,'o'):'')),
     rbar=ckBar('reg',rsl,xsl.length?`另有 ${xsl.length} 張院所退回入庫一起登錄`:'',ckBtn('reg','reg','✓ 已登錄',rsl.length+xsl.length)+(rsl.length?`<button class="btn o sm" data-a="undo" data-m="${esc(rsl.map(r=>r.o.id+':'+r.x).join(','))}" title="按錯已出貨：退回準備出貨（出貨單保留）">退回未出貨</button>`:'')),/* v469 om：按錯已出貨可以退回 */
-    xbar=!rsl.length&&xsl.length?`<div class="mbar"><div class="mbt"><b>已選 ${xsl.length} 張退換貨（${xsl.reduce((t,r)=>t+r.i.q,0)} 件）</b><small>院所退回入庫</small></div><div class="mba">${ckBtn('rxin','rxin','✓ 已登錄',xsl.length)}<button class="btn o sm" data-a="ckclr" data-k="rxin">清除</button></div></div>`:'',
+    xbar=!rsl.length&&xsl.length?`<div class="mbar"><div class="mbt"><b>已選 ${xsl.length} 張退換貨（${xsl.reduce((t,r)=>t+r.i.q,0)} 件）</b><small>院所退回入庫</small></div><div class="mba">${ckBtn('rxin','rxin','✓ 已登錄',xsl.length)}<button class="btn o sm" data-a="ckclr" data-k="rxin">取消勾選</button></div></div>`:'',
     ssl=S.bt==2?ckSel('shp',allIt().filter(r=>isReady(r)&&r.i.sh&&!rqOpen(r.o))):[],sbar=ckBar('shp',ssl,'已開出貨單，包好就可以標記已出貨',ckBtn('shp','ship','標記已出貨',ssl.length));
   const sel=S.bt==2?selPick():[],sds=[...new Set(sel.map(r=>dst(r.o)))],sno=[...new Set(sel.map(r=>r.o.id))].length,mix=new Set(sel.map(r=>r.o.type=='ao')).size>1,bad=sds.length>1||mix;
-  const mbar=sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${sno} 張訂單 · ${sel.length} 項</b>${sds.length>1||mix?`<small>會分開產生 ${new Set(sel.map(r=>dst(r.o)+'|'+(r.o.type=='ao'))).size} 張出貨單：${sds.map(esc).join('、')}${mix?'（AO 箱另開）':''}</small>`:`<small>送到 ${esc(sds[0])}</small>`}</div><div class="mba">${sel.every(r=>r.i.wt)?`<button class="btn sm" data-a="wtback">✓ 補到貨，移回可出貨</button>`:sel.some(r=>r.i.wt)?`<small style="color:#fde68a">等補貨的品項要先移回可出貨</small>`:`<button class="btn sm" data-a="mship">產生出貨單</button>${sel.some(wtOK)?`<button class="btn o sm" data-a="wtask">⏳ 缺貨等補貨</button>`:''}<button class="btn sm" data-a="mdone">標記已出貨</button>`}<button class="btn o sm" data-a="undo" data-m="${esc(sel.map(r=>r.o.id+':'+r.x).join(','))}" title="選取的品項退回上一步">退回</button><button class="btn o sm" data-a="selclr">清除</button></div></div>`:'';
+  const mbar=sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${sno} 張訂單 · ${sel.length} 項</b>${sds.length>1||mix?`<small>會分開產生 ${new Set(sel.map(r=>dst(r.o)+'|'+(r.o.type=='ao'))).size} 張出貨單：${sds.map(esc).join('、')}${mix?'（AO 箱另開）':''}</small>`:`<small>送到 ${esc(sds[0])}</small>`}</div><div class="mba">${sel.every(r=>r.i.wt)?`<button class="btn sm" data-a="wtback">✓ 補到貨，移回可出貨</button>`:sel.some(r=>r.i.wt)?`<small style="color:#fde68a">等補貨的品項要先移回可出貨</small>`:`<button class="btn sm" data-a="mship">產生出貨單</button><button class="btn sm" data-a="mdone">標記已出貨</button>`}<button class="btn o sm" data-a="undo" data-m="${esc(sel.map(r=>r.o.id+':'+r.x).join(','))}" title="選取的品項退回上一步">退回</button>${!sel.some(r=>r.i.wt)&&sel.some(wtOK)?`<i class="mbr"></i><button class="btn o sm" data-a="wtask">⏳ 缺貨等補貨</button>`:''}<button class="btn o sm" data-a="selclr">取消勾選</button></div></div>`:'';
   const gsm=S.gsMsg?`<div class="hint" style="margin:0 0 10px">已產生 ${S.gsMsg.length} 張出貨單，點單號開啟列印：${S.gsMsg.map(([n,d])=>`<button class="link" style="padding:0;font-size:13px" data-a="slipview" data-v="${esc(n)}">${esc(n)}</button>（${esc(d)}）`).join('、')} <button class="link" style="padding:0 0 0 8px;font-size:13px" data-a="slipall">全部一起列印</button> <button class="link" style="padding:0 0 0 8px;font-size:12px" data-a="gsx">知道了</button></div>`:'';
   return strip+WTSTRIP()+tiles+srch+gsm+mbar+cbar+rbar+xbar+(sel.length?'':sbar)+`<div class="board1${sel.length||cs.length||rsl.length||xsl.length||ssl.length?' hasm':''}">${body||`<div class="card"><div class="empty">${q?'找不到符合的項目':empty}</div></div>`}</div>`}
 const uncxFix=()=>{if(!isHQ()||S.uncxFixed||!S.orders.length||S.mode=='pending')return;S.uncxFixed=1;S.orders.forEach(o=>{const u=o.uncx;if(o.cx||!u||o.req||!/^院所申請：/.test(u.r||''))return;const req={k:'cx',st:'open',txt:u.r.replace(/^院所申請：/,''),at:u.was||u.at||0,by:''};o.req=req;Store.update(o.id,{req}).catch(bgFail('自動補回院所取消申請'))})};/* v528：v525/v526 復原時把院所的取消申請清掉了，用 uncx 裡留的原因補回「申請取消中」 */
@@ -2210,7 +2216,7 @@ const actT=o=>Math.max(o.createdAt||0,o.ua||0,o.cxAt||0,o.req&&o.req.at||0,o.req
 function opOpen(o,shF){if(!o||o.type=='rx')return false;if(o.req&&o.req.st=='open')return true;if(Date.now()-actT(o)<14*864e5)return true;if(o.cx)return false;
   const its=o.items||[];if(!its.length||its.some(i=>i.st!='已出貨'&&i.st!='已取消')||rOpen(o))return true;
   return its.some(i=>{if(i.st=='已取消'||i.dir||i.reg||(i.at||0)<REG_FROM)return false;if(!i.sh)return true;const x=shF(i.sh);return x===undefined||!(x&&(x.reg||x.void))})}
-const needRegI=r=>{if(r.i.st!='已出貨'||r.i.dir||r.i.reg||(r.i.at||0)<REG_FROM)return false;/* v467 om：器械租借要收錢，出貨後也要登錄（記借出） */if(r.i.sh){const s0=S.shs.find(x=>x.id==r.i.sh);if(s0&&(s0.reg||s0.void))return false}return true};/* 品項層級：叫貨院所登錄過（i.reg）或整張出貨單登錄過（shipment.reg）都算已登錄；廠商直送不用登錄 */
+const needRegI=r=>{if(r.i.st!='已出貨'||(r.i.dir&&!r.i.stk)||r.i.reg||(r.i.at||0)<REG_FROM)return false;/* v467 om：器械租借要收錢，出貨後也要登錄（記借出） */if(r.i.sh){const s0=S.shs.find(x=>x.id==r.i.sh);if(s0&&(s0.reg||s0.void))return false}return true};/* 品項層級：叫貨院所登錄過（i.reg）或整張出貨單登錄過（shipment.reg）都算已登錄；廠商直送不用登錄 */
 const lastShip=o=>Math.max(0,...o.items.map(i=>i.at||0));
 const shipIn=i=>{if(i.st!='已出貨')return false;if(S.hdt!='ship'||!(S.hdf||S.hde))return true;const d=iso(new Date(i.at||0));return !((S.hdf&&d<S.hdf)||(S.hde&&d>S.hde))};
 const CALLD=5,CALLNEED=3,DVD=2;
@@ -2220,6 +2226,8 @@ const calledDays=r=>r.i.st!='已向廠商叫貨'?0:wdSince(stTs(r));
 const needLeft=r=>CALLNEED-wdSince(stTs(r));
 const slaLv=l=>l<=0?3:l==1?2:0;
 const stageLv=r=>{const st=r.i.st;return st=='待確認'?slaLv(confLeft(r.o)):st=='待向廠商叫貨'?slaLv(needLeft(r)):st=='已向廠商叫貨'?slaLv(r.i.dv?DVD-dvLate(r):CALLD-calledDays(r)):0};
+const rshR=r=>!!r.o.rush&&r.i.st!='已出貨';/* v735 om：特急件整列紅底 */
+const stLeft=r=>{const st=r.i.st;return st=='待確認'?confLeft(r.o):st=='待向廠商叫貨'?needLeft(r):st=='已向廠商叫貨'?(r.i.dv?DVD-dvLate(r):CALLD-calledDays(r)):null},odR=r=>{const u=udays(r.o);return (u!=null&&u-(aoR(r)?1:r.o.ex?0:(S.sl??1))<0)||(stLeft(r)??0)<0};/* v735：真的過期＝出貨日已過（跟可出貨卡片的「逾期」同算法）或處理期限已過 */
 const lvOf=r=>r.i.st=='已出貨'?0:Math.max(ulv(r.o),stageLv(r));
 const needTag=r=>{const l=needLeft(r);return l<0?`<span class="tag t2">叫貨逾期 ${-l} 天</span>`:l==0?'<span class="tag t2">今天要叫貨</span>':l==1?'<span class="tag t0">明天要叫貨</span>':''};
 const CXV=['已向廠商叫貨','廠商到貨'];
@@ -2395,7 +2403,7 @@ function rxView(){rxAuto();const all=(S.rx||[]).slice().sort((a,b)=>(rxSt(b)=='�
   const GC=grpBy(R,r=>r.o.clinic),kC=Object.keys(GC);
   h+=`<div class="dsbar tdb">${ckBox('rx',R,`全選（${R.length} 張）`,'all')}</div>`+kC.map(c=>`<div class="sgx ok rxbx"><div class="sgh cfh"><div class="sgt">${ckBox('rx',GC[c])}<b>${esc(c)}</b><span class="sgn sgq">${GC[c].length} 張</span></div></div>${GC[c].map(r=>`<div class="srw hk${ckOn('rx',[r])?' on':''}"><div class="sck">${ckBox('rx',[r])}</div><div class="sxl">${rxCard(r.o,1,1)}</div><div class="sxr"><div class="stg">${rxTag(r.o)}</div><div class="sd">${md(r.o.od)}</div></div></div>`).join('')}</div>`).join('');
   const nd=cn('申請中'),na=cn('已同意'),ng=sel.filter(r=>['已收到退貨','已寄出換貨'].includes(rxSt(r.o))).length,nf=sel.filter(r=>r.o.rd&&!r.o.rdf&&rxOpen(r.o)),nfv=new Set(nf.map(r=>r.o.rd));
-  h+=sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${sel.length} 張申請（${sel.reduce((t,r)=>t+r.i.q,0)} 件）</b>${S.rxNo2?'<small>請填不同意的原因，院所會看到</small>':''}</div>${S.rxNo2?`<div class="mba" style="flex-wrap:wrap"><input id="rx_hn" placeholder="不同意的原因" autocomplete="off" style="flex:1;min-width:160px;margin:0"><button class="btn o sm" data-a="rxgo" data-v="nocancel">取消</button><button class="btn sm" data-a="rxgo" data-v="nook">確定不同意</button></div>`:`<div class="mba">${nd?`<button class="btn sm" data-a="rxgo" data-v="ok">同意（${nd}）</button><button class="btn o sm" data-a="rxgo" data-v="no">不同意（${nd}）</button>`:''}${na?`<button class="btn sm" data-a="rxgo" data-v="got" title="退回的品項由總倉收著，記院所退回入庫">已收到・總倉收著（${na}）</button><button class="btn o sm" data-a="rxgo" data-v="gotv" title="退回的品項直接退給廠商，不入庫">已收到・退回廠商（${na}）</button>`:''}${nf.length?`<button class="btn sm" data-a="rxgo" data-v="rdf">${nfv.size>1?'已入庫／已退還廠商':nfv.has('廠商')?'已退還廠商':'已登錄入庫'}（${nf.length}）</button>`:''}${ng?`<button class="btn o sm" data-a="rxgo" data-v="done" title="不等入庫／換貨出貨，直接結案">直接結案（${ng}）</button>`:''}<button class="btn o sm" data-a="ckclr" data-k="rx">清除</button></div>`}</div>`:'';
+  h+=sel.length?`<div class="mbar"><div class="mbt"><b>已選 ${sel.length} 張申請（${sel.reduce((t,r)=>t+r.i.q,0)} 件）</b>${S.rxNo2?'<small>請填不同意的原因，院所會看到</small>':''}</div>${S.rxNo2?`<div class="mba" style="flex-wrap:wrap"><input id="rx_hn" placeholder="不同意的原因" autocomplete="off" style="flex:1;min-width:160px;margin:0"><button class="btn o sm" data-a="rxgo" data-v="nocancel">取消</button><button class="btn sm" data-a="rxgo" data-v="nook">確定不同意</button></div>`:`<div class="mba">${nd?`<button class="btn sm" data-a="rxgo" data-v="ok">同意（${nd}）</button><button class="btn o sm" data-a="rxgo" data-v="no">不同意（${nd}）</button>`:''}${na?`<button class="btn sm" data-a="rxgo" data-v="got" title="退回的品項由總倉收著，記院所退回入庫">已收到・總倉收著（${na}）</button><button class="btn o sm" data-a="rxgo" data-v="gotv" title="退回的品項直接退給廠商，不入庫">已收到・退回廠商（${na}）</button>`:''}${nf.length?`<button class="btn sm" data-a="rxgo" data-v="rdf">${nfv.size>1?'已入庫／已退還廠商':nfv.has('廠商')?'已退還廠商':'已登錄入庫'}（${nf.length}）</button>`:''}${ng?`<button class="btn o sm" data-a="rxgo" data-v="done" title="不等入庫／換貨出貨，直接結案">直接結案（${ng}）</button>`:''}<button class="btn o sm" data-a="ckclr" data-k="rx">取消勾選</button></div>`}</div>`:'';
   return h}
 /* v347 om：總倉可以改退換貨的品名和換成（對得到型錄就換成型錄品名，對不到照填的） */
 
@@ -2468,19 +2476,127 @@ async function rxGo(v){const m=CK('rx');if(v=='no'){S.rxNo2=true;return render()
   S.toast=`已${({ok:'同意',nook:'不同意',got:'登記收到退貨（總倉收著）',gotv:'登記收到退貨（退回廠商）',done:'完成'})[v]} ${n} 張退換貨申請${nx?`，換貨品項已進出貨排程的待確認（單號同退換貨單號）`:''}`;render()}
 
 /* ════════════════════════════════════════
+   Zygoma AO 箱借貨（om 2026-12-30，v732）
+   ════════════════════════════════════════ */
+/* Zygoma 不是常備：每張 Zygoma 單確認時自動開一張總倉備貨單（總倉對總倉，o.zgo）跟廠商借整箱，到貨點收列進貨，到齊這張 Zygoma 單才可出貨。
+   回收時填使用量（只在叫貨系統用，不匯出；庫存系統的 AO 手術用量 om 自己手動輸入）；收回後預設「待歸還廠商」，歸還時剩下的匯出庫存登錄出項，類型「歸還廠商（租借器械）」。
+   例外：廠商說第二台沿用第一箱 → 第二張的備貨單暫停（品項已取消、記 zst，可改回），等第一箱收回填完用量，自動改成只叫用掉的（k:'top'）。
+   一箱＝一批借貨（box＝第一張借整箱的 Zygoma 單 id），同一箱的單 i.zg.box 相同；歸還紀錄存在第一張單的 Zygoma 品項 i.zb.ret。
+   品項欄位：Zygoma 品項 i.zg={k:'full'|'reuse'|'top',box,so:備貨單id,so0:暫停的整箱備貨單,from}、i.zu={品號:用量}、i.zr={at,by,to:'ret'|下一張單id}；備貨單 o.zgo={oid,no,x,k,box}、品項 i.zc＝品號 */
+const ZIMP=['38285','38286','38287','38288','38289','38290','38291','38292'],ZMUA=['32330','32331','32328','32329'],ZTAB='29046',ZCAP='300167';/* 品號照 AO 出貨單 Zygoma 頁：植體 45° 35–52.5mm 各 2、MUA 0° 3/5mm、17° 2/3mm 各 2、TAB 2、Healing Cap 2 顆（1 包）。TAB／Healing Cap 品號待 om 確認 */
+const zIs=i=>{const p=AOP(i&&i.n);return !!p&&p.b=='Nobel Zygoma'};
+const zQ=r=>r.o.type=='ao'&&zIs(r.i);
+const ZKIT='ZKIT',ZDRV='29081';/* v737 om：Driver＝29081（型錄 Connection to Handpiece） *//* om 12-30：Zygoma 器械（12 件）也是跟廠商連同整箱借的，到貨列進貨、不會用掉、最後一起歸還（沿用時跟著箱子走，不補借）；Driver 1 支照出貨單另列，要記使用量（用掉的補、歸還＝借入－使用）。Driver 品號待 om 給；箱子有勾租借器械才借（照出貨單） */
+const zNm=c=>{if(c==ZKIT)return ZYL;if(c==ZDRV)return 'Nobel Zygoma Driver (29081)';/* om 12-30：庫存系統寫俗稱 Nobel Zygoma Driver（型錄 Connection to Handpiece），只限 Zygoma 借貨 */const h=codeHit(c);return h?(h.rk?h.n:`${h.b} ${h.n.toLowerCase().includes(String(h.c).toLowerCase())?'':h.c+' '}${h.n}（特殊規格）`):c};
+const zBox=i=>{const p=AOP(i.n),off=p?p.off:[],q=+i.q||1,L=[];if(!off.includes('植體'))ZIMP.forEach(c=>L.push([c,2]));if(!off.includes('MUA'))ZMUA.forEach(c=>L.push([c,2]));if(p&&p.rent){L.push([ZDRV,1]);L.push([ZKIT,1])}return L.map(([c,n])=>({c,n:zNm(c),q:n*q}))};
+/* v737 om：TAB 29046、Healing Cap 300167 從總倉庫存拿，不跟廠商借（不進借貨單／對帳）；出貨單照舊列，收回照填用量，沿用時總倉自己補 */
+const zHQ=i=>{const p=AOP(i.n),off=p?p.off:[],q=+i.q||1,L=[];if(!off.includes('TAB'))L.push([ZTAB,2]);if(!off.includes('CAP'))L.push([ZCAP,1]);return L.map(([c,n])=>({c,n:zNm(c),q:n*q,hq:1}))};
+const zUse=i=>[...zBox(i),...zHQ(i)];
+const zHQNeed=(i1,u,i2)=>{const h={};zHQ(i1).forEach(y=>h[y.c]=y.q-(+(u||{})[y.c]||0));return zHQ(i2).map(y=>({...y,q:Math.max(0,y.q-Math.max(0,h[y.c]||0))})).filter(y=>y.q>0)};
+const zNo=()=>{const d=new Date();let no=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}${String(d.getMilliseconds()).padStart(3,'0')}`,n=0;const b=no;while(S.orders.some(o=>o.no==no))no=b+'bcdefghij'[n++%9];return no};
+const wdBack=(b,n)=>{const d=new Date(b+'T00:00:00');while(n>0){d.setDate(d.getDate()-1);if(!isOff(d))n--}return iso(d)};
+/* om 12-30：最晚到總倉＝院所希望到貨日往回推總倉寄送天數（ZSHIP），到貨當天寄出才來得及；沒有希望到貨日用手術日 */
+const ZSHIP=1;/* om 12-30：總倉寄到院所要幾個工作天（一般配送隔一個工作天到） */
+const zDue=o=>{const e=o&&(o.eta||o.surg);return e?wdBack(e,ZSHIP):''};
+const zO=id=>S.orders.find(o=>o.id==id);
+const zSO=i=>i&&i.zg&&i.zg.so?zO(i.zg.so):null;
+const zArr=so=>{const L=so.items.filter(y=>y.st!='已取消');return {a:L.filter(y=>y.st=='已出貨').reduce((t,y)=>t+(+y.q||0),0),n:L.reduce((t,y)=>t+(+y.q||0),0)}};
+/* 等借貨：沿用中（還沒輪到）或備貨單還沒到齊 */
+const zWait=r=>{const i=r.i;if(!i.zg||i.st=='已出貨'||r.o.type!='ao')return false;if(i.zg.k=='reuse')return true;const so=zSO(i);if(!so)return false;const a=zArr(so);return a.a<a.n};
+const zLeft=d=>{if(!d)return null;if(d<TODAY)return -wdBetween(d,TODAY);return wdBetween(TODAY,d)};
+const zDueTag=so=>{const z=so.zgo,o=z&&zO(z.oid);if(!o)return '';const d=zDue(o),l=zLeft(d),c=so.items.some(y=>y.st=='已向廠商叫貨'||y.st=='待向廠商叫貨');if(l==null||!c)return '';return l<0?'<span class="tag t2">來不及了</span>':l==0?'<span class="tag t2">今天要到</span>':l==1?'<span class="tag t2">明天要到</span>':l<=3?`<span class="tag t0">剩 ${l} 天</span>`:`<span class="tag t4">${md(d)} 前到</span>`};
+const zInfo=so=>{const z=so.zgo,o=z&&zO(z.oid);return o?`<div class="smeta">Zygoma ${z.k=='top'?'補用掉的':'借整箱'}・給 <b>${esc(dst(o))}</b> #${esc(o.no)}（手術 ${md(o.surg||o.eta)}）・最晚 ${md(zDue(o))} 到總倉</div>`:''};
+async function zMkSO(o,x,L,k,box){if(!L.length)return null;const now=Date.now(),d=new Date(),no=zNo(),so={no,type:'reg',clinic:'總倉',dest:'總倉',od:TODAY,tm:`${pad(d.getHours())}:${pad(d.getMinutes())}`,eta:zDue(o)||TODAY,nd:false,surg:'',surgT:'',doc:'',pt:'',rush:false,staff:who(),by:who(),byE:A.me?A.me.email:'',note:`Zygoma ${k=='top'?'補用掉的':'借整箱'}・給 ${dst(o)} #${o.no}`,zgo:{oid:o.id,no:o.no,x,k,box},items:L.map(y=>({n:y.n,q:y.q,sp:/（特殊規格）/.test(y.n)?1:0,rent:false,zc:y.c,st:'待向廠商叫貨',h:['待確認'],at:now,by:who(),lg:[{s:'待向廠商叫貨',at:now,by:who()}]}))};
+  return await Store.add(so)}
+const zSet=async(o,x,p,lgS)=>{const now=Date.now(),next=o.items.map((it,j)=>j==x?{...it,...p,...(lgS?{lg:[...(it.lg||[]).slice(-9),{s:lgS,at:now,by:who()}]}:{})}:it);o.items=next;await Store.update(o.id,{items:next})};
+/* 確認 Zygoma 單：Zygoma 箱進「總倉出貨」（等借貨），同時開借整箱的總倉備貨單 */
+async function zConfirm(L){for(const r of L){try{await setSt([{o:r.o,x:r.x}],'總倉出貨');const o=zO(r.o.id)||r.o,i=o.items[r.x],id=await zMkSO(o,r.x,zBox(i),'full',o.id);await zSet(o,r.x,{zg:{k:'full',box:o.id,so:id}},'Zygoma 借整箱')}catch(e){S.msg='Zygoma 借貨單建立失敗，請重試。'}}render()}
+/* 一箱的成員（依時間）、借入／使用／歸還 */
+const zMem=box=>S.orders.filter(o=>!o.cx&&o.type=='ao').flatMap(o=>o.items.map((i,x)=>({o,i,x}))).filter(r=>zIs(r.i)&&r.i.zg&&r.i.zg.box==box).sort((a,b)=>(a.o.createdAt||0)-(b.o.createdAt||0));
+const zRoot=box=>zMem(box).find(r=>r.o.id==box);
+const zBoxes=()=>[...new Set(S.orders.filter(o=>!o.cx&&o.type=='ao').flatMap(o=>o.items.filter(i=>zIs(i)&&i.zg).map(i=>i.zg.box)))];
+const zLedger=box=>{const m=new Map(),add=(c,n,k,q)=>{if(!m.has(c))m.set(c,{c,n,full:0,top:0,dv:0,u:0});m.get(c)[k]+=q};
+  S.orders.filter(o=>o.zgo&&o.zgo.box==box&&!o.cx).forEach(so=>so.items.forEach(y=>{if(y.st!='已出貨'||!y.zc)return;add(y.zc,y.n,y.dir?'dv':so.zgo.k=='top'?'top':'full',+y.q||0)}));
+  zMem(box).forEach(r=>{const u=r.i.zu||{};for(const c in u){if(!m.has(c))continue;m.get(c).u+=+u[c]||0}});
+  const O=[...ZIMP,...ZMUA,ZTAB,ZCAP,ZDRV,ZKIT],oi=c=>{const k=O.indexOf(c);return k<0?99:k};
+  return [...m.values()].sort((a,b)=>oi(a.c)-oi(b.c)).map(x=>({...x,in:x.full+x.top+x.dv,ret:Math.max(0,x.full+x.top+x.dv-x.u)}))};
+/* om 12-30：補箱＝下一台該有的內容－箱子現在剩下的（借入含還沒到的、扣掉已填和這次填的用量）；第一箱沒有、下一台要的（器械、Driver、不含的部分）也會補；多的留在這批最後歸還 */
+const zHave=(box,u)=>{const m={};S.orders.filter(o=>o.zgo&&o.zgo.box==box&&!o.cx).forEach(so=>so.items.forEach(y=>{if(!y.zc||y.st=='已取消')return;m[y.zc]=(m[y.zc]||0)+(+y.q||0)}));
+  zMem(box).forEach(r=>{const v=r.i.zu||{};for(const c in v)m[c]=(m[c]||0)-(+v[c]||0)});for(const c in (u||{}))m[c]=(m[c]||0)-(+u[c]||0);return m};
+const zNeed=(box,u,i2)=>{const h=zHave(box,u);return zBox(i2).map(y=>({...y,q:Math.max(0,y.q-Math.max(0,h[y.c]||0))})).filter(y=>y.q>0)};
+/* 箱子現在的狀態：最後一張成員決定 */
+const zState=box=>{const M=zMem(box),rt=zRoot(box),L=M[M.length-1];if(!L)return null;const ret=rt&&rt.i.zb&&rt.i.zb.ret;if(ret)return {k:'done',M,L};
+  const pend=M.filter(r=>r.i.st!='已出貨');const out=M.find(r=>r.i.st=='已出貨'&&!r.i.zr);
+  if(out)return {k:'out',M,L,r:out,pend};if(pend.length){const p=pend[0];return {k:zWait(p)?(p.i.zg.k=='reuse'?'reuse':'call'):'hq',M,L,r:p,pend}}
+  return {k:'back',M,L,r:L,pend}};
+const zRetDue=r=>addWork(r.o.surg||r.o.eta||TODAY,2);/* 預計收回＝手術後 2 個工作天 */
+/* 沿用：可以沿用的箱子＝還沒歸還廠商、不是自己這箱 */
+const zSrcOK=(r)=>zBoxes().filter(b=>b!=r.i.zg.box&&(s=>s&&s.k!='done')(zState(b)));
+async function zReuse(oid,x,box){const o=zO(oid),i=o&&o.items[x];if(!i||!i.zg||i.zg.k!='full')return;const so=zSO(i);if(so){if(so.items.some(y=>y.st=='已出貨')){S.msg='這張借整箱已經有品項到貨，不能改沿用。';render();return}
+    const nx=so.items.map(y=>y.st=='已取消'?y:{...y,zst:y.st,st:'已取消',lg:[...(y.lg||[]).slice(-9),{s:'廠商說沿用，暫停',at:Date.now(),by:who()}]});so.items=nx;await Store.update(so.id,{items:nx})}
+  await zSet(o,x,{zg:{k:'reuse',box,so0:i.zg.so||null,from:box}},'廠商說沿用 #'+((zO(box)||{}).no||''));render()}
+async function zUndoReuse(oid,x){const o=zO(oid),i=o&&o.items[x];if(!i||!i.zg||i.zg.k!='reuse')return;const so=i.zg.so0&&zO(i.zg.so0);if(so){const nx=so.items.map(y=>y.st=='已取消'&&y.zst?(({zst,...z})=>({...z,st:zst,lg:[...(y.lg||[]).slice(-9),{s:'改回寄整箱',at:Date.now(),by:who()}]}))(y):y);so.items=nx;await Store.update(so.id,{items:nx})}
+  else{const id=await zMkSO(o,x,zBox(i),'full',o.id);await zSet(o,x,{zg:{k:'full',box:o.id,so:id}},'改回寄整箱');render();return}
+  await zSet(o,x,{zg:{k:'full',box:o.id,so:so.id}},'改回寄整箱');render()}
+/* 回收：Zygoma 箱按「已收回」先填使用量 */
+const zRecOpen=o=>{const x=o.items.findIndex(i=>zIs(i)&&i.zg&&i.st=='已出貨'&&!i.zr);if(x<0)return false;const i=o.items[x],u={};zUse(i).forEach(y=>u[y.c]='');S.zu={oid:o.id,x,u};zuDraw();return true};
+const zBtnT=(i,u,i2)=>{const k=zNeed(i.zg.box,u,i2).reduce((t,y)=>t+y.q,0),h=zHQNeed(i,u,i2).reduce((t,y)=>t+y.q,0);return [k?'借 '+k+' 支':'',h?'總倉補 '+h+' 個':''].filter(Boolean).join('、')||'不用補'};
+const zU=(raw,L)=>{const u={};L.forEach(y=>{const n=Math.floor(+raw[y.c]||0);if(n>0)u[y.c]=n});return u};
+function zuDraw(){const z=S.zu;if(!z){$('modal').innerHTML='';return}const o=zO(z.oid),i=o&&o.items[z.x];if(!i){S.zu=null;$('modal').innerHTML='';return}
+  const L=zUse(i).filter(y=>y.c!=ZKIT),nx=zMem(i.zg.box).filter(r=>r.o.id!=o.id&&r.i.st!='已出貨'&&r.i.zg.k=='reuse'),used=L.reduce((t,y)=>t+(+z.u[y.c]||0),0),bad=L.some(y=>(+z.u[y.c]||0)>y.q||(+z.u[y.c]||0)<0);
+  sheet(`<h2>Zygoma 收回・填使用量</h2><p class="sub" style="margin:0 0 8px">${esc(dst(o))} #${esc(o.no)}・手術 ${md(o.surg)}。照 AO 出貨單上院所寫的使用量填；沒用到的空著。這裡填的只用來算補多少、還多少，不會匯出（庫存系統照舊手動輸入）。</p>
+  <div class="zut">${L.map(y=>`<label class="zur"><span>${esc(dn(y.n).replace(/（特殊規格）/,''))}</span><small>出 ${y.q}</small><input type="number" min="0" max="${y.q}" inputmode="numeric" data-zu="${y.c}" value="${esc(z.u[y.c])}" placeholder="0" aria-label="使用量"></label>`).join('')}</div>
+  <div class="wn" id="zuerr" style="${bad?'':'display:none;'}margin:8px 0 0">使用量不能超過出貨量。</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn g" data-a="close">取消</button><button class="btn" style="flex:1" data-a="zuok" data-v="ret">收回，待歸還廠商${nx.length?`（${nx.map(r=>esc(dst(r.o))).join("、")}改回寄整箱）`:""}</button>${nx.map(r=>`<button class="btn o" style="flex:1" data-a="zuok" data-v="${esc(r.o.id+':'+r.x)}">留給下一台：${esc(dst(r.o))} 手術 ${md(r.o.surg)}（${zBtnT(i,zU(z.u,L),r.i)}）</button>`).join('')}</div>`)}
+async function zuOK(v){const z=S.zu;if(!z)return;const o=zO(z.oid),i=o&&o.items[z.x];if(!i)return;const L=zUse(i);if(L.some(y=>(+z.u[y.c]||0)>y.q||(+z.u[y.c]||0)<0)){const e=$('zuerr');if(e)e.style.display='';return}
+  const u={};L.forEach(y=>{const n=Math.floor(+z.u[y.c]||0);if(n>0)u[y.c]=n});const now=Date.now();S.zu=null;$('modal').innerHTML='';
+  /* 整張 AO 單一起收回（v366），Zygoma 箱另外記使用量 */
+  const bx=new Set(retItems(o).map(r=>r.x)),next=o.items.map((it,j)=>{if(!bx.has(j))return it;const b={...it,rc:it.q,...(it.rent?{rk:it.q}:{}),rat:now,rby:who(),lg:[...(it.lg||[]).slice(-9),{s:'收回 '+it.q+'/'+it.q,at:now,by:who()}]};return j==z.x?{...b,zu:u,zr:{at:now,by:who(),to:v=='ret'?'ret':v.split(':')[0]}}:b});o.items=next;
+  try{await Store.update(o.id,{items:next})}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。';render();return}
+  if(v=='ret'){for(const r of zMem(i.zg.box).filter(r=>r.o.id!=o.id&&r.i.st!='已出貨'&&r.i.zg.k=='reuse'))await zUndoReuse(r.o.id,r.x)}
+  if(v!='ret'){const [nid,nx0]=v.split(':'),n2=zO(nid),x2=+nx0;if(n2&&n2.items[x2]){const need=zNeed(i.zg.box,null,n2.items[x2]);const hq=zHQNeed(i,u,n2.items[x2]),hqm={};hq.forEach(y=>hqm[y.c]=y.q);let id=null;try{id=await zMkSO(n2,x2,need,'top',i.zg.box);await zSet(n2,x2,{zg:{k:'top',box:i.zg.box,so:id,from:o.id,...(hq.length?{hq:hqm}:{})}},need.length?'補用掉的 '+need.reduce((t,y)=>t+y.q,0)+' 支':'沿用，不用補')}catch(e){S.msg='補箱叫貨單建立失敗，請重試。'}
+    const hqT=hq.length?`總倉自己補：${hq.map(y=>dn(y.n).replace(/（特殊規格）/,'')+' '+y.q).join('、')}。`:'';S.toast=(need.length?`已開補箱叫貨單（${need.length} 項 ${need.reduce((t,y)=>t+y.q,0)} 支），在「廠商叫貨」。`:`${dst(n2)} 沿用，不用跟廠商補${hqT?'':'，可以出貨了'}。`)+hqT}}
+  render()}
+/* 歸還廠商：對帳表＋匯出 */
+function zRetDraw(box){const rt=zRoot(box);if(!rt){$('modal').innerHTML='';return}const L=zLedger(box),M=zMem(box);
+  sheet(`<h2>Zygoma 歸還廠商・對帳</h2><p class="sub" style="margin:0 0 8px">借貨 ${md(iso(new Date(rt.o.createdAt||Date.now())))} 起・用過 ${M.length} 台（${M.map(r=>esc(dst(r.o))+' '+md(r.o.surg)).join('、')}）。按「確認歸還廠商」後，「歸還」數量會出現在登錄庫存，匯出到庫存登錄出項，類型「歸還廠商（租借器械）」。</p>
+  <div class="zlt"><table><tr><th>品項</th><th>借整箱</th><th>補（送總倉）</th><th>補（直送院所）</th><th>借入合計</th><th>使用</th><th>歸還</th></tr>${L.map(x=>`<tr><td>${esc(dn(x.n).replace(/（特殊規格）/,''))}</td><td>${x.full}</td><td>${x.top}</td><td>${x.dv}</td><td>${x.in}</td><td>${x.u}</td><td><b>${x.ret}</b></td></tr>`).join('')}<tr><td><b>合計</b></td>${['full','top','dv','in','u','ret'].map(k=>`<td><b>${L.reduce((t,x)=>t+x[k],0)}</b></td>`).join('')}</tr></table></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn g" data-a="close">取消</button><button class="btn g" data-a="zrxl" data-v="${esc(box)}">匯出對帳表</button><button class="btn" style="flex:1" data-a="zretok" data-v="${esc(box)}">確認歸還廠商</button></div>`)}
+const zRetRows=box=>{const L=zLedger(box),H=['品項','品號','借整箱','補（送總倉）','補（直送院所）','借入合計','使用','歸還'];return [H,...L.map(x=>[dn(x.n).replace(/（特殊規格）/,''),x.c,x.full,x.top,x.dv,x.in,x.u,x.ret])]};
+async function zRetOK(box){const rt=zRoot(box);if(!rt)return;const q={};zLedger(box).forEach(x=>{if(x.ret>0)q[x.c]=x.ret});$('modal').innerHTML='';try{await zSet(rt.o,rt.x,{zb:{...(rt.i.zb||{}),ret:{at:Date.now(),by:who(),q}}},'歸還廠商')}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷。'}render()}
+/* 庫存登錄用的假訂單（歸還廠商，出項）；登錄後記 zb.ret.rg */
+const zRetL=()=>zBoxes().map(b=>zRoot(b)).filter(r=>r&&r.i.zb&&r.i.zb.ret&&!r.i.zb.ret.rg&&Object.keys(r.i.zb.ret.q||{}).length);
+const zRetO=()=>zRetL().map(r=>{const t=r.i.zb.ret,d=iso(new Date(t.at));return {id:'zret_'+r.o.id,no:r.o.no,type:'reg',zret:1,createdAt:t.at,clinic:'總倉',dest:'總倉',od:d,staff:t.by||'',note:`Zygoma 借貨歸還廠商（${dst(r.o)} #${r.o.no}）`,items:Object.keys(t.q).map(c=>({n:zNm(c),q:t.q[c],st:'已出貨',at:t.at}))}});
+async function zRetReg(ids,on){for(const id of ids){const r=zRoot(id);if(!r||!r.i.zb||!r.i.zb.ret)continue;const ret={...r.i.zb.ret};if(on)ret.rg={at:Date.now(),by:who()};else delete ret.rg;try{await zSet(r.o,r.x,{zb:{...r.i.zb,ret}},on?'歸還已登錄庫存':'取消登錄')}catch(e){S.msg='更新失敗。'}}}
+/* 回收頁上方「Zygoma 借貨」：每箱一張卡（哪張單那箱、在哪），沒有借貨中的箱子就不出現 */
+function zPanel(){const B=zBoxes().map(b=>({b,s:zState(b)})).filter(x=>x.s&&x.s.k!='done');if(!B.length)return '';
+  const card=({b,s})=>{const rt=zRoot(b)||s.M[0],o=rt.o,line=r=>`${esc(dst(r.o))} #${esc(r.o.no)}`;let st='',cl='',btn='';
+    if(s.k=='call'){const so=zSO(s.r.i),a=so?zArr(so):{a:0,n:0};st=`叫貨中・最晚 ${md(zDue(s.r.o))} 到總倉・到 ${a.a}/${a.n}`;cl='zcall';const src=zSrcOK(s.r);if(s.r.i.zg.k=='full'&&!a.a&&src.length)btn=src.map(x=>`<button class="btn sm g" data-a="zreuse" data-v="${esc(s.r.o.id+':'+s.r.x+':'+x)}">廠商說沿用 ${esc(dst(zO(x)||{}))}</button>`).join('')}
+    else if(s.k=='hq'){st='在總倉・可出貨';cl='zok'}
+    else if(s.k=='out'){st=`在院所・手術 ${md(s.r.o.surg)}・預計 ${md(zRetDue(s.r))} 收回`;cl='zout'}
+    else if(s.k=='back'){const d=wdBetween(iso(new Date(s.L.i.zr.at)),TODAY);st=`已收回・待歸還廠商 ${d} 天`;cl='zback';btn=`<button class="btn sm" data-a="zret" data-v="${esc(b)}">歸還廠商…</button>`}
+    else if(s.k=='reuse'){st='等前一台收回';cl='zcall'}
+    const reu=zMem(b).filter(r=>r.i.st!='已出貨'&&r.i.zg.k=='reuse').map(r=>{const prv=s.r&&s.r!==r&&s.r.i.st=='已出貨'&&!s.r.i.zr?zRetDue(s.r):'',due=zDue(r.o),ok=!prv||prv<=due;return `<div class="zrr"><span><b>${esc(dst(r.o))}沿用</b>・#${esc(r.o.no)}・手術 ${md(r.o.surg)}${prv?`・預計 ${md(prv)} 收回`:''}</span><span class="tag ${ok?'t1':'t2'}">${ok?'趕得上':'可能來不及'}</span><button class="btn sm g" data-a="zundo" data-v="${esc(r.o.id+':'+r.x)}">改回寄整箱</button></div>`}).join('');
+    const hql=zMem(b).filter(r=>r.i.st!='已出貨'&&r.i.zg.hq).map(r=>`<div class="zrr"><span><b>總倉自己補</b>・給 ${esc(dst(r.o))}：${Object.keys(r.i.zg.hq).map(c=>esc(dn(zNm(c)).replace(/（特殊規格）/,''))+' '+r.i.zg.hq[c]).join('、')}</span></div>`).join('');
+    return `<div class="zbx ${cl}"><div class="zbh"><b>${line({o})}</b><span>${st}</span></div>${s.M.length>1?`<small style="color:var(--mute)">這批用過：${s.M.filter(r=>r.i.zr).map(r=>esc(dst(r.o))).join('、')||'—'}</small>`:''}${reu}${hql}${btn?`<div class="zbb">${btn}</div>`:''}</div>`};
+  return `<div class="card"><b>Zygoma 借貨</b><div class="zbl">${B.map(card).join('')}</div></div>`}
+/* 借貨到齊、這張今天就要出（最晚到總倉那天或已過）：直接問要不要開出貨單 */
+function zArrHook(os){const T=[];os.forEach(so=>{if(!so||!so.zgo)return;const a=zArr(so);if(a.a<a.n)return;const o=zO(so.zgo.oid),i=o&&o.items[so.zgo.x];if(!i||i.st=='已出貨'||i.sh||!zIs(i))return;const l=zLeft(zDue(o));if(l!=null&&l<=0)T.push(o)});
+  if(!T.length)return;const o=T[0];setTimeout(()=>sheet(`<h2>這張今天要出貨</h2><p class="sub" style="margin:0 0 12px">${esc(dst(o))}・Zygoma 借貨到齊・手術 ${md(o.surg)}</p><div style="display:flex;gap:8px"><button class="btn g" data-a="close">先不要</button><button class="btn" style="flex:1" data-a="zship" data-v="${esc(o.id)}">直接開出貨單</button></div>`),50)}
+/* ════════════════════════════════════════
    回收（AO 箱、器械租借）
    ════════════════════════════════════════ */
 /* AO 箱回收追蹤：出貨後記錄每箱收回數量（Zygoma 租借器械另計），超過手術日後 N 天未收回算逾期 */
-const retItems=o=>o.items.map((i,x)=>({i,x})).filter(r=>r.i.st=='已出貨'&&!aoV(r.i)&&(o.type=='ao'||lnI(r.i)));
+const retItems=o=>o.items.map((i,x)=>({i,x})).filter(r=>r.i.st=='已出貨'&&!aoV(r.i)&&!o.zgo&&(o.type=='ao'||lnI(r.i)));
 const rLn=o=>retItems(o).some(r=>lnI(r.i)||r.i.rent),rTy=o=>!S.rt||(S.rt=='ln'?rLn(o):o.type=='ao');/* v627 om：回收可篩選器械租借（含 AO 箱裡租借的器械）／AO 箱 */
 const rOK=i=>(i.rc||0)>=i.q&&(!i.rent||(i.rk||0)>=i.q);
 const rOpen=o=>!o.cx&&retItems(o).some(r=>!rOK(r.i));
 function rLate(o){const its=retItems(o);if(!its.length||!rOpen(o))return 0;const base=o.surg||iso(new Date(Math.max(...its.map(r=>r.i.at||Date.now()))));const dd=new Date(addWork(base,S.rd||3)+'T00:00:00');const n=Math.floor((new Date(TODAY+'T00:00:00')-dd)/864e5);return n>0?n:0}
 const rTag=o=>{if(!rOpen(o))return '<span class="tag t1">已收回</span>';const n=rLate(o);return n?`<span class="tag t2">逾期 ${n} 天未收回</span>`:'<span class="tag t0">未收回</span>'};
 function rBump(o,x,f,d){const next=o.items.map((it,i)=>{if(i!=x)return it;const v=Math.max(0,Math.min(it.q,(it[f]||0)+d));return {...it,[f]:v,rat:Date.now(),rby:who(),lg:[...(it.lg||[]).slice(-9),{s:(f=='rk'?'器械組收回 ':'收回 ')+v+'/'+it.q,at:Date.now(),by:who()}]}});o.items=next;render();Store.update(o.id,{items:next}).catch(()=>{S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。';render()})}
-function retView(){if(S.rs!='done')S.rs='open';/* v297 om：只分 未收回／已收回 */const ao=S.orders.filter(o=>!o.cx&&retItems(o).length),op=ao.filter(rOpen),lt=op.filter(o=>rLate(o)>0),f=S.rf,
+function retView(){const zp=isHQ()?zPanel():'';if(S.rs!='done')S.rs='open';/* v297 om：只分 未收回／已收回 */const ao=S.orders.filter(o=>!o.cx&&retItems(o).length),op=ao.filter(rOpen),lt=op.filter(o=>rLate(o)>0),f=S.rf,
   L=ao.filter(o=>(!f||o.clinic==f||dst(o)==f)&&rTy(o)&&(S.rs=='all'||(S.rs=='done'?!rOpen(o):rOpen(o)))).sort((a,b)=>rLate(b)-rLate(a)||String(a.surg||'').localeCompare(String(b.surg||''))||String(a.no).localeCompare(String(b.no),'en',{numeric:true}));
-  let h=`<div class="card"><div class="oh" style="align-items:center;flex-wrap:wrap;margin-bottom:8px"><b>回收（AO 箱、租借器械）</b><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag t0">未收回 ${op.length} 張</span><span class="tag ${lt.length?'t2':'t4'}">逾期 ${lt.length} 張</span></span></div>
+  let h=zp+`<div class="card"><div class="oh" style="align-items:center;flex-wrap:wrap;margin-bottom:8px"><b>回收（AO 箱、租借器械）</b><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag t0">未收回 ${op.length} 張</span><span class="tag ${lt.length?'t2':'t4'}">逾期 ${lt.length} 張</span></span></div>
   <div class="g2"><select data-s="rf" aria-label="院所篩選"><option value="">全部院所</option>${CL.map(c=>`<option ${c==f?'selected':''}>${c}</option>`).join('')}</select><select data-s="rt" aria-label="類型篩選">${[['','全部類型'],['ao','AO 箱'],['ln','器械租借']].map(([v,l])=>`<option value="${v}" ${(S.rt||'')==v?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class="seg" style="margin-top:8px">${(fa=>[['open','未收回',fa.filter(rOpen).length],['done','已收回',fa.filter(o=>!rOpen(o)).length]])(ao.filter(o=>(!f||o.clinic==f||dst(o)==f)&&rTy(o))).map(x=>`<button class="chip ${S.rs==x[0]?'on':''}" data-a="rs" data-v="${x[0]}" aria-pressed="${S.rs==x[0]}">${x[1]}（${x[2]}）</button>`).join('')}</div></div>`;
   if(!L.length)return h+`<div class="card"><div class="empty">沒有符合的${S.rt=='ln'?'租借器械':S.rt=='ao'?' AO 箱':' AO 箱或租借器械'}。</div></div>`;
@@ -2511,18 +2627,31 @@ const venList=()=>{const x=[...new Set(Object.values(venMap()).filter(v=>v&&v!='
 /* v502 om：士卓曼用他們自己的 App 下單，不產生 LINE 訊息；副廠區的 Straumann 照樣產生 */const vmOK=r=>r.i.of||vendorOf(r.i.n)!='士卓曼';
 async function vCopyTxt(m){m.cp=(await clipW(m.t))?1:-1}
 const HQADDR=['梓程有限公司','台北市中山區南京東路三段189號7樓之一','02-25475277'];
-function venMsg(L,v,dir){/* v501 om：開頭【訂單】；每段標送貨地點《淡水》（只標註是哪張訂單）；句末「請幫我出貨到：」總倉地址；不寫供應商名稱。v502 om：保留「共 N 項，謝謝」；副廠按品牌分段（品牌＞《地點》＞品項），品項不再寫品牌 */
+/* v732 om 12-30：所有向廠商叫貨的品項都能廠商直送（不只士卓曼）。一個供應商一則：送總倉的在【訂單】段，句末總倉地址；直送的在【直送】段，每個地點寫地址電話（院所 CLA、技工所 LABA、其他地點填的 daddr），系統沒有地址就寫提醒、不編 */
+/* 院所地址（om 12-04 地址簿，v668 急件的資料；上線檔只拿來給廠商直送寫地址，急件功能不上） */
+const CLA0={"星誠":{a:"台北市松山區長春路408號12樓之104",p:"02-25361002"},"永和":{a:"新北市永和區竹林路43號1樓",p:"02-89282299"},"中山":{a:"台北市大同區南京西路65號2樓",p:"02-25553085"},"天母":{a:"台北市士林區士東路125號2樓",p:"02-28710087"},"三峽":{a:"新北市三峽區中華路28巷2號",p:"02-86719039"},"新店":{a:"新北市新店區北新路三段14號",p:"02-89111260"},"淡水":{a:"新北市淡水區中山路15號",p:"02-26260093"},"龍潭":{a:"桃園市龍潭區中正路187-2號",p:"03-4800865"},"桃園":{a:"桃園市桃園區寶山街76號",p:"03-3587533"},"林口":{a:"新北市林口區文化三路二段183號",p:"02-26069698"},"敦化":{a:"台北市大安區敦化南路一段216號4樓",p:"02-27407365"},"宜蘭":{a:"宜蘭縣宜蘭市光復路46號",p:"03-9330511"},"大里":{a:"台中市大里區東榮路382號",p:"04-24821551"},"南屯":{a:"台中市南屯區文心路一段54號",p:"04-24731551"},"南港":{a:"台北市南港區研究院路一段70號",p:"02-27830085"},"土城":{a:"新北市土城區中央路一段252號",p:"02-82731331"}};
+let CLA={...CLA0};
+function applyCla(c){CLA=c&&c.cla?JSON.parse(JSON.stringify(c.cla)):{...CLA0}}
+const dvR=r=>!!r.i.dv||(r.o.type=='ao'&&aoV(r.i));
+const shipTo=o=>{const d=dst(o);if(o.daddr)return {a:o.daddr,p:o.dph||''};const c=CLA[d];if(c&&c.a)return {a:c.a,p:c.p||''};const l=labMap()[d];if(l&&l.a)return l;return null};
+function venMsg(L,v,miss){/* v501 om：開頭【訂單】；每段標送貨地點《淡水》（只標註是哪張訂單）；句末「請幫我出貨到：」總倉地址；不寫供應商名稱。v502 om：保留「共 N 項，謝謝」；副廠按品牌分段（品牌＞《地點》＞品項），品項不再寫品牌 */
   const ln=n=>{const x=P7(n);/* v517 om：每項都寫類別、尺寸，有品號也附上 */const w=[x[1],x[2],x[3],x[4],x[5]].map(y=>String(y||'').trim()).filter(Boolean),u=[];w.forEach(y=>{if(!u.includes(y))u.push(y)});const t=u.join(' ')||dn(n);return x[6]?t+' '+x[6]:t};
   const ord=(x,y)=>itemRank(x.i.n)-itemRank(y.i.n)||brandRank(x.i.n)-brandRank(y.i.n)||String(dn(x.i.n)).localeCompare(dn(y.i.n),'en',{numeric:true});
-  const co=c=>(CL.indexOf(c)+999)%999,out=['【訂單】'];let k=0;
+  const co=c=>(CL.indexOf(c)+999)%999,out=[];let k=0;
   const vdk=o=>{const d=dst(o);return d!=o.clinic&&!CL.includes(d)?d+' // '+o.clinic+'備料':d};/* v629 om：一律加「備料」，跟診所備貨無關。v628 om：送到技工所時標叫貨院所《威登 // 龍潭》 */
-  const sec=(L2,nb)=>{const g=grpBy(L2,r=>vdk(r.o)),ks=Object.keys(g).sort((a,b)=>co(a)-co(b)||a.localeCompare(b,'zh'));ks.forEach((d,z)=>{const rs=g[d].slice().sort(ord),m=new Map();rs.forEach(r=>m.set(r.i.n,(m.get(r.i.n)||0)+r.i.q));if(!(nb&&!z))out.push('');out.push(`《${d}》`);m.forEach((q,n)=>{k++;out.push(`${ln(n)} (${q})`)})});return {g,ks}};
-  let last;
-  if(v=='副廠'){const BR=['Hiossen','Nobel','Straumann'],bo=b=>{const x=BR.indexOf(b);return x<0?9:x},gb=grpBy(L,r=>P7(r.i.n)[0]||'其他');Object.keys(gb).sort((a,b)=>bo(a)-bo(b)||a.localeCompare(b)).forEach(b=>{out.push('','',b);sec(gb[b],1)})}
-  else last=sec(L);
-  out.push('',`共 ${k} 項，謝謝`);
-  if(dir&&last){last.ks.forEach(d=>{const rs=last.g[d],e=rs.map(r=>r.o.eta).filter(Boolean).sort()[0],ad=[...new Set(rs.map(r=>r.o.daddr).filter(Boolean))];out.push('',`請直送到《${d}》${e?`，${md(e)} 前到貨`:''}`);ad.forEach(a=>out.push(a))})}
-  else out.push('','請幫我出貨到：',...HQADDR);
+  const its=(rs,br)=>{const m=new Map();rs.slice().sort(ord).forEach(r=>{const t=(br&&P7(r.i.n)[0]?P7(r.i.n)[0]+' ':'')+ln(r.i.n);m.set(t,(m.get(t)||0)+r.i.q)});m.forEach((q,t)=>{k++;out.push(`${t} (${q})`)})};
+  const sec=(L2,nb)=>{const g=grpBy(L2,r=>vdk(r.o)),ks=Object.keys(g).sort((a,b)=>co(a)-co(b)||a.localeCompare(b,'zh'));ks.forEach((d,z)=>{if(!(nb&&!z))out.push('');out.push(`《${d}》`);its(g[d])})};
+  const N=L.filter(r=>!dvR(r)),D=L.filter(dvR);
+  if(N.length){out.push('【訂單】');
+    if(v=='副廠'){const BR=['Hiossen','Nobel','Straumann'],bo=b=>{const x=BR.indexOf(b);return x<0?9:x},gb=grpBy(N,r=>P7(r.i.n)[0]||'其他');Object.keys(gb).sort((a,b)=>bo(a)-bo(b)||a.localeCompare(b)).forEach(b=>{out.push('','',b);sec(gb[b],1)})}
+    else sec(N);
+    out.push('',`共 ${k} 項，謝謝`,'','請幫我出貨到：',...HQADDR)}
+  if(D.length){if(out.length)out.push('','————','');out.push('【直送】');k=0;
+    const T=o=>o.zgo&&zO(o.zgo.oid)||o,g=grpBy(D,r=>vdk(T(r.o))+'|'+(T(r.o).daddr||'')),ks=Object.keys(g).sort((a,b)=>co(a.split('|')[0])-co(b.split('|')[0])||a.localeCompare(b,'zh'));
+    ks.forEach(key=>{const rs=g[key],o=T(rs[0].o),d=dst(o),ad=shipTo(o),e=rs.map(r=>T(r.o)).map(x=>x.type=='ao'?x.eta||x.surg:x.nd?'':x.eta).filter(Boolean).sort()[0];
+      out.push('',`《${key.split('|')[0]}》`);its(rs,v=='副廠');
+      out.push('請直接寄到：',d);if(ad){if(ad.a)out.push(ad.a);if(ad.p)out.push(ad.p)}else{out.push('（系統沒有這個地點的地址，請補上）');if(miss)miss.add(d)}if(e)out.push(`${md(e)} 前到貨`)});
+    out.push('',`共 ${k} 項，謝謝`)}
   return out.join('\n')}
 function vendorView(which){
   /* 版面同常規出貨 ④：每個廠商底下，同送貨地點一格，品項依品牌＋類別分組小字列出。
@@ -2543,28 +2672,28 @@ function vendorView(which){
   const sec=(st,title,hint)=>{
     const rows=all.filter(r=>r.i.st==st&&fOK(r)),gv=grpBy(rows,r=>r.i.of?'副廠':vendorOf(r.i.n)),cd=st=='已向廠商叫貨';/* v485 om：標成副廠的品項另外一區 */
     /* 一張訂單一格（om：按單採購，不合併數量）；同一張訂單裡重複的同品項才合併成一行 */
-    const LIC=g=>{const r=g[0],q=g.reduce((t,x)=>t+x.i.q,0),cdd=Math.max(...g.map(calledDays)),ib=[...new Set(g.map(x=>(ibLive(x.o,x.i)||{}).no).filter(Boolean))],ga=g.filter(x=>x.i.oq).map(x=>[inGot(x.o,x.i),x.i.oq]);return `${OFT(r.i)}${esc(IC(r.i).n)} <b>× ${q}</b>${edT(r.i)}${ga.length&&ga[0][0]?` <span class="tag tw">已到 ${ga[0][0]}／${ga[0][1]}</span>`:''}${g.length>1?` <small style="color:var(--mute)">（${g.length} 列合併）</small>`:''}${r.o.type=='ao'&&IC(r.i).c!='AO箱'?' <span class="tag t3">AO</span>':''}${cd&&r.i.dv?' <span class="tag t1">直送院所</span>':''}${cd&&r.i.dv&&dvLate(r)>=DVD?` <span class="tag t2" title="院所還沒在「我的訂單」按確認收到，請跟院所或廠商確認">未回報</span>`:''}${!cd&&g.some(x=>x.i.pe)?` <span class="tag t4" title="已經匯出在採購單裡">已匯出 ${ft(Math.max(...g.map(x=>x.i.pe||0)))}</span>`:''}${cdd>=CALLD&&!(cd&&r.i.dv)?` <span class="tag t2">已叫貨 ${cdd} 天</span>`:''}`};
+    const LIC=g=>{const r=g[0],q=g.reduce((t,x)=>t+x.i.q,0),cdd=Math.max(...g.map(calledDays)),ib=[...new Set(g.map(x=>(ibLive(x.o,x.i)||{}).no).filter(Boolean))],ga=g.filter(x=>x.i.oq).map(x=>[inGot(x.o,x.i),x.i.oq]);return `${OFT(r.i)}${esc(IC(r.i).n)} <b>× ${q}</b>${edT(r.i)}${ga.length&&ga[0][0]?` <span class="tag tw">已到 ${ga[0][0]}／${ga[0][1]}</span>`:''}${g.length>1?` <small style="color:var(--mute)">（${g.length} 列合併）</small>`:''}${r.o.type=='ao'&&IC(r.i).c!='AO箱'?' <span class="tag t3">AO</span>':''}${r.i.dv?' <span class="tag t1">直送院所</span>':''}${cd&&r.i.dv&&dvLate(r)>=DVD?` <span class="tag t2" title="院所還沒在「我的訂單」按確認收到，請跟院所或廠商確認">未回報</span>`:''}${!cd&&g.some(x=>x.i.pe)?` <span class="tag t4" title="已經匯出在採購單裡">已匯出 ${ft(Math.max(...g.map(x=>x.i.pe||0)))}</span>`:''}${cdd>=CALLD&&!(cd&&r.i.dv)?` <span class="tag t2">已叫貨 ${cdd} 天</span>`:''}`};
     const MG=L=>{const m=new Map();L.forEach(r=>{const k=r.i.n+'|'+(cd&&r.i.dv?1:0)+'|'+(r.o.type=='ao'?1:0)+'|'+(r.i.of?1:0);/* om 11-16：維持同一張單同品名合併（標「N 列合併」，不是 N 張訂單） */if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.values()]};
     const ROW=(rs,v)=>{rs.sort(byItem);const o=rs[0].o;const m=new Map();rs.forEach(r=>{const x=IC(r.i),k=x.b+'|'+x.c;if(!m.has(k))m.set(k,{x,L:[]});m.get(k).L.push(r)});const u=urgRows(rs),nd=cd?'':rs.map(needTag).find(Boolean)||'',q=rs.reduce((t,r)=>t+r.i.q,0);
       /* v256（om）：同待確認版面——標題列 院所｜件數｜訂單號，右側標籤；勾選欄對齊類別標籤，品項同一條左緣 */
       const GR=g=>{const L=MG(g.L),hh=!!(g.x.c||g.x.b),one=hh&&L.length==1;return `<div class="cfg${one&&ckOn('ven',L[0])?' on':''}">${hh?`<div class="cfc">${ckBox('ven',g.L)}</div>${HD(g.x)}`:''}${L.map(x=>`<div class="cfc">${one?'':ckBox('ven',x)}</div><div class="cfi${!one&&ckOn('ven',x)?' on':''}">${LIC(x)}</div>`).join('')}</div>`};
       const mt=[dst(o)!=o.clinic?'叫貨：'+esc(o.clinic):'',o.note?'備註：'+esc(o.note):''].filter(Boolean).join(' · ');
-      return `<div class="srw vrw"><div class="sxl"><div class="sdest vdh"><span class="vdl">${ckBox('ven',rs)}<b>${esc(dst(o))}</b><span class="sno sgq">${q} 件</span>${hqStk(o)?'<span class="tag tstk">總倉備貨</span>'+((n=>n.length?`<button class="link" style="padding:0;font-size:12px" data-a="invw" data-v="${esc(n.join(','))}" title="已印點收單，點一下再看／再印">🖨 已印點收單</button>`:'')([...new Set(rs.map(r=>(ibLive(r.o,r.i)||{}).no).filter(Boolean))])):''}</span><span class="sdr">${o.rush?'<span class="tag t2">特急件</span>':''}${utag(u)}${nd}</span></div><div class="vd2">${OLK(o)}</div>${[...m.values()].map(GR).join('')}${mt?`<div class="smeta">${mt}</div>`:''}${XO(o)}</div></div>`};
+      return `<div class="srw vrw${o.rush?' rsh':''}"><div class="sxl"><div class="sdest vdh"><span class="vdl">${ckBox('ven',rs)}<b>${esc(dst(o))}</b><span class="sno sgq">${q} 件</span>${hqStk(o)?'<span class="tag tstk">總倉備貨</span>'+((n=>n.length?`<button class="link" style="padding:0;font-size:12px" data-a="invw" data-v="${esc(n.join(','))}" title="已印點收單，點一下再看／再印">🖨 已印點收單</button>`:'')([...new Set(rs.map(r=>(ibLive(r.o,r.i)||{}).no).filter(Boolean))])):''}</span><span class="sdr">${o.rush?'<span class="tag trsh">特急件</span>':''}${o.zgo?zDueTag(o):utag(u)+nd}</span></div><div class="vd2">${OLK(o)}</div>${[...m.values()].map(GR).join('')}${o.zgo?zInfo(o):mt?`<div class="smeta">${mt}</div>`:''}${XO(o)}</div></div>`};
     const body=(L=>st=='已向廠商叫貨'?[...L.filter(v=>v!='士卓曼'),...L.filter(v=>v=='士卓曼')]:L)([...venList(),'副廠']).filter(v=>gv[v])/* v626 om：已向廠商叫貨的士卓曼（直送會累積很長）放最後 */.map(v=>{const gd=grpBy(gv[v],r=>r.o.id),ds=Object.keys(gd).sort((a,b)=>SRT(gd[a],gd[b])||udk(urgRows(gd[a]))-udk(urgRows(gd[b]))||dst(gd[a][0].o).localeCompare(dst(gd[b][0].o),'zh')||String(gd[a][0].o.no).localeCompare(String(gd[b][0].o.no),'en',{numeric:true})),q=gv[v].reduce((t,r)=>t+r.i.q,0);
       return `<div class="vsec ${VCLS(v)}"><div class="cg">${ckBox('ven',gv[v],'','vall')/* v518 om：供應商全選 */}<span class="vnm">${esc(v)}</span><small>${ds.length} 張 · ${q} 件</small></div><div class="vls">${ds.map(d=>ROW(gd[d],v)).join('')}</div></div>`}).join('');
     const ex=st=='待向廠商叫貨'&&S.vMsg?`<div class="sub" style="margin:0 0 8px;color:var(--ok)">${esc(S.vMsg)}</div>`:'';
     /* v327 om：全選不分供應商，放在欄位最上面（匯出本來就依院所分檔） */return `<div class="col ${cd?'vcd':'vpd'}"><div class="oh"><b>${title}</b><span style="display:flex;align-items:center;gap:10px"><span class="tag ${st=='待向廠商叫貨'?'t0':'t2'}">${rows.reduce((t,r)=>t+r.i.q,0)} 件</span>${rows.length?ckBox('ven',rows,'全選','all'):''}</span></div>${ex}${body||`<div class="empty">${VF.c||VF.b?'沒有符合篩選的品項':'目前沒有品項'}</div>`}</div>`};
   /* v327 om：沒有電話叫貨，拿掉「已叫貨」按鈕，只靠匯出採購單移到已向廠商叫貨 */let P=sec('待向廠商叫貨','待向廠商叫貨','勾選要叫貨的品項（可整格勾選，或按右上角「全選」），按下方的「匯出採購單」傳給廠商，匯出後會自動移到「已向廠商叫貨」。'),
-    C=sec('已向廠商叫貨','已向廠商叫貨，等待到貨','勾選後按「到貨」進入可出貨。Straumann AO 箱是廠商直送院所，院所收到會按「確認收到」，也可以勾選後按「院所已收到」。按錯可以勾選後按「退回」。');
+    C=sec('已向廠商叫貨','已向廠商叫貨，等待到貨','勾選後按「到貨」進入可出貨。標「直送院所」的是廠商直接寄給院所，院所收到會按「確認收到」，也可以勾選後按「院所已收到」。按錯可以勾選後按「退回」。');
   /* v582 om：士卓曼直送按錯「院所已收到」可以挽回：最近 5 天院所已收到的列在已叫貨下面，按「退回已叫貨」（按兩下確認）回到已向廠商叫貨 */
   {const DR=all.filter(r=>r.i.st=='已出貨'&&r.i.dir&&!r.i.sh&&Date.now()-(r.i.at||0)<5*864e5).sort((a,b)=>(b.i.at||0)-(a.i.at||0));
    if(DR.length){const D=`<details class="fold vdd" data-k="dvdone"${(S.b4o||{}).dvdone?' open':''}><summary><b>最近 5 天院所已收到</b><small style="color:var(--muted);margin-left:8px">${DR.length} 項</small></summary>${DR.map(r=>{const k=r.o.id+':'+r.x,cf=S.dvu==k;return `<div class="vdr"><div class="vdi"><div>${OLK(r.o)} <b>${esc(dst(r.o))}</b></div><div>${OFT(r.i)}${esc(IC(r.i).n)} <b>× ${r.i.q}</b></div><small style="color:var(--muted)">${esc(r.i.by||'')} ${ft(r.i.at)}</small></div><button class="btn ${cf?'o':'g'} sm" data-a="dvundo" data-v="${esc(k)}">${cf?'確定退回？':'退回已叫貨'}</button>${XO(r.o)}</div>`}).join('')}</details>`;C=C.replace(/<\/div>$/,D+'</div>')}}
   const sel=ckSel('ven',all.filter(r=>VS.includes(r.i.st)&&fOK(r))),sp=sel.filter(r=>r.i.st=='待向廠商叫貨'),sc=sel.filter(r=>r.i.st=='已向廠商叫貨'&&!r.i.dv),sd=sel.filter(r=>r.i.st=='已向廠商叫貨'&&r.i.dv),vs=[...new Set(sel.map(r=>vendorOf(r.i.n)))];
-  const ss=sp.filter(r=>!vmOK(r)),sx=r=>!vmOK(r)&&!(r.o.type=='ao'&&aoV(r.i)),scS=sc.filter(sx),sdS=sd.filter(sx);/* v523 om：士卓曼用 App 下單，勾選後直接按「已叫貨」（送總倉）或「已叫貨直送院所」；已叫貨的可以改直送／改送總倉 */
+  const ss=sp.filter(r=>!vmOK(r)),sx=r=>(!hqStk(r.o)||!!r.o.zgo)&&!(r.o.type=='ao'&&aoV(r.i))&&(r.i.st=='已向廠商叫貨'||vmOK(r)),scS=[...sp,...sc].filter(r=>!r.i.dv&&sx(r)),sdS=[...sp,...sd].filter(r=>r.i.dv&&sx(r));/* v732 om：所有供應商（總倉備貨單除外）待叫貨、已叫貨都能改直送院所／改送總倉；士卓曼待叫貨照舊用「已叫貨直送院所」 *//* v523 om：士卓曼用 App 下單，勾選後直接按「已叫貨」（送總倉）或「已叫貨直送院所」；已叫貨的可以改直送／改送總倉 */
   const bar=ckBar('ven',sel,vs.map(esc).join('、'),(ss.length?ckBtn('ven','call','已叫貨',ss.length)+ckBtn('ven','calldv','已叫貨直送院所',ss.length,'dvb'):'')+(sp.length?`${sp.filter(vmOK).length?`<button class="btn sm" data-a="vmsg" title="勾選的品項整理成 LINE 叫貨訊息，一個供應商一則（士卓曼用 App 下單，不產生）">複製叫貨訊息（${sp.filter(vmOK).length}）</button>`:''}${''/* v504 om：採購單匯出改到 訂單查詢 › 採購明細 */}`:'')+(sc.filter(r=>hqStk(r.o)).length?ckBtn('ven','inpr','🖨 點收單',sc.filter(r=>hqStk(r.o)).length,'g'):'')+(sc.length?ckBtn('ven','arr','到貨',sc.length):'')+(sd.length?ckBtn('ven','dir','院所已收到',sd.length):'')+(scS.length?ckBtn('ven','todv','改直送院所',scS.length,'o'):'')+(sdS.length?ckBtn('ven','tohq','改送總倉',sdS.length,'o'):'')+ofBtn('ven',sel)+ckBtn('ven','back','退回',sel.filter(r=>!lockSh(r.i)).length,'o'));
   const nP=oc2('待向廠商叫貨'),nC=oc2('已向廠商叫貨'),vt=S.vtab=='c'?'c':'p';/* v485 om：手機版用按鈕切換待叫貨／已叫貨，不用一直往下拉 */
   const tabs=`<div class="vtabs" role="tablist"><button class="vtb${vt=='p'?' on':''}" data-a="vtab" data-v="p" aria-pressed="${vt=='p'}">待叫貨 <b>${nP}</b></button><button class="vtb${vt=='c'?' on':''}" data-a="vtab" data-v="c" aria-pressed="${vt=='c'}">已叫貨 <b>${nC}</b></button></div>`;
-  const VC=S.vCopy,vmod=VC&&VC.L.length?`<div class="cfm vmo" data-a="vmx"><div class="cfb vmw" data-a="noop" role="dialog" aria-modal="true" aria-label="叫貨訊息"><div class="vmtop"><b style="font-size:16px">叫貨訊息</b><button class="btn g sm" data-a="vmx" aria-label="關閉">關閉</button></div><div class="sub" style="margin:4px 0 10px">${VC.L.length>1?`勾到 ${VC.L.length} 個供應商，一個供應商一則，分別複製貼到各自的 LINE 聊天室。`:'貼到 LINE 給廠商之後，按「標記已叫貨」移到「已向廠商叫貨」。'}${VC.sk?`勾選裡有 ${VC.sk} 項士卓曼，用 App 下單，不產生訊息。`:''}</div><div class="vmsc">${VC.L.map((m,k)=>`<div class="vmone ${VCLS(m.vc||m.v)}"><div class="vmh2"><span class="vnm">${esc(m.v)}</span><small>${m.n} 項</small></div><pre class="vmt">${esc(m.t)}</pre><div class="vmbt"><button class="btn sm g" data-a="vmcp" data-v="${k}">${m.cp==1?'已複製 ✓':m.cp==-1?'請長按文字複製':'複製'}</button><button class="btn sm" data-a="vmok" data-v="${k}">標記已叫貨（${m.ks.length}）</button></div></div>`).join('')}</div></div></div>`:'';
+  const VC=S.vCopy,vmod=VC&&VC.L.length?`<div class="cfm vmo" data-a="vmx"><div class="cfb vmw" data-a="noop" role="dialog" aria-modal="true" aria-label="叫貨訊息"><div class="vmtop"><b style="font-size:16px">叫貨訊息</b><button class="btn g sm" data-a="vmx" aria-label="關閉">關閉</button></div><div class="sub" style="margin:4px 0 10px">${VC.L.length>1?`勾到 ${VC.L.length} 個供應商，一個供應商一則，分別複製貼到各自的 LINE 聊天室。`:'貼到 LINE 給廠商之後，按「標記已叫貨」移到「已向廠商叫貨」。'}${VC.sk?`勾選裡有 ${VC.sk} 項士卓曼，用 App 下單，不產生訊息。`:''}${VC.miss&&VC.miss.length?`<div style="color:var(--rose);margin-top:4px">系統沒有 ${VC.miss.map(esc).join('、')} 的地址，訊息裡標了「請補上」，複製後請自己補（地址在 設定 › 院所與技工所）。</div>`:''}</div><div class="vmsc">${VC.L.map((m,k)=>`<div class="vmone ${VCLS(m.vc||m.v)}"><div class="vmh2"><span class="vnm">${esc(m.v)}</span><small>${m.n} 項${m.d?`（直送 ${m.d}）`:''}</small></div><pre class="vmt">${esc(m.t)}</pre><div class="vmbt"><button class="btn sm g" data-a="vmcp" data-v="${k}">${m.cp==1?'已複製 ✓':m.cp==-1?'請長按文字複製':'複製'}</button><button class="btn sm" data-a="vmok" data-v="${k}">標記已叫貨（${m.ks.length}）</button></div></div>`).join('')}</div></div></div>`:'';
   return `${bar}${fbar}${tabs}<div class="vg vt-${vt}${sel.length?' hasm':''}">${P}${C}</div>${vmod}`}
 /* v670 總倉進貨：點收單／進貨單（號碼存在品項：點收中 i.ib={no,at,by}、到貨後 i.in＝號碼、i.inx={e:應到,p:之前已到}） */
 /* v707 om：點收單用過（同張單已有品項用這個號碼到貨）就結束；沒到的品項下一批要印新單、用新時間。舊資料裡還掛著用過號碼的品項，一律當作沒有點收單 */
@@ -2574,6 +2703,7 @@ const inNo=k=>'IN'+fstamp()+(k?'-'+(k+1):'');
 /* v708 om：到貨視窗跟點收單同一個順序（訂單號→供應商→品名），才好照單輸入 */
 const inCmp=(a,b)=>String(a.o.no).localeCompare(String(b.o.no))||String(vendorOf(a.i.n)).localeCompare(String(vendorOf(b.i.n)))||String(dn(a.i.n)).localeCompare(String(dn(b.i.n)),'en',{numeric:true});
 function ivOpen(K){K=K.slice().sort(inCmp);const v={};K.forEach(r=>v[r.o.id+':'+r.x]=r.i.q);S.ivd={L:K.map(r=>r.o.id+':'+r.x),v,err:''};render()}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.zu!=null&&S.zu){S.zu.u[t.dataset.zu]=t.value;const o=zO(S.zu.oid),i=o&&o.items[S.zu.x];if(i){const L=zUse(i),n=L.reduce((s,y)=>s+(Math.floor(+S.zu.u[y.c]||0)),0),bad=L.some(y=>(+S.zu.u[y.c]||0)>y.q||(+S.zu.u[y.c]||0)<0),er=$('zuerr');if(er)er.style.display=bad?'':'none';const uu=zU(S.zu.u,L);document.querySelectorAll('[data-a=zuok]').forEach(b=>{const v=b.dataset.v;if(v=='ret')return;const [nid,x2]=v.split(':'),n2=zO(nid),i2=n2&&n2.items[+x2];if(!i2)return;b.textContent=b.textContent.replace(/（[^（）]*）$/,'（'+zBtnT(i,uu,i2)+'）')})}}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.iv!=null&&S.ivd){S.ivd.v[t.dataset.iv]=t.value===''?'':Math.max(0,Math.floor(+t.value||0));const b=document.querySelector('[data-a=ivok]');if(b)b.textContent=`確定到貨（${S.ivd.L.reduce((s,k)=>s+(+S.ivd.v[k]||0),0)} 件）`}});
 const inMap=L=>{const ks=[...new Set(L.map(r=>r.o.id+'|'+vendorOf(r.i.n)))],M={};ks.forEach((k,j)=>M[k]=inNo(ks.length>1?j:0));return M};/* v676 om：一次叫貨（一張訂單、一個供應商）一張點收單 */
 async function inAssign(K){/* 還沒有點收單號的，一張訂單一個供應商一張；已經有的沿用 */const need=K.filter(r=>!ibLive(r.o,r.i)),now=Date.now(),M=inMap(need);
@@ -2592,7 +2722,7 @@ async function ivSave(){const IV=S.ivd;if(!IV)return;const L=IV.L.map(k=>{const 
       if(r.n>=it.q)next[r.x]={...it,...rec};
       else{const spg=it.spg||('iv'+now.toString(36)+r.x),oq=it.oq||it.q;next[r.x]={...it,q:it.q-r.n,spg,oq};add.push({...it,q:r.n,spg,oq,...rec})}});
     o.items=[...ibDrop(o,next,nos),...add];try{await Store.update(o.id,{items:o.items})}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。'}}
-  S.toast=`已到貨 ${got.reduce((t,r)=>t+r.n,0)} 件，點收單 ${[...nos].join('、')}，請到登錄庫存登錄`;render()}
+  S.toast=`已到貨 ${got.reduce((t,r)=>t+r.n,0)} 件，點收單 ${[...nos].join('、')}，請到登錄庫存登錄`;render();zArrHook(Object.keys(by).map(zO))}
 function inRows(no){return S.orders.flatMap(o=>o.items.map((i,x)=>({o,i,x}))).filter(r=>(r.i.in==no&&r.i.stk)||(r.i.ib&&r.i.ib.no==no&&ibLive(r.o,r.i))).sort(inCmp)}
 function inDoc(nos){nos=nos.map(no=>[no,inRows(no)[0]]).sort((a,b)=>!a[1]||!b[1]?0:inCmp(a[1],b[1])).map(x=>x[0]);/* v676 om：標題單號靠左；到貨日期時間＝印點收單的時間；編號＋品號在品名前；已到、拿掉未到；訂單號放上方（一次叫貨一張）；點收人簽名放最右 */const pg=nos.map(no=>{const rs=inRows(no);if(!rs.length)return '';const done=rs.every(r=>r.i.in==no),r0=rs[0],cas=rs.map(r=>r.i.ca).filter(Boolean),cbs=[...new Set(rs.map(r=>{const l=(r.i.lg||[]).filter(x=>x.s=='已向廠商叫貨').pop();return l&&l.by}).filter(Boolean))],ibx=r0.i.ib||(r0.i.inx&&r0.i.inx.b),ft2=t=>{const d=new Date(t);return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())},at=ibx?ibx.at:done?(r0.i.ra||r0.i.at):Date.now();
     const tr=rs.map((r,k)=>{const x=ICg(r.i),c=P7(r.i.n)[6]||'',oq=r.i.oq||(r.i.inx?r.i.inx.e:r.i.q),pv=r.i.in==no&&r.i.inx?r.i.inx.p:inGot(r.o,r.i),e=r.i.in==no&&r.i.inx?r.i.inx.e:r.i.q,g=r.i.in==no?r.i.q:'';return `<tr><td class="c">${k+1}</td><td>${esc(c)}</td><td>${r.i.of?'<span class="oft">副</span>':''}${esc([x.b,x.c].filter(Boolean).join(' '))} ${esc(x.n)}</td><td class="c">${oq}</td><td class="c">${pv}</td><td class="c">${e}</td><td class="c g">${g}</td></tr>`}).join('');
@@ -2951,7 +3081,7 @@ function p3(n0){const ao=AOP(n0);if(ao)return {n:ao.b+' AO 箱',s:[ao.t,ao.off.l
     if(b=='Nobel')sr=sr.map(w=>/^act$/i.test(w)?'NobelActive':/^pcc$/i.test(w)?'NobelParallel CC':w)}
   return {n:[b,c,...sr].filter(Boolean).join(' '),s:sp,p}}
 /* v336 om：匯出拆成 品牌｜類別｜系統｜系列｜品名｜尺寸｜品號（比照特殊規格表單；對帳看價格用）。名稱以 om 給的型錄為準：有品號就用型錄同品號那一列（常備品若特殊規格有同品號，系統／系列從那列取）；院所畫面文字不變 */
-function p7(n0){{const x=hReg(n0);if(x)return x}const q=p3(n0),ao=AOP(n0);
+function p7(n0){{const x=hReg(n0);if(x)return x}if(/^Nobel Zygoma Driver \(29081\)/.test(String(n0)))return {b:'Nobel',c:'Driver',y:'',l:'',n:'Nobel Zygoma Driver',s:'',p:'29081'};/* v737 om：Zygoma 借貨的 Driver 匯出寫庫存系統俗稱 */const q=p3(n0),ao=AOP(n0);
   if(ao)return {b:ao.b.startsWith('Nobel')?'Nobel':ao.b,c:'AO箱',y:'',l:(ao.b=='Nobel Zygoma'?'Zygoma ':'')+ao.t,n:'AO 箱',s:[ao.off.length?'不含'+ao.off.join('、'):'',ao.rent?'租借器械':''].filter(Boolean).join(' '),p:''};
   let [b,c,r]=itemCols(n0);if(c=='耗材'){/* v523 om：耗材品牌欄空著；最後一個詞是尺寸（S、L、5cc…）放尺寸欄，其他都是品名（Bio-Oss S＝品名 Bio-Oss、尺寸 S） */const w=dn(n0).replace(/（特殊規格）|（型錄外）/g,'').trim().split(/\s+/).filter(Boolean);let cs='';if(w.length>1&&/^(\d[\d.]*\s*(cc|ml|g|mm|cm)?|XS|S|M|L|XL)$/i.test(w[w.length-1]))cs=w.pop();return {b:'',c,y:'',l:'',n:w.join(' '),s:cs,p:q.p}}
   if(c=='器械租借')return {b,c,y:'',l:'',n:(r||dn(n0)).replace(/（特殊規格）|（型錄外）/g,'').trim(),s:'',p:q.p};
@@ -2975,7 +3105,14 @@ const hReg=n0=>{const t=dn(n0).replace(/（特殊規格）|（型錄外）/g,'')
 const P7=n=>{const x=p7(n);if(x.b=='Hiossen'&&x.p&&HCODE[codeKey(x.p)])x.p=HCODE[codeKey(x.p)];return [x.b,x.c,x.y,x.l,x.n,x.s,x.p]};
 /* v709 om：總倉叫貨送技工所（送貨地點不是院所、不是總倉）匯出類型寫「技工所寄放出貨」；登錄庫存匯出依類型分進項（進貨、院所退回入庫）、出項兩個檔 */
 const labHq=o=>o.clinic=='總倉'&&o.type!='ao'&&dst(o)!=o.clinic&&!CL.includes(dst(o)),regInT=(o,i)=>!!(i.stk||o.rxin||cdKeep({o,i}));
-const vCalled=i=>!!(i.st=='待向廠商叫貨'||i.ca||i.ra||i.dv||['已向廠商叫貨','廠商到貨'].some(k=>(i.h||[]).includes(k)||(i.lg||[]).some(x=>x.s==k)));
+/* v731 om 12-30：叫貨區勾錯又退回總倉出貨＝一般出貨（om 11-12 規則），不算臨時採購。
+   狀態紀錄 lg 裡最後一次「退回起點」（退回待確認，或從待向／已向廠商叫貨直接回總倉出貨）之前的廠商紀錄都不算；
+   之後才有的向廠商叫貨／到貨、士卓曼直送照算。沒有退回紀錄的（含 lg 之前的舊單）照原本判斷。 */
+const VRST=['待確認','待向廠商叫貨','已向廠商叫貨'],vRst=i=>{const L=i.lg||[];for(let k=L.length-1;k>=0;k--){const s=L[k].s;if(s=='待確認'&&k>0||(s=='總倉出貨'&&k>0&&VRST.includes(L[k-1].s)))return {k,t:+L[k].at||0}}return null};
+const VSTEP=['已向廠商叫貨','廠商到貨'];
+const vCalled=i=>{if(i.st=='待向廠商叫貨')return true;const r=vRst(i);
+  if(!r)return !!(i.ca||i.ra||i.dv||VSTEP.some(k=>(i.h||[]).includes(k)||(i.lg||[]).some(x=>x.s==k)));
+  const aft=(i.lg||[]).slice(r.k+1).some(x=>VSTEP.includes(x.s));return !!(aft||(i.ca&&+i.ca>r.t)||(i.ra&&+i.ra>r.t))};
 /* v581 om：AO 箱有租借器械（Zygoma）時，匯出拆成兩列：AO 箱一列（品名不帶「租借器械」）、器械一列（跟單獨租借的 Zygoma 器械一樣，類型「器械租借」），庫存系統各自對標籤 */
 const xIt=(o,i)=>{const m=o.type=='ao'&&i.rent&&AOP(i.n)&&AOP(i.n).rent&&AOP(i.n)/* v725：「（不含植體，租借器械）」也要拆（原本只認結尾「（租借器械）」） */;if(!m)return [i];const b=String(i.n).split(' ')[0],ln=[...LOAN].find(n=>n.startsWith(b+' ')&&/Zygoma/.test(n)&&/Zygoma/.test(i.n))||[...LOAN].find(n=>n.startsWith(b+' '));
   return ln?[{...i,n:i.n.replace(/（租借器械）$/,'').replace(/，租借器械）$/,'）'),rent:false},{...i,n:ln,q:1,rent:false,rc:i.rk||0,rk:0,of:0}]:[i]},xItems=(o,f)=>o.items.filter(i=>f(i,o)).flatMap(i=>xIt(o,i));
@@ -2983,7 +3120,7 @@ const xIt=(o,i)=>{const m=o.type=='ao'&&i.rent&&AOP(i.n)&&AOP(i.n).rent&&AOP(i.n
 const aoNI1=(H,r)=>{const jc=H.indexOf('類別'),jl=H.indexOf('系列'),js=H.indexOf('尺寸');if(r[jc]=='AO箱'&&/不含植體/.test(r[js]||'')){r[jl]=String(r[jl]||'').replace(/(單顎|全口)$/,'$1-無植體');r[js]=String(r[js]).replace('不含植體、','不含').replace(/不含植體\s*/,'').trim()}return r};
 function histCsv(os,f,mv){os=os||histFiltered();f=f||histIn;const D=t=>t?iso(new Date(t)):'';
   let H=['訂單號','類型','特急件','叫貨院所','送貨地點','技工所','叫貨日','手術日','手術時間','患者','醫師',...P7H,'特殊規格','數量','出貨單號','出貨日','AO回收','備註','登記人員','原副'];
-  const R=[],C=[];os.forEach(o=>xItems(o,f).forEach(i=>C.push(xCat(o,i))&&R.push([`="${o.no}"`,i.stk?'進貨'/* v670 om */:o.rxin?'院所退回入庫'/* v646 */:cdKeep({o,i})?'院所退回入庫'/* v651 om：取消後總倉自留入庫，匯出類型寫院所退回入庫（原 v593 寫自留入庫） */:o.rxno?rxTyO(o,i)/* v636 om */:lnI(i)?'器械租借':o.type=='ao'?'AO箱':i.dir&&!i.sh?'廠商直送'/* v523 om：士卓曼直送院所 */:labHq(o)?'技工所寄放出貨'/* v709 om */:vCalled(i)?'臨時採購':'一般出貨'/* v523 om：只有跟廠商叫過貨（到過已向廠商叫貨）的才是臨時採購；總倉用現貨出的一律一般出貨，不看在不在常規表格（總倉有表格外的現貨）。取代 v474／v476 *//* om：進過叫貨區（待向廠商叫貨）的也算臨時採購 *//* v474 om：類型跟庫存系統一致，看品項是不是常備品 */,o.rush?'是':'',o.clinic,dst(o),o.lab||'',o.od||'',o.surg||'',o.surgT||'',o.pt||'',o.doc||'',...P7(i.n),[i.sp?'是':'',/（型錄外）/.test(i.n)?'型錄外':''].filter(Boolean).join('、'),i.q,i.sh||i.in||''/* v670：進貨寫進貨單號 */,D(cdKeep({o,i})?i.cd.g:i.at),o.type=='ao'||lnI(i)?(rOK(i)?'已收回':'未收回'):'',[i.dir&&!i.sh&&o.type=='ao'?'廠商直送':'',o.note||''].filter(Boolean).join('；'),o.staff||'',i.of?'副':'原'])));
+  const R=[],C=[];os.forEach(o=>xItems(o,f).forEach(i=>C.push(xCat(o,i))&&R.push([`="${o.no}"`,o.zret?'歸還廠商（租借器械）'/* v732 om */:i.stk?'進貨'/* v670 om */:o.rxin?'院所退回入庫'/* v646 */:cdKeep({o,i})?'院所退回入庫'/* v651 om：取消後總倉自留入庫，匯出類型寫院所退回入庫（原 v593 寫自留入庫） */:o.rxno?rxTyO(o,i)/* v636 om */:lnI(i)?'器械租借':o.type=='ao'?'AO箱':i.dir&&!i.sh?'廠商直送'/* v523 om：士卓曼直送院所 */:labHq(o)?'技工所寄放出貨'/* v709 om */:vCalled(i)?'臨時採購':'一般出貨'/* v523 om：只有跟廠商叫過貨（到過已向廠商叫貨）的才是臨時採購；總倉用現貨出的一律一般出貨，不看在不在常規表格（總倉有表格外的現貨）。取代 v474／v476 *//* om：進過叫貨區（待向廠商叫貨）的也算臨時採購 *//* v474 om：類型跟庫存系統一致，看品項是不是常備品 */,o.rush?'是':'',o.clinic,dst(o),o.lab||'',o.od||'',o.surg||'',o.surgT||'',o.pt||'',o.doc||'',...P7(i.n),[i.sp?'是':'',/（型錄外）/.test(i.n)?'型錄外':''].filter(Boolean).join('、'),i.q,i.sh||i.in||''/* v670：進貨寫進貨單號 */,D(cdKeep({o,i})?i.cd.g:i.at),(o.type=='ao'||lnI(i))&&!o.zgo&&!o.zret?(rOK(i)?'已收回':'未收回'):'',[i.dir&&!i.sh&&o.type=='ao'?'廠商直送':'',o.note||''].filter(Boolean).join('；'),o.staff||'',i.of?'副':'原'])));
   if(mv){/* v354 om：歷史出貨匯出把手術日、手術時間、醫師、患者移到登記人員前面（出貨明細給庫存系統的欄位不動） */const mvN=['手術日','手術時間','醫師','患者'],ix=mvN.map(n=>H.indexOf(n)),rest=H.map((_,k)=>k).filter(k=>!ix.includes(k)),li=rest.indexOf(H.indexOf('登記人員')),ord=[...rest.slice(0,li),...ix,...rest.slice(li)];{const ib=ord.indexOf(H.indexOf('品牌')),ic=ord.indexOf(H.indexOf('類別'));[ord[ib],ord[ic]]=[ord[ic],ord[ib]];ord.splice(ord.indexOf(H.indexOf('技工所')),1);ord.splice(ord.indexOf(H.indexOf('特殊規格')),1)/* v356 om：特殊規格欄不重要；系列在系統前面 */;const iy=ord.indexOf(H.indexOf('系統')),il=ord.indexOf(H.indexOf('系列'));[ord[iy],ord[il]]=[ord[il],ord[iy]];/* v357 om：特急件、備註放最後 */['特急件','備註'].forEach(n=>{const k=H.indexOf(n);ord.splice(ord.indexOf(k),1);ord.push(k)})}/* v355 om：類別在品牌前面；送貨地點已是技工所名稱，不另列技工所 */const re=r=>ord.map(k=>r[k]);H=re(H);R.forEach((r,k)=>R[k]=re(r));}
   {/* om 11-13：庫存登錄也寫完整型錄名稱（原本只有出貨明細分頁換） */const jc=H.indexOf('類別'),jn=H.indexOf('品名'),jb=H.indexOf('品牌'),jp=H.indexOf('品號');R.forEach(r=>r[jn]=nmDd(r[jc],r[jn],r[jb],r[jp]))}
   {/* v466 om：歷史出貨、出貨明細都在類別後面加「原副」欄（原／副） */const jo=H.indexOf('原副');const v=H.splice(jo,1)[0];H.splice(H.indexOf('類別')+1,0,v);R.forEach(r=>{const x=r.splice(jo,1)[0];r.splice(H.indexOf('原副'),0,x)})}
@@ -3141,6 +3278,21 @@ const B0l=R=>dbDays(R.f,R.t)<=120?'週':'月';
 const dbQIn=t=>{S.dbq=t.value;const b=$('dbqs');if(b)b.innerHTML=S.dbq.trim()?dbSug(S.dbq):''};
 document.addEventListener('input',e=>{if(e.target.id=='dbq'&&!e.isComposing)dbQIn(e.target)});
 document.addEventListener('compositionend',e=>{if(e.target.id=='dbq')dbQIn(e.target)});
+/* v730 om：常叫品項「臨時採購 N 次」點開列出是哪幾筆、為什麼算（om 12-30：常備品不會去臨時採購，懷疑算錯）。
+   算法跟匯出「類型＝臨時採購」同一個（vCalled）：這一列品項自己待向廠商叫貨、有向廠商叫貨／到貨時間、士卓曼直送，或狀態紀錄裡出現過已向廠商叫貨／廠商到貨。 */
+function dbVWhy(i){const W=[];if(i.st=='待向廠商叫貨')W.push('目前在待向廠商叫貨');const r0=vRst(i);if(r0){/* v731：退回過，只看退回之後 */
+    (i.lg||[]).slice(r0.k+1).forEach(x=>{if(VSTEP.includes(x.s))W.push(`${x.s} ${x.at?md(iso(new Date(x.at))):''}${x.by?' '+x.by:''}`)});
+    if(!W.length&&i.ca&&+i.ca>r0.t)W.push('有向廠商叫貨時間 '+md(iso(new Date(i.ca))));if(!W.length&&i.ra&&+i.ra>r0.t)W.push('有到貨時間 '+md(iso(new Date(i.ra))));return W}
+  (i.lg||[]).forEach(x=>{if(['待向廠商叫貨','已向廠商叫貨','廠商到貨'].includes(x.s))W.push(`${x.s} ${x.at?md(iso(new Date(x.at))):''}${x.by?' '+x.by:''}`)});
+  const hasL=s=>(i.lg||[]).some(x=>x.s==s);
+  if(i.ca&&!hasL('已向廠商叫貨'))W.push('有向廠商叫貨時間 '+md(iso(new Date(i.ca))));if(i.ra&&!hasL('廠商到貨'))W.push('有到貨時間 '+md(iso(new Date(i.ra))));if(i.dv)W.push('士卓曼直送');
+  ['已向廠商叫貨','廠商到貨'].forEach(s=>{if((i.h||[]).includes(s)&&!hasL(s))W.push('舊狀態紀錄：'+s)});return W}
+function dbVOpen(k){const R=dbRange(),rows=dbRows(dbOrders(R.f,R.t)).filter(r=>dbKey(r.i.n)==k&&vCalled(r.i)).sort((a,b)=>(b.o.od||'').localeCompare(a.o.od||''));
+  const g=rows[0]?ICg(rows[0].i):{b:'',c:'',n:k.split('|').slice(2).join('|')};
+  sheet(`<div class="dbiw"><div class="slh2"><h2 class="dbih"><span class="dbin">${g.b?BRT(g.b):''}${g.c&&g.c!='耗材'?`<span class="scat">${esc(g.c)}</span>`:''}</span>${esc(g.n)}・臨時採購 ${rows.length} 筆</h2><button class="btn g sm" data-a="close">關閉</button></div>
+  <div class="dbmu dbisub">每一列是訂單裡的這個品項本身；「為什麼算」是這一列自己的紀錄（日期、操作人）。匯出的類型「臨時採購」也是照這個判斷。</div>
+  ${rows.length?`<table class="dbtb"><thead><tr><th>叫貨日</th><th class="dbhm">訂單</th><th>院所</th><th class="n">數量</th><th>目前狀態</th><th>為什麼算</th></tr></thead><tbody>${rows.map(({o,i})=>`<tr><td>${md(o.od)}<small class="dbon">#${esc(o.no)}</small></td><td class="dbhm">#${esc(o.no)}</td><td class="nw">${esc(o.clinic)}</td><td class="n">${i.q}</td><td class="nw">${esc(i.st)}</td><td>${dbVWhy(i).map(esc).join('<br>')||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="dbe">期間內沒有</div>'}</div>`,'wide')}
+
 function dbIOpen(k){S.dbi=k;sheet(`<div class="dbiw">${dbItem(k)}</div>`,'wide')}
 /* v719 om：常備品項叫貨率。分母＝期間內有一般叫貨品項的訂單（AO 單、總倉備貨單、換貨單、測試單不算）；
    分子＝其中叫到這個常備品項的張數。也列件數、院所數；沒人叫的排最後。 */
@@ -3191,19 +3343,19 @@ function dbPage(){if(!S.hDone&&!S.hLoad&&S.mode=='db')histLoad();
     if(i.ca&&i.ra&&!i.dir){const d=Math.max(0,wdBetween(dbD(i.ca),dbD(i.ra)));raA.push(d);const v=i.of?'副廠':vendorOf(i.n);(VL[v]=VL[v]||[]).push(d)}
     if(i.st=='已出貨'&&i.at&&!i.dir){const r0=vCalled(i)?i.ra:cf;if(r0)shA.push(Math.max(0,wdBetween(dbD(r0),dbD(i.at))))}});
   const VO=[...VEN,'副廠'],VLs=Object.keys(VL).sort((a,b)=>VO.indexOf(a)-VO.indexOf(b)).map(v=>[v,dbMed(VL[v]),Math.max(...VL[v]),VL[v].length]);
-  h+=`<div class="dbr r2"><div class="dbc"><h3>常叫品項<em>前 8 名</em></h3>${TL.length?`<table class="dbtb"><thead><tr><th>品項</th><th class="n">件數</th><th class="n dbhm">院所數</th><th class="n">臨時採購</th></tr></thead><tbody>${TL.map(t=>`<tr><td><span class="dbin">${t.g.b?BRT(t.g.b):''}${t.g.c&&t.g.c!='耗材'?`<span class="scat">${esc(t.g.c)}</span>`:''}</span>${dbILink(t.g.b+'|'+t.g.c+'|'+t.g.n,esc(t.g.n))}</td><td class="n">${t.q.toLocaleString()}</td><td class="n dbhm">${t.c.size}</td><td class="n">${t.v?(t.v>=3&&t.v*2>=t.n?`<span class="dbhot">${t.v} 次</span>`:t.v+' 次'):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="dbe">沒有資料</div>'}</div>
+  h+=`<div class="dbr r2"><div class="dbc"><h3>常叫品項<em>前 8 名</em></h3>${TL.length?`<table class="dbtb"><thead><tr><th>品項</th><th class="n">件數</th><th class="n dbhm">院所數</th><th class="n">臨時採購</th></tr></thead><tbody>${TL.map(t=>`<tr><td><span class="dbin">${t.g.b?BRT(t.g.b):''}${t.g.c&&t.g.c!='耗材'?`<span class="scat">${esc(t.g.c)}</span>`:''}</span>${dbILink(t.g.b+'|'+t.g.c+'|'+t.g.n,esc(t.g.n))}</td><td class="n">${t.q.toLocaleString()}</td><td class="n dbhm">${t.c.size}</td><td class="n">${t.v?`<button class="link dbvb" data-a="dbv" data-v="${esc(t.g.b+'|'+t.g.c+'|'+t.g.n)}">${t.v>=3&&t.v*2>=t.n?`<span class="dbhot">${t.v} 次</span>`:t.v+' 次'}</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="dbe">沒有資料</div>'}</div>
   <div class="dbc"><h3>廠商交期<em>向廠商叫貨 → 到貨</em></h3>${dbLead(VLs)}<h3 style="margin-top:16px">各段花多久<em>平均</em></h3><div class="dbsts">${stage('總倉確認',dbAvg(cfA),cfA.length?'當天 '+dbPct(cfS.length,cfA.length)+'%':'—')}${stage('向廠商叫貨',dbAvg(caA),'臨時採購')}${stage('廠商到貨',dbAvg(raA),'臨時採購')}${stage('出貨',dbAvg(shA),'到齊後')}</div></div></div>`;
   /* v719 om：總倉常備品項叫貨率＝期間內一般叫貨單（院所的，總倉備貨單不算）有幾 % 叫到這個常備品項；停用的常備品項不列 */
   h+=dbReg(os);
   /* 現在卡在哪（即時，不看期間） */
-  const lv=allIt().filter(r=>dbOK(r.o)&&dbIt(r.o,r.i)),cnt=(f,g)=>{const L=lv.filter(f);return [L.reduce((a,r)=>a+(+r.i.q||0),0),L.filter(g).length]};
+  const lv=allIt().filter(r=>dbOK(r.o)&&dbIt(r.o,r.i)),cnt=(f,g)=>{const L=lv.filter(f);return [L.length,L.filter(g).length,L.reduce((a,r)=>a+(+r.i.q||0),0)]};/* v731 om：前面寫「N 個品項・共 M 件」（原本只寫數量加總卻標「項」），後面「N 項超過 X 天」 */
   const bk=[['待確認',...cnt(r=>r.i.st=='待確認',r=>wdBetween(r.o.od,TODAY)>2),'超過 2 天','項'],['待向廠商叫貨',...cnt(r=>r.i.st=='待向廠商叫貨',r=>wdBetween(dbD(dbCf(r.i)||r.o.createdAt||Date.now()),TODAY)>2),'超過 2 天','項'],['已叫貨未到',...cnt(r=>r.i.st=='已向廠商叫貨',r=>r.i.ca&&wdBetween(dbD(r.i.ca),TODAY)>7),'超過 7 天','項']];
-  const ret=S.orders.filter(o=>dbOK(o)&&rOpen(o)&&retItems(o).some(r=>dbIt(o,r.i)));bk.push(['AO 箱／租借未收回',ret.length,ret.filter(o=>rLate(o)>0).length,'逾期','張']);
+  const ret=S.orders.filter(o=>dbOK(o)&&rOpen(o)&&retItems(o).some(r=>dbIt(o,r.i)));bk.push(['AO 箱／租借未收回',ret.length,ret.filter(o=>rLate(o)>0).length,null,'逾期','張']);
   /* 回收：期間內叫貨、已全部收回的 AO 箱／租借單，出貨到收回幾天 */
   const RB=[['≤3 天',0],['4–7 天',0],['8–14 天',0],['>14 天',0,'db-r']],rd=[];
   os.forEach(o=>{const its=retItems(o).filter(r=>dbIt(o,r.i));if(!its.length||rOpen(o))return;const a=Math.max(...its.map(r=>r.i.at||0)),b=Math.max(...its.map(r=>r.i.rat||0));if(!a||!b)return;const d=Math.max(0,dbDays(dbD(a),dbD(b)));rd.push(d);RB[d<=3?0:d<=7?1:d<=14?2:3][1]++});
   const RWL=RXW.filter(w=>RW[w]).map(w=>[w,RW[w]]).concat(Object.keys(RW).filter(w=>!RXW.includes(w)).map(w=>[w,RW[w]]));
-  h+=`<div class="dbr r3"><div class="dbc"><h3>現在卡在哪<em>即時</em></h3>${bk.map(([l,n,o,ol,u])=>`<div class="dbbk"><span>${l}</span><span><b>${n.toLocaleString()} ${u}</b>${o?`<span class="dbov">${ol} ${o}</span>`:''}</span></div>`).join('')}</div>
+  h+=`<div class="dbr r3"><div class="dbc"><h3>現在卡在哪<em>即時</em></h3>${bk.map(([l,n,o,q,ol,u])=>`<div class="dbbk"><span>${l}</span><span class="dbbv"><span class="dbbn"><b>${n.toLocaleString()}</b> ${u=='張'?'張':'個品項'}${q!=null&&n?`<small>共 ${q.toLocaleString()} 件</small>`:''}</span>${o?`<span class="dbov">${o} ${u}${ol}</span>`:''}</span></div>`).join('')}</div>
   <div class="dbc"><h3>退換貨原因<em>${rxq} 件</em></h3>${rxq?dbHBars(RWL,'件',76,dbMob()?190:150)+(fail.length?`<div class="dbft">植入失敗：${Object.entries(FBr).sort((a,b)=>b[1]-a[1]).map(([b,v])=>esc(b)+' '+v).join('・')}</div>`:''):'<div class="dbe">期間內沒有退換貨</div>'}</div>
   <div class="dbc"><h3>AO 箱／器械租借回收<em>出貨 → 收回</em></h3>${!dbTy().some(t=>t=='ao'||t=='ln')?'<div class="dbe">類型沒選 AO 箱或器械租借</div>':rd.length?dbCols(RB,'張')+`<div class="dbft">中位數 ${dbN(dbMed(rd))} 天・目前未收回 ${ret.length} 張</div>`:'<div class="dbe">期間內還沒有收回的單</div>'}</div></div>`;
   return h}
@@ -3734,16 +3886,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='ckgo'){const k=t.dataset.k,m=CK(k),pr=Object.keys(m).map(key=>{const [id,x]=key.split(':'),o=S.orders.find(y=>y.id==id);return o&&o.items[+x]?{o,x:+x,i:o.items[+x]}:null}).filter(Boolean),done=rs=>rs.forEach(r=>delete m[kOf(r)]);
     if(v=='ship'){const L=pr.filter(r=>isReady(r)&&r.i.sh&&!rqOpen(r.o));done(L);if(L.length)shipItems(L.map(r=>({o:r.o,x:r.x})));else render();return}
     if(v=='edit'){const r=pr[0];if(pr.length!=1||!canEd(r))return;edOpen(r);return}
-    if(v=='of1'||v=='of0'){const f1=v=='of1',L=pr.filter(r=>!lockSh(r.i)&&r.i.st!='已出貨'&&!!r.i.of!=f1),by={};done(L);L.forEach(r=>(by[r.o.id]=by[r.o.id]||{o:r.o,xs:[]}).xs.push(r.x));S.msg='';
+    if(v=='of1'||v=='of0'){const f1=v=='of1',L=pr.filter(r=>!lockSh(r.i)&&r.i.st!='已出貨'&&r.o.type!='ao'&&!!r.i.of!=f1),by={};done(L);L.forEach(r=>(by[r.o.id]=by[r.o.id]||{o:r.o,xs:[]}).xs.push(r.x));S.msg='';
       (async()=>{for(const id in by){const {o,xs}=by[id],next=o.items.map((it,j)=>xs.includes(j)?{...it,of:f1?1:0,lg:[...(it.lg||[]).slice(-9),{s:f1?'設為副廠':'取消副廠',at:Date.now(),by:who()}]}:it);o.items=next;try{await Store.update(o.id,{items:next})}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。'}}render()})();return}
     if(v=='wt'){const L=pr.filter(r=>r.i.st=='待確認'&&!hqStk(r.o)&&!aoV(r.i)&&!r.o.rxno);done(L);wtOpen(L);return}
-    if(v=='hq'||v=='need'){const L=pr.filter(r=>r.i.st=='待確認');done(L);const V=L.filter(r=>aoV(r.i)),H=v=='hq'?L.filter(r=>!aoV(r.i)&&!hqStk(r.o)):[],N=v=='hq'?[...V,...L.filter(r=>!aoV(r.i)&&hqStk(r.o))]:L;/* v670：總倉備貨單一律向廠商叫貨 *//* Straumann AO 箱一律走廠商叫貨 */(async()=>{if(H.length)await setSt(H,'總倉出貨');if(N.length)await setSt(N,'待向廠商叫貨')})();return}
+    if(v=='zbox'){const L=pr.filter(r=>r.i.st=='待確認'&&zQ(r));done(L);if(L.length)zConfirm(L);return}/* v732 om：Zygoma 箱一律跟廠商借整箱（自動開總倉備貨單）；v734 獨立按鈕 */
+    if(v=='hq'||v=='need'){const L=pr.filter(r=>r.i.st=='待確認'&&!zQ(r));done(L);const V=L.filter(r=>aoV(r.i)),H=v=='hq'?L.filter(r=>!aoV(r.i)&&!hqStk(r.o)):[],N=v=='hq'?[...V,...L.filter(r=>!aoV(r.i)&&hqStk(r.o))]:L;/* v670：總倉備貨單一律向廠商叫貨 *//* Straumann AO 箱一律走廠商叫貨 */(async()=>{if(H.length)await setSt(H,'總倉出貨');if(N.length)await setSt(N,'待向廠商叫貨')})();return}
     if(v=='call'||v=='calldv'){const L=pr.filter(r=>r.i.st=='待向廠商叫貨'&&!vmOK(r));done(L);if(!L.length){render();return}/* v523：只給士卓曼（其他供應商用 LINE 叫貨訊息）；Straumann AO 箱一律直送；送總倉的清掉舊的直送標記 */const A0=L.filter(r=>r.o.type=='ao'&&aoV(r.i)),B0=L.filter(r=>!A0.includes(r));(async()=>{if(A0.length)await setSt(A0,'已向廠商叫貨');if(B0.length)await setSt(B0,'已向廠商叫貨',false,{dv:v=='calldv'?1:0})})();return}/* v313：不帶 dv，保留 Straumann AO 箱的直送標記 */
-    if(v=='todv'||v=='tohq'){const d1=v=='todv',L=pr.filter(r=>r.i.st=='已向廠商叫貨'&&!!r.i.dv!=d1&&!(r.o.type=='ao'&&aoV(r.i))),by={};done(L);L.forEach(r=>(by[r.o.id]=by[r.o.id]||{o:r.o,xs:[]}).xs.push(r.x));S.msg='';
+    if(v=='todv'||v=='tohq'){const d1=v=='todv',L=pr.filter(r=>(r.i.st=='已向廠商叫貨'||(r.i.st=='待向廠商叫貨'&&vmOK(r)))&&(!hqStk(r.o)||!!r.o.zgo)&&!!r.i.dv!=d1&&!(r.o.type=='ao'&&aoV(r.i))),by={};done(L);L.forEach(r=>(by[r.o.id]=by[r.o.id]||{o:r.o,xs:[]}).xs.push(r.x));S.msg='';
       (async()=>{for(const id in by){const {o,xs}=by[id],next=o.items.map((it,j)=>xs.includes(j)?{...it,dv:d1?1:0,lg:[...(it.lg||[]).slice(-9),{s:d1?'改成廠商直送':'改成送總倉',at:Date.now(),by:who()}]}:it);o.items=next;try{await Store.update(o.id,{items:next})}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。'}}render()})();return}
     if(v=='arr'){const L=pr.filter(r=>r.i.st=='已向廠商叫貨'&&!r.i.dv);done(L);const K=L.filter(r=>hqStk(r.o)),O=L.filter(r=>!hqStk(r.o));if(O.length)setSt(O,'廠商到貨');if(K.length)ivOpen(K);else if(!O.length)render();return}/* v670：總倉備貨單到貨要填實到數量 */
     if(v=='inpr'){const K=pr.filter(r=>r.i.st=='已向廠商叫貨'&&!r.i.dv&&hqStk(r.o));done(K);if(K.length)inPrint(K);else render();return}
-    if(v=='dir'){const L=pr.filter(r=>r.i.st=='已向廠商叫貨'&&r.i.dv);done(L);if(L.length)setSt(L,'已出貨',false,{dir:1});return}
+    if(v=='dir'){const L=pr.filter(r=>r.i.st=='已向廠商叫貨'&&r.i.dv);done(L);const ZL=L.filter(r=>r.o.zgo),L2=L.filter(r=>!r.o.zgo);(async()=>{if(L2.length)await setSt(L2,'已出貨',false,{dir:1});if(ZL.length){await setSt(ZL,'已出貨',false,{dir:1,stk:1,in:'直送',ra:Date.now()});zArrHook([...new Set(ZL.map(r=>zO(r.o.id)))])}})();return}/* v732：Zygoma 借貨直送院所＝也算借進來（列進貨） */
     if(v=='back'){const L=pr.filter(r=>!lockSh(r.i)&&r.i.st!='待確認'),g={};done(L);L.forEach(r=>{const pv=prevOf(r.i);(g[pv]=g[pv]||[]).push(r)});(async()=>{for(const pv in g)await setSt(g[pv],pv,true)})();return}
     if(v=='reg'){const L=pr.filter(r=>(r.i.st=='已出貨'||cdKeep(r))&&!r.i.reg);done(L);{const mx=CK('rxin'),X=rxInL().filter(x=>mx[x.id+':0']);X.forEach(x=>delete mx[x.id+':0']);S.lastRx=X.map(x=>x.id);if(X.length)rxRdf(X).then(render)}if(!L.length){render();return}const ms=L.map(kOf).join(','),cs=[...new Set(L.map(r=>r.o.clinic))];S.lastReg={c:cs.join('、'),m:ms};const by={};L.forEach(r=>(by[r.o.id]=by[r.o.id]||[]).push(r.x));
       (async()=>{for(const id in by){const o=S.orders.find(y=>y.id==id);if(!o)continue;const next=o.items.map((it,i)=>by[id].includes(i)?{...it,reg:{by:who(),at:Date.now()}}:it);o.items=next;try{await Store.update(o.id,{items:next})}catch(e){S.msg='更新失敗，可能沒有寫入權限或連線中斷。'}}render()})();return}}
@@ -3791,6 +3944,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='dbseed'){dbSeed();return}
   else if(a=='dbra'){S.dbra=!S.dbra;render();return}
   else if(a=='dbi'){dbIOpen(v);return}
+  else if(a=='dbv'){dbVOpen(v);return}
   else if(a=='pushon'){pushOn();return}
   else if(a=='pushoff'){pushOff();return}
   else if(a=='dbp'){S.dbp=v;S.dbo=null;render();return}
@@ -3798,7 +3952,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='dbck'){const k=t.dataset.k;if(k=='t'){const c=dbTy();S.dbt=c.includes(v)?c.filter(x=>x!=v):DBT.map(x=>x[0]).filter(x=>x==v||c.includes(x))}else{const all=dbCls(),c=S.dbc||all;S.dbc=v=='*'?(c.length==all.length?[]:null):c.includes(v)?c.filter(x=>x!=v):all.filter(x=>x==v||c.includes(x));if(S.dbc&&S.dbc.length==all.length)S.dbc=null}render();return}
   else if(a=='vmsg'){/* v500 om：照功能列做：勾一張給一張的訊息，勾多張整合；一個供應商一則（副廠另一則），用彈出視窗不佔版面 */
     const sl0=ckSel('ven',allIt().filter(r=>r.i.st=='待向廠商叫貨')),sl=sl0.filter(vmOK);if(!sl.length)return;const VK=r=>r.i.of?'副廠':vendorOf(r.i.n),g=grpBy(sl,VK),vs=[...venList(),'副廠'].filter(x=>g[x]).concat(Object.keys(g).filter(x=>![...venList(),'副廠'].includes(x)));
-    const dv=r=>r.o.type=='ao'&&aoV(r.i),cnt=L=>new Set(L.map(r=>dst(r.o)+'|'+r.i.n)).size;S.vCopy={L:vs.flatMap(x=>[[g[x].filter(r=>!dv(r)),0],[g[x].filter(dv),1]].filter(([Lx])=>Lx.length).map(([Lx,d])=>({v:x+(d?'（直送）':''),vc:x,t:venMsg(Lx,x,d),n:cnt(Lx),ks:Lx.map(kOf),cp:0})))};S.vCopy.sk=sl0.length-sl.length;/* v501：Straumann AO 直送另一則（v502 起士卓曼整個不產生，這段留著備用） */
+    const cnt=L=>new Set(L.map(r=>dst(r.o)+'|'+r.i.n+'|'+dvR(r))).size,miss=new Set();S.vCopy={L:vs.map(x=>({v:x,vc:x,t:venMsg(g[x],x,miss),n:cnt(g[x]),d:g[x].filter(dvR).length,ks:g[x].map(kOf),cp:0}))};S.vCopy.sk=sl0.length-sl.length;S.vCopy.miss=[...miss];/* v732：一個供應商一則，送總倉和直送分兩段寫在同一則 */
     if(S.vCopy.L.length==1){vCopyTxt(S.vCopy.L[0]).then(render)}}
   else if(a=='vmcp'){const m=S.vCopy&&S.vCopy.L[+v];if(m){vCopyTxt(m).then(render)}return}
   else if(a=='vmx'){if(t.classList.contains('cfm')||t.tagName=='BUTTON')S.vCopy=null;else return}
@@ -3808,7 +3962,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='acsv'){/* v524 om：訂單明細也能匯出：每個品項一列，多一欄「狀態」；有勾只匯勾選的訂單 */const so=S.aSorted||[],sel=hqSelO('all',so),os=sel.length?sel:so;if(!os.length)return;const x=histCsv(os,()=>true,1);{const j=x.H.indexOf('類型')+1;x.H.splice(j,0,'狀態');let k=0;os.forEach(o=>xItems(o,()=>true).forEach(i=>{x.R[k++].splice(j,0,o.cx?'已取消':i.st)}))}
     const nm=`訂單明細-${fstamp()}.xlsx`;dlFile(nm,xBook(x),XMIME).then(()=>{S.aMsg=`已匯出 ${os.length} 張訂單、${x.n} 個品項（${nm}）`},e=>{S.aMsg=e&&e.code=='declined'?'':'匯出失敗，請重試。'}).then(()=>{const h=$('alist');if(h)h.innerHTML=allList()});return}
   else if(a=='hreload'){histLoad(true);render();return}
-  else if(a=='todaycsv'){/* v695 om：沒勾選＝全部未登錄；有勾選＝只匯出勾選的品項（院所退回入庫勾整張） */const os=[...S.orders,...rxInO()],base=(i,o)=>o.rxin||(!o.cx&&needRegI({o,i}))||(cdKeep({o,i})&&!i.reg),sx=new Set(Object.keys(CK('rxin')).filter(k=>CK('rxin')[k]).map(k=>'rxin_'+k.split(':')[0])),sel=(i,o)=>o.rxin?sx.has(o.id):!!CK('reg')[o.id+':'+o.items.indexOf(i)],anyS=os.some(o=>o.items.some(i=>base(i,o)&&sel(i,o))),F=anyS?(i,o)=>base(i,o)&&sel(i,o):base,xi=histCsv(os,(i,o)=>F(i,o)&&regInT(o,i)),xo=histCsv(os,(i,o)=>F(i,o)&&!regInT(o,i));{/* v717 om：庫存系統算顆：進項、出項兩個檔，包裝品項（PKQ）數量 × 每包顆數，所有類型都乘；PKFROM 之前的院所舊單不乘（取代 v714 只乘進貨） */const mul=(x,f)=>{const jp=x.H.indexOf('品號'),jq=x.H.indexOf('數量');let k=0;os.forEach(o=>xItems(o,f).forEach(i=>{const r=x.R[k++],p=PKQ[String(r[jp]).trim()];if(p&&pkNew(o,i))r[jq]=r[jq]*p}))};mul(xi,(i,o)=>F(i,o)&&regInT(o,i));mul(xo,(i,o)=>F(i,o)&&!regInT(o,i))}if(!xi.n&&!xo.n){S.tdMsg='沒有尚未登錄庫存的出貨品項。';render();return}const st=fstamp(),fs=[['進項',xi],['出項',xo]].filter(z=>z[1].n).map(([t,x])=>({t,x,nm:`庫存登錄-${t}-${st}.xlsx`}));/* v709 om：進項、出項自動分成兩個檔 */(async()=>{for(const f of fs)await dlFile(f.nm,xBook(f.x,y=>y.od==TODAY),XMIME)})().then(()=>{S.tdMsg=`已匯出 ${fs.map(f=>`${f.t} ${f.x.n} 項`).join('、')}（${fs.map(f=>f.nm).join('、')}）`},e=>{S.tdMsg=e&&e.code=='declined'?'':'匯出失敗，請重試。'}).then(render);return}
+  else if(a=='todaycsv'){/* v695 om：沒勾選＝全部未登錄；有勾選＝只匯出勾選的品項（院所退回入庫勾整張） */const os=[...S.orders,...rxInO(),...zRetO()],base=(i,o)=>o.rxin||o.zret||(!o.cx&&needRegI({o,i}))||(cdKeep({o,i})&&!i.reg),sx=new Set(Object.keys(CK('rxin')).filter(k=>CK('rxin')[k]).map(k=>'rxin_'+k.split(':')[0])),sel=(i,o)=>o.zret?!!CK('zret')[o.id.slice(5)+':0']:o.rxin?sx.has(o.id):!!CK('reg')[o.id+':'+o.items.indexOf(i)],anyS=os.some(o=>o.items.some(i=>base(i,o)&&sel(i,o))),F=anyS?(i,o)=>base(i,o)&&sel(i,o):base,xi=histCsv(os,(i,o)=>F(i,o)&&regInT(o,i)),xo=histCsv(os,(i,o)=>F(i,o)&&!regInT(o,i));{/* v717 om：庫存系統算顆：進項、出項兩個檔，包裝品項（PKQ）數量 × 每包顆數，所有類型都乘；PKFROM 之前的院所舊單不乘（取代 v714 只乘進貨） */const mul=(x,f)=>{const jp=x.H.indexOf('品號'),jq=x.H.indexOf('數量');let k=0;os.forEach(o=>xItems(o,f).forEach(i=>{const r=x.R[k++],p=PKQ[String(r[jp]).trim()];if(p&&pkNew(o,i))r[jq]=r[jq]*p}))};mul(xi,(i,o)=>F(i,o)&&regInT(o,i));mul(xo,(i,o)=>F(i,o)&&!regInT(o,i))}if(!xi.n&&!xo.n){S.tdMsg='沒有尚未登錄庫存的出貨品項。';render();return}const st=fstamp(),fs=[['進項',xi],['出項',xo]].filter(z=>z[1].n).map(([t,x])=>({t,x,nm:`庫存登錄-${t}-${st}.xlsx`}));/* v709 om：進項、出項自動分成兩個檔 */(async()=>{for(const f of fs)await dlFile(f.nm,xBook(f.x,y=>y.od==TODAY),XMIME)})().then(()=>{S.tdMsg=`已匯出 ${fs.map(f=>`${f.t} ${f.x.n} 項`).join('、')}（${fs.map(f=>f.nm).join('、')}）`},e=>{S.tdMsg=e&&e.code=='declined'?'':'匯出失敗，請重試。'}).then(render);return}
   else if(a=='hcsv'){if(S.hLoad||S.hErr){S.hMsg='';render();return}let x;const d=new Date(),ymd=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;if(v=='today'){const sv=[S.hq,S.hdt,S.hdf,S.hde];S.hq='';S.hdt='ship';S.hdf=S.hde=iso(d);try{x=histCsv(null,null,1)}finally{[S.hq,S.hdt,S.hdf,S.hde]=sv}if(!x.n){S.hMsg='今天還沒有出貨的品項。';const h=$('hlist');if(h)h.innerHTML=histList();return}}else{const so=hqSelO('hist',histFiltered());x=histCsv(so.length?so:null,null,1)}/* v524：有勾只匯勾選的訂單 */const nm=`${v=='today'?'今天出貨明細':'出貨明細'}-${fstamp()}.xlsx`;dlFile(nm,xBook(x,1),XMIME).then(()=>{S.hMsg=`已匯出 ${x.n} 個品項（${nm}），可用 Excel 或 Google 試算表開啟。`},e=>{S.hMsg=e&&e.code=='declined'?'':'匯出失敗，請重試。'}).then(()=>{const h=$('hlist');if(h)h.innerHTML=histList()});return}
   else if(a=='hqclr'){S.hMsg='';S.pMsg='';S.aMsg='';S.hq='';S.hdf='';S.hde='';S.f.c='';S.f.d='';S.f.t='';S.hp=0;render();return}
   else if(a=='hpg'){S.hp=Math.max(0,S.hp+(+v));render();scrollTo(0,0);return}
@@ -3823,6 +3977,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   else if(a=='pick'&&t.dataset.m){const ks=t.dataset.m.split(',').map(k=>{const [id,x]=k.split(':');return {o:S.orders.find(y=>y.id==id),x:+x}}).filter(p=>p.o),v=!ks.every(p=>p.o.items[p.x].picked),by={};ks.forEach(p=>(by[p.o.id]=by[p.o.id]||{o:p.o,xs:[]}).xs.push(p.x));S.msg='';for(const id in by){const {o,xs}=by[id],next=o.items.map((it,i)=>xs.includes(i)?{...it,picked:v}:it);o.items=next;Store.update(o.id,{items:next}).catch(()=>{S.msg='更新失敗，請重新整理後再試。';render()})}}
   else if(a=='undo'){const o=S.orders.find(x=>x.id==t.dataset.o);if(o){const i=o.items[+t.dataset.i];if(!lockSh(i))setSt([{o,x:+t.dataset.i}],prevOf(i),true)}return}
   else if(a=='rs'){S.rs=v}
+  else if(a=='zuok'){zuOK(v);return}
+  else if(a=='zrreg'){S.lastZr=[v];delete CK('zret')[v+':0'];zRetReg([v],1).then(render);return}
+  else if(a=='zrundo'){const L=S.lastZr||[];S.lastZr=null;zRetReg(L,0).then(render);return}
+  else if(a=='zreuse'){const [id,x,b]=v.split(':');zReuse(id,+x,b);return}
+  else if(a=='zundo'){const [id,x]=v.split(':');zUndoReuse(id,+x);return}
+  else if(a=='zret'){zRetDraw(v);return}
+  else if(a=='zretok'){zRetOK(v);return}
+  else if(a=='zrxl'){const rt=zRoot(v);dlFile(`Zygoma對帳-${rt?rt.o.no:''}-${fstamp()}.xlsx`,xlsx([{name:'對帳',raw:1,rows:zRetRows(v)}]),XMIME).catch(()=>{});return}
+  else if(a=='zship'){$('modal').innerHTML='';const o=zO(v);if(!o)return;const L=o.items.map((i,x)=>({o,i,x})).filter(r=>isReady(r)&&!r.i.sh&&r.i.st!='已出貨');if(L.length)genSlips(L);return}
+  else if(a=='rcall'&&t.dataset.v=='1'&&(o=>o&&zRecOpen(o))(S.orders.find(x=>x.id==t.dataset.o))){return}
   else if(a=='rcall'){const o=S.orders.find(x=>x.id==t.dataset.o);if(!o)return;const on=t.dataset.v=='1',bx=new Set(retItems(o).map(r=>r.x)),now=Date.now();const next=o.items.map((it,i)=>{if(!bx.has(i))return it;const v=on?it.q:0;return {...it,rc:v,...(it.rent?{rk:v}:{}),rat:now,rby:who(),lg:[...(it.lg||[]).slice(-9),{s:'收回 '+v+'/'+it.q,at:now,by:who()}]}});o.items=next;render();Store.update(o.id,{items:next}).catch(()=>{S.msg='更新失敗，可能沒有寫入權限或連線中斷，請重新整理後再試。';render()});return}
   else if(a=='rct'){const o=S.orders.find(x=>x.id==t.dataset.o);if(o)rBump(o,+t.dataset.i,t.dataset.f,+t.dataset.d);return}
   else if(a=='rnadd'){S.rnO=S.rnO||{};S.rnO[t.dataset.v]=1;render();const el=document.querySelector(`[data-s="rnote"][data-o="${t.dataset.v.split(':')[0]}"][data-i="${t.dataset.v.split(':')[1]}"]`);el&&el.focus();return}
@@ -4025,7 +4189,7 @@ Store.subscribeAcc((l,ready)=>{A.list=l;if(!FB)A.ready=ready;syncMe();if(!FB&&A.
 Store.getPub().then(p=>{if(p&&(p.cls||p.techs||p.drs||p.hid)&&!S.plJ){applyPlaces(p);render()}});
 Store.subscribeCat(d=>{applyCat(d);if(S.mode!='pending')render()});
 Store.subscribeStock(d=>{S.stk=d;if(S.mode!='pending'&&MODE!='order')render()});
-Store.subscribeCfg(c=>{{const lj=JSON.stringify(c.laba||null);if(lj!=S.labJ){S.labJ=lj;applyLaba(c);if(S.mode!='pending'&&MODE=='set')render()}}{const j=plKey(c);if(j!=(S.plJ||'[[],[],[],[]]')){S.plJ=j;applyPlaces(c);if(S.mode!='pending')render()}}if(c.ven&&JSON.stringify(c.ven)!=JSON.stringify(S.ven||{})){S.ven=c.ven;if(MODE=='ship'&&S.mode!='pending'&&!(document.activeElement&&document.activeElement.dataset.s=='ven'))render()}if(c.sl!=null&&+c.sl!=S.sl){S.sl=+c.sl;if(MODE=='ship'&&S.mode!='pending')render()}if(c.rd&&+c.rd!=S.rd){S.rd=+c.rd;if(MODE=='ship'&&S.mode!='pending'&&S.tab=='ret'&&document.activeElement&&document.activeElement.id!='rdays')render()}{const cv=c.cut&&c.cutWk==thisMon()?c.cut:AOCUT;if(cv!=S.cut){S.cut=cv;if(MODE=='ship'&&S.mode!='pending'&&document.activeElement&&document.activeElement.id!='cut')render()}}});
+Store.subscribeCfg(c=>{{const cj=JSON.stringify(c.cla||null);if(cj!=S.claJ){S.claJ=cj;applyCla(c)}}{const lj=JSON.stringify(c.laba||null);if(lj!=S.labJ){S.labJ=lj;applyLaba(c);if(S.mode!='pending'&&MODE=='set')render()}}{const j=plKey(c);if(j!=(S.plJ||'[[],[],[],[]]')){S.plJ=j;applyPlaces(c);if(S.mode!='pending')render()}}if(c.ven&&JSON.stringify(c.ven)!=JSON.stringify(S.ven||{})){S.ven=c.ven;if(MODE=='ship'&&S.mode!='pending'&&!(document.activeElement&&document.activeElement.dataset.s=='ven'))render()}if(c.sl!=null&&+c.sl!=S.sl){S.sl=+c.sl;if(MODE=='ship'&&S.mode!='pending')render()}if(c.rd&&+c.rd!=S.rd){S.rd=+c.rd;if(MODE=='ship'&&S.mode!='pending'&&S.tab=='ret'&&document.activeElement&&document.activeElement.id!='rdays')render()}{const cv=c.cut&&c.cutWk==thisMon()?c.cut:AOCUT;if(cv!=S.cut){S.cut=cv;if(MODE=='ship'&&S.mode!='pending'&&document.activeElement&&document.activeElement.id!='cut')render()}}});
 Store.subscribe((list0,mode)=>{const mc=S.mode!=mode;list0.forEach(o=>{if(o.type=='ao'&&Array.isArray(o.items))o.items.forEach(i=>{if(!i.dv&&!i.sh&&!i.dir&&aoV(i))i.dv=1})});/* v524 om：士卓曼 AO 箱一律直送院所；舊訂單（送單時沒帶 dv）畫面上也當直送：標「直送院所」、不走到貨、院所可確認收到 */const list=list0.filter(o=>o.type!='rx');S.rx=list0.filter(o=>o.type=='rx');S.orders=list;S.mode=mode;try{ntCheck(list,mode)}catch(e){}setTimeout(reconcile,0);
   if(MODE=='ship'||MODE=='stat'){const a=document.activeElement;if(a&&a.tagName=='SELECT'&&$('app').contains(a))S.pend=true;else render()}
   else if((mc||S.view=='mine')&&!$('modal').innerHTML)render()});
