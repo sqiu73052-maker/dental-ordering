@@ -1061,7 +1061,7 @@ body.slipopen #slipbar,body.slipopen #slipinfo{display:none!important}
 <div id="bar"></div>
 <div id="modal"></div>
 <script>window.FBLOAD=(async()=>{const V='10.12.2',S=[n=>'https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'-compat.js',n=>'https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-'+n+'-compat.js'];const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;const t=setTimeout(()=>{s.onload=s.onerror=null;s.remove();no()},10000);s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.appendChild(s)});for(const n of ['app','auth','firestore']){let d=false;for(const f of S){try{await ld(f(n));d=true;break}catch(e){}}if(!d)return false}return true})();</script>
-<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261230161729';</script>
+<script>window.FBCFG={apiKey:"AIzaSyDwGqoKFripTEQvFX9VQHmGL9AwHF-P_bo",authDomain:"dental-ordering.firebaseapp.com",projectId:"dental-ordering",storageBucket:"dental-ordering.firebasestorage.app",messagingSenderId:"1014792998352",appId:"1:1014792998352:web:97cc149ed1c2c1a74e3dd5"};window.BUILD='20261230162125';</script>
 <script>
 
 /* ════════════════════════════════════════
@@ -2117,7 +2117,7 @@ const uncxFix=()=>{if(!isHQ()||S.uncxFixed||!S.orders.length||S.mode=='pending')
 /* om 11-13：出貨天數設 4 天是為了寄錯有時間補寄；「本次出貨涵蓋到」至少要到今天必寄的最晚到貨日（今天＋出貨天數個工作天），不然今天出貨會出現涵蓋日之後的單 */
 const dueEnd=()=>{const d=new Date(TODAY+'T00:00:00');let n=S.sl??1;while(n>0){d.setDate(d.getDate()+1);if(!isOff(d))n--}return iso(d)};
 const DVAUTO=7;/* v626 om：士卓曼直送院所，從希望到貨日（AO 手術日；沒有日期從叫貨日）起算滿 DVAUTO 個工作天院所還沒按確認收到，自動標院所已收到。只在總倉開網頁時執行；按錯「退回已叫貨」的品項帶 dva 不再自動標 */
-const dvAuto=()=>{if(!isHQ()||S.dvAutoD==TODAY||!S.orders.length||S.mode=='pending')return;S.dvAutoD=TODAY;const L=allIt().filter(r=>r.i.st=='已向廠商叫貨'&&r.i.dv&&!r.i.dva&&!r.i.sh&&!rqOpen(r.o)&&dvLate(r)>=DVAUTO);if(!L.length)return;
+const dvAuto=()=>{if(!isHQ()||S.dvAutoD==TODAY||!S.orders.length||S.mode=='pending')return;S.dvAutoD=TODAY;const L=allIt().filter(r=>r.i.st=='已向廠商叫貨'&&r.i.dv&&!r.i.dva&&!r.i.sh&&!r.o.zgo&&!rqOpen(r.o)&&dvLate(r)>=DVAUTO);if(!L.length)return;
   const by=grpBy(L,r=>r.o.id),now=Date.now(),BY='系統（逾期自動）';for(const id in by){const o=by[id][0].o,xs=by[id].map(r=>r.x),next=o.items.map((it,i)=>xs.includes(i)?{...vTime(it,'已出貨',{dir:1},false),dir:1,dva:1,st:'已出貨',at:now,by:BY,lg:[...(it.lg||[]).slice(-9),{s:'逾期 '+DVAUTO+' 個工作天自動標院所已收到',at:now,by:BY,dir:1}],h:[...(it.h||[]),it.st]}:it);o.items=next;Store.update(o.id,{items:next}).catch(bgFail('士卓曼直送逾期自動標已收到'))}
   S.toast=`${L.length} 項士卓曼直送品項逾期 ${DVAUTO} 個工作天未回報，已自動標院所已收到（列在「最近 5 天院所已收到」，可退回）。`};/* ───── 總倉缺貨等補貨（om 2026-12-29）：常備品項總倉缺貨，不丟廠商叫貨（不然匯出變臨時採購）。品項標 i.wt={at,by}，st 維持「總倉出貨」，
 不寫 ca/ra/dv、lg 只記「等補貨／補到貨」→ vCalled 不變、匯出照舊一般出貨。可出貨篩選「⏳ 等補貨」獨立，不算今天／下個工作天／本週；院所看到「總倉補貨中」。 */
